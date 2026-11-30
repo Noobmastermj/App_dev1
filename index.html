@@ -535,6 +535,21 @@ a.ncard{text-decoration:none;color:#fff}a.ncard.event{color:#2a1a00}
 .youpin::after{content:"";position:absolute;inset:-12px;border-radius:50%;border:3px solid var(--bad);opacity:0}
 @media(prefers-reduced-motion:no-preference){.youpin::after{animation:ping 1.6s ease-out infinite}@keyframes ping{0%{transform:scale(.4);opacity:.9}100%{transform:scale(1.3);opacity:0}}}
 .pindot{position:absolute;width:10px;height:10px;border-radius:50%;background:rgba(60,30,40,.55);border:2px solid #fff;transform:translate(-50%,-50%);pointer-events:none}
+
+/* ===== side scroll buttons, visible on phones and computers ===== */
+.sarr{display:grid;place-items:center;position:absolute;top:auto;bottom:12px;transform:none;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.6);background:rgba(0,0,0,.38);color:#fff;font-size:26px;line-height:1;cursor:pointer;z-index:3;opacity:1;padding:0}
+.sarr.l{left:14px}.sarr.r{right:14px}
+.carr{display:grid;place-items:center;position:absolute;top:42%;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--brand);background:var(--surface);color:var(--brand);font-size:24px;line-height:1;cursor:pointer;z-index:2;box-shadow:0 4px 14px rgba(60,20,45,.2);opacity:1;padding:0}
+.carr.l{left:-6px}.carr.r{right:-6px}
+.carr:active,.sarr:active{transform:scale(.94)}
+
+/* ===== arrows: centred, fade in on touch or hover and fade back when idle ===== */
+.sarr,.carr{opacity:.35;transition:opacity .45s ease,transform .2s ease,background .2s}
+.sarr{top:50%;bottom:auto;transform:translateY(-50%)}.sarr.l{left:10px}.sarr.r{right:10px}
+.carr{top:46%;transform:translateY(-50%)}
+.sliderwrap:hover .sarr,.sliderwrap.active .sarr,.cwrap:hover .carr,.cwrap.active .carr,.sarr:focus-visible,.carr:focus-visible{opacity:1}
+.sarr:active,.carr:active{transform:translateY(-50%) scale(.94)}
+.hscroll{-webkit-overflow-scrolling:touch}
 </style>
 </head>
 <body>
@@ -1531,10 +1546,24 @@ function initReveal() {
 }
 function initHome() {
   const sl = $("slider"); clearInterval(window.__sl); if (!sl) return;
-  const dots = [...document.querySelectorAll("#sdots button")]; let cur = 0, paused = false, resume = null;
-  const go = i => { cur = (i + dots.length) % dots.length; const to = sl.clientWidth * cur; if (matchMedia("(hover:hover) and (pointer:fine)").matches) ease(sl, to, 800); else sl.scrollTo({left: to, behavior: "smooth"}); };
+  const dots = [...document.querySelectorAll("#sdots button")], n = dots.length; let cur = 0, paused = false, resume = null, busy = false, jt = null;
+  /* a copy of the first slide sits at the end, so the banner keeps sliding right into slide 1 instead of rewinding */
+  if (n > 1 && !sl.querySelector(".hclone")) { const c = sl.firstElementChild.cloneNode(true); c.classList.add("hclone"); c.setAttribute("aria-hidden", "true"); c.setAttribute("inert", ""); c.querySelectorAll("[id]").forEach(x => x.removeAttribute("id")); sl.appendChild(c); }
+  const setDot = i => { cur = i; dots.forEach((d, k) => d.setAttribute("aria-current", k === i)); };
+  const W = () => sl.clientWidth;
+  const jump = x => { sl.style.scrollSnapType = "none"; sl.scrollLeft = x; requestAnimationFrame(() => { sl.style.scrollSnapType = ""; }); };
+  const go = i => {
+    if (busy || n < 2) return; busy = true; const end = () => { busy = false; };
+    if (i >= n) { setDot(0); ease(sl, n * W(), 850, () => { sl.style.scrollSnapType = "none"; sl.scrollLeft = 0; }, end); }
+    else if (i < 0) { jump(n * W()); setDot(n - 1); requestAnimationFrame(() => ease(sl, (n - 1) * W(), 850, null, end)); }
+    else { setDot(i); ease(sl, i * W(), 850, null, end); }
+  };
   const wrap = sl.parentNode; wrap.addEventListener("mousemove", e => { const r = wrap.getBoundingClientRect(); wrap.style.setProperty("--mx", (e.clientX - r.left) + "px"); wrap.style.setProperty("--my", (e.clientY - r.top) + "px"); }, {passive: true});
-  sl.addEventListener("scroll", () => { const i = Math.round(sl.scrollLeft / sl.clientWidth); if (i !== cur) { cur = i; dots.forEach((d, k) => d.setAttribute("aria-current", k === cur)); } }, {passive: true});
+  sl.addEventListener("scroll", () => {
+    const w = W(), i = Math.round(sl.scrollLeft / w);
+    if (!busy) { const k = i >= n ? 0 : i; if (k !== cur) setDot(k); }
+    clearTimeout(jt); jt = setTimeout(() => { if (!busy && sl.scrollLeft >= n * W() - 2) jump(0); }, 150);
+  }, {passive: true});
   dots.forEach((d, k) => { d.onclick = () => go(k); });
   $("sprev").onclick = () => go(cur - 1); $("snext").onclick = () => go(cur + 1);
   const hold = () => { paused = true; clearTimeout(resume); resume = setTimeout(() => { paused = false; }, 9000); };
@@ -1543,6 +1572,7 @@ function initHome() {
 }
 function initDrag() {
   if (window.__drag) return; window.__drag = true;
+  document.addEventListener("pointerdown", e => { const w = e.target.closest && e.target.closest(".sliderwrap,.cwrap"); if (w) { w.classList.add("active"); clearTimeout(w.__t); w.__t = setTimeout(() => w.classList.remove("active"), 2800); } });
   document.addEventListener("pointerdown", e => { const el = e.target.closest(".hscroll"); if (!el || e.pointerType !== "mouse") return; dragEl = el; dragX = e.clientX; dragL = el.scrollLeft; dragMoved = false; });
   window.addEventListener("pointermove", e => { if (!dragEl) return; const dx = e.clientX - dragX; if (Math.abs(dx) > 5) { dragMoved = true; dragEl.style.scrollSnapType = "none"; dragEl.classList.add("drag"); } if (dragMoved) dragEl.scrollLeft = dragL - dx; });
   window.addEventListener("pointerup", () => { if (!dragEl) return; dragEl.style.scrollSnapType = ""; dragEl.classList.remove("drag"); dragEl = null; setTimeout(() => { dragMoved = false; }, 0); });
@@ -1571,9 +1601,14 @@ function syncHeader() { const h = document.querySelector("header"); if (h) docum
 if ("ResizeObserver" in window) new ResizeObserver(syncHeader).observe(document.querySelector("header")); syncHeader();
 function syncTabs() { const t = document.querySelector(".tabs"); if (t) document.documentElement.style.setProperty("--tabh", t.offsetHeight + "px"); }
 if ("ResizeObserver" in window) new ResizeObserver(syncTabs).observe(document.querySelector(".tabs")); addEventListener("resize", syncTabs); syncTabs();
-function ease(el, to, dur) {
+function ease(el, to, dur, mid, done) {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) dur = 1;
   const from = el.scrollLeft, t0 = performance.now(); el.style.scrollSnapType = "none";
-  const f = now => { const p = Math.min(1, (now - t0) / dur), e = p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2; el.scrollLeft = from + (to - from) * e; if (p < 1) requestAnimationFrame(f); else el.style.scrollSnapType = ""; };
+  const f = now => {
+    const p = Math.min(1, (now - t0) / dur), e = p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+    el.scrollLeft = from + (to - from) * e;
+    if (p < 1) requestAnimationFrame(f); else { if (mid) mid(); el.style.scrollSnapType = ""; if (done) done(); }
+  };
   requestAnimationFrame(f);
 }
 function initAdminNav() {
@@ -1658,7 +1693,11 @@ document.addEventListener("click", async e => {
   else if (a === "simtoggle") { SIM = !SIM; if (SIM) simFree = {}; try { localStorage.setItem("aeon_sim", SIM ? "1" : "0"); } catch (x) {} render(); toast(SIM ? "Demo mode on" : "Demo mode off"); }
   else if (a === "simmode") { simMode = b.dataset.k; document.querySelectorAll("[data-act=simmode]").forEach(x => x.setAttribute("aria-pressed", x.dataset.k === simMode)); }
   else if (a === "pkveh") { parkVeh = b.dataset.k; if ($("parkbox")) { $("parkbox").innerHTML = parkBox(lastPark); applyLang(); } }
-  else if (a === "carr") { const hs = b.parentElement.querySelector(".hscroll"); hs.scrollBy({left: +b.dataset.d * hs.clientWidth * .85, behavior: "smooth"}); }
+  else if (a === "carr") {
+    const hs = b.parentElement.querySelector(".hscroll"), d = +b.dataset.d, base = hs.getBoundingClientRect().left, pos = c => c.getBoundingClientRect().left - base + hs.scrollLeft - 14;
+    const want = hs.scrollLeft + d * hs.clientWidth * .85, cards = [...hs.children].filter(c => d > 0 ? pos(c) > hs.scrollLeft + 4 : pos(c) < hs.scrollLeft - 4);
+    if (cards.length) { let best = cards[0]; cards.forEach(c => { if (Math.abs(pos(c) - want) < Math.abs(pos(best) - want)) best = c; }); ease(hs, Math.max(0, Math.min(hs.scrollWidth - hs.clientWidth, pos(best))), 650); }
+  }
   else if (a === "tsel") { towerSel = b.dataset.f; if ($("towerpanel")) { $("towerpanel").innerHTML = towerPanel(towerSel); document.querySelectorAll(".tfloor").forEach(x => x.setAttribute("aria-pressed", x.dataset.f === towerSel)); applyLang(); } }
   else if (a === "gotonotices") { const w = $("whatson"); if (w) w.scrollIntoView({behavior: "smooth", block: "start"}); }
   else if (a === "pact") { const k = b.dataset.k, i = plan.acts.indexOf(k); if (i < 0) plan.acts.push(k); else plan.acts.splice(i, 1); drawPlan(); }
