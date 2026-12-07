@@ -842,7 +842,7 @@ function myCard(t, MC) {
 }
 function myCard0(t, MC) {
   const pend = t.verification === "pending", rej = t.verification === "rejected", cm = MC.filter(c => c.code === t.code);
-  return "<div class='ticket " + (rej ? "normal" : t.urgency.toLowerCase()) + "'><div class='row'><span><span class='id'>" + t.code + "</span> <span class='badge " + bcls(t) + "'>" + (pend ? "Awaiting review" : rej ? "Could not be confirmed" : t.status) + "</span></span><span class='muted'>" + ago(t.created_at) + "</span></div><div><b>" + esc(t.category) + "</b>" + (t.location ? " at " + esc(t.location) : "") + "</div><div>" + esc(t.description) + "</div>" + photoHtml(t) +
+  return "<div class='ticket " + (rej ? "normal" : esc(String(t.urgency || "").toLowerCase())) + "'><div class='row'><span><span class='id'>" + esc(t.code) + "</span> <span class='badge " + bcls(t) + "'>" + (pend ? "Awaiting review" : rej ? "Could not be confirmed" : t.status) + "</span></span><span class='muted'>" + ago(t.created_at) + "</span></div><div><b>" + esc(t.category) + "</b>" + (t.location ? " at " + esc(t.location) : "") + "</div><div>" + esc(t.description) + "</div>" + photoHtml(t) +
     (!pend && !rej && t.kind === "fac" ? "<div class='muted'>Technician: " + (t.technician ? esc(t.technician) : "not assigned yet") + "</div>" : "") + ratingAndAlerts(t, pend, rej) +
     cm.map(c => "<div class='cm'><b>" + esc(c.author_label) + "</b> <span class='muted'>" + ago(c.created_at) + "</span><div>" + esc(c.body) + "</div></div>").join("") + "</div>";
 }
@@ -1654,7 +1654,7 @@ function pendingView() {
 /* ---------- Tenant view ---------- */
 function tcard(t, mine) {
   const lost = t.kind === "lost", done = t.status === "Resolved" || t.status === "Completed";
-  return "<div class='ticket " + t.urgency.toLowerCase() + "'><div class='row'><span><span class='id'>" + t.code + "</span> <span class='badge " + bcls(t) + "'>" + (done ? (lost ? "Resolved" : "Done") : t.status) + "</span></span><span class='muted'>" + ago(t.created_at) + "</span></div><div><b>" + esc(t.category) + "</b>" + (t.location ? " at " + esc(t.location) : "") + "</div><div>" + esc(t.description) + "</div>" + photoHtml(t) +
+  return "<div class='ticket " + esc(String(t.urgency || "").toLowerCase()) + "'><div class='row'><span><span class='id'>" + esc(t.code) + "</span> <span class='badge " + bcls(t) + "'>" + (done ? (lost ? "Resolved" : "Done") : t.status) + "</span></span><span class='muted'>" + ago(t.created_at) + "</span></div><div><b>" + esc(t.category) + "</b>" + (t.location ? " at " + esc(t.location) : "") + "</div><div>" + esc(t.description) + "</div>" + photoHtml(t) +
     (!mine && t.contact ? "<div class='muted'>Reporter contact: " + esc(t.contact) + "</div>" : "") + (mine && !lost && t.technician ? "<div class='muted'>Technician: " + esc(t.technician) + "</div>" : "") +
     notesBlock(t, !mine && !done ? "<button class='btn sm' data-act='tresolve' data-id='" + t.id + "'>Mark as done</button>" : "") + "</div>";
 }
@@ -1671,7 +1671,7 @@ async function loadTech() {
 }
 function jobCard(t) {
   const act = t.status === "Assigned" ? "<button class='btn sm' data-act='tstatus' data-id='" + t.id + "' data-s='In Progress'>Start work</button>" : t.status === "In Progress" ? "<button class='btn sm' data-act='tstatus' data-id='" + t.id + "' data-s='Completed'>Mark completed</button>" : "";
-  return "<div class='ticket " + t.urgency.toLowerCase() + "'><div class='row'><span><span class='id'>" + t.code + "</span> <span class='badge " + bcls(t) + "'>" + t.status + "</span></span><span class='muted'>" + ago(t.created_at) + "</span></div><div><b>" + esc(t.category) + "</b>" + (t.location ? " at " + esc(t.location) : "") + (t.urgency !== "Normal" ? ", priority " + t.urgency : "") + "</div>" + (t.store ? "<div class='muted'>Store: " + esc(t.store) + "</div>" : "") + "<div>" + esc(t.description) + "</div>" + photoHtml(t) + notesBlock(t, act) + "</div>";
+  return "<div class='ticket " + esc(String(t.urgency || "").toLowerCase()) + "'><div class='row'><span><span class='id'>" + esc(t.code) + "</span> <span class='badge " + bcls(t) + "'>" + t.status + "</span></span><span class='muted'>" + ago(t.created_at) + "</span></div><div><b>" + esc(t.category) + "</b>" + (t.location ? " at " + esc(t.location) : "") + (t.urgency !== "Normal" ? ", priority " + t.urgency : "") + "</div>" + (t.store ? "<div class='muted'>Store: " + esc(t.store) + "</div>" : "") + "<div>" + esc(t.description) + "</div>" + photoHtml(t) + notesBlock(t, act) + "</div>";
 }
 function techView() {
   const jobs = D.tickets.filter(t => t.technician === techRow.name && t.kind === "fac"), open = jobs.filter(t => t.status !== "Completed"), done = jobs.filter(t => t.status === "Completed").slice(0, 10);
@@ -1682,7 +1682,7 @@ function techView() {
 /* ---------- Admin view ---------- */
 function card(t) {
   const lost = t.kind === "lost", pend = t.verification === "pending", rej = t.verification === "rejected", ov = overdue(t), pr = prior(t);
-  let h = "<div class='ticket " + (rej ? "normal" : t.urgency.toLowerCase()) + (ov ? " overdue" : "") + "'><div class='row'><span><span class='id'>" + t.code + "</span> <span class='badge " + bcls(t) + "'>" + (pend ? "Awaiting review" : rej ? "Rejected" : t.status) + "</span>" + (ov ? " <span class='badge bad'>Overdue " + fmtH(ov) + "</span>" : "") + (pr ? " <span class='badge warn'>Repeat flag: " + pr + " rejected before</span>" : "") + "</span><span class='muted'>" + ago(t.created_at) + "</span></div>";
+  let h = "<div class='ticket " + (rej ? "normal" : esc(String(t.urgency || "").toLowerCase())) + (ov ? " overdue" : "") + "'><div class='row'><span><span class='id'>" + esc(t.code) + "</span> <span class='badge " + bcls(t) + "'>" + (pend ? "Awaiting review" : rej ? "Rejected" : t.status) + "</span>" + (ov ? " <span class='badge bad'>Overdue " + fmtH(ov) + "</span>" : "") + (pr ? " <span class='badge warn'>Repeat flag: " + pr + " rejected before</span>" : "") + "</span><span class='muted'>" + ago(t.created_at) + "</span></div>";
   h += "<div><b>" + esc(t.category) + "</b>" + (t.location ? " at " + esc(t.location) : "") + (t.urgency !== "Normal" ? ", priority " + t.urgency : "") + "</div><div>" + esc(t.description) + "</div>" + photoHtml(t);
   h += "<div class='muted'>" + (t.source === "tenant" ? "Tenant" : "Guest") + (t.store ? ", store: " + esc(t.store) : "") + (t.contact ? " | Contact: " + esc(t.contact) : "") + (!lost && t.technician ? " | Technician: " + esc(t.technician) : "") + (t.rating ? " | Rating: " + t.rating + "/5" : "") + "</div>";
   if (lost && !rej && t.status !== "Resolved") {

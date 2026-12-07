@@ -1,5 +1,5 @@
 /* AEON Mall BSD City: offline support and push notifications */
-const VERSION = "aeon-v12";
+const VERSION = "aeon-v13";
 const SHELL = ["./", "index.html", "manifest.webmanifest"];
 
 self.addEventListener("install", (e) => {
