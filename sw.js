@@ -1,9 +1,11 @@
 /* AEON Mall BSD City: offline support and push notifications */
-const VERSION = "aeon-v13";
-const SHELL = ["./", "index.html", "manifest.webmanifest"];
+const VERSION = "aeon-v14";
+const SHELL = ["./", "index.html", "manifest.webmanifest", "vendor/supabase.js",
+  "icon-180.png", "icon-192.png", "icon-512.png", "icon-512-maskable.png",
+  "images/aerial.webp", "images/atrium.webp", "images/evening.webp", "images/food-culture.webp", "images/mall-front.webp"];
 
 self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(VERSION).then((c) => c.addAll(SHELL).catch(() => {})).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(VERSION).then((c) => Promise.all(SHELL.map((u) => c.add(u).catch(() => {})))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener("activate", (e) => {

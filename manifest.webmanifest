@@ -1,7 +1,7 @@
 {
-  "name": "AEON Mall BSD City Reports",
-  "short_name": "AEON Reports",
-  "description": "Report mall issues, check parking, and manage reports for AEON Mall BSD City.",
+  "name": "AEON Mall BSD City",
+  "short_name": "AEON BSD City",
+  "description": "Live parking, store directory, mall map, visit planner and problem reports for AEON Mall BSD City.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
