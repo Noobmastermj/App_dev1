@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AEON Mall BSD City | Reports and Admin</title>
+<meta name="description" content="Live parking, store directory, lost and found and problem reports for AEON Mall BSD City.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AEON Mall BSD City">
+<meta property="og:title" content="AEON Mall BSD City: parking, stores and reports">
+<meta property="og:description" content="Check free parking, find a store and its floor, plan your visit, and report a problem.">
+<meta property="og:image" content="https://YOUR-USERNAME.github.io/YOUR-REPO/images/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <script>try{var t=localStorage.getItem("aeon_theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#8f1650">
@@ -550,11 +557,61 @@ a.ncard{text-decoration:none;color:#fff}a.ncard.event{color:#2a1a00}
 .sliderwrap:hover .sarr,.sliderwrap.active .sarr,.cwrap:hover .carr,.cwrap.active .carr,.sarr:focus-visible,.carr:focus-visible{opacity:1}
 .sarr:active,.carr:active{transform:translateY(-50%) scale(.94)}
 .hscroll{-webkit-overflow-scrolling:touch}
+
+/* ===== parking: ring gauges, and arrows that stay clear of the content on phones ===== */
+.ring{position:relative;width:96px;height:96px;flex:none}
+.ring svg{width:100%;height:100%;display:block}
+.ring circle{fill:none;stroke-width:9;stroke-linecap:round}
+.ring .rt{stroke:rgba(120,80,50,.15)}
+.ring .rf{stroke:var(--sc)}
+.ring .rn{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.ring .rn b{font-size:27px;font-weight:900;letter-spacing:-.02em;color:var(--sc)}
+.ring .rn span{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-top:3px}
+.ring.long .rn b{font-size:21px}
+.ring.big{width:116px;height:116px}.ring.big .rn b{font-size:34px}.ring.big.long .rn b{font-size:26px}
+@media(prefers-reduced-motion:no-preference){.ring .rf{animation:ringin .9s ease both}@keyframes ringin{from{stroke-dasharray:0 214}}}
+.lv{flex-direction:row;align-items:center;gap:14px;padding:14px 16px}
+.lv-info{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0}
+.lv-name{font-size:24px;font-weight:900;line-height:1}
+.lv-foot{font-size:13px}
+.pkgrid{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.pkbest{position:relative;padding-right:150px}
+.pkring{position:absolute;right:18px;top:50%;transform:translateY(-50%)}
+@media(max-width:700px){
+.sarr{top:auto;bottom:10px;transform:none;width:34px;height:34px;font-size:22px}
+.sarr:active{transform:scale(.94)}
+.carr{width:32px;height:32px;font-size:20px;top:40%}
+.carr.l{left:-10px}.carr.r{right:-10px}
+.pkbest{padding-right:128px}.pkring{right:12px}.ring.big{width:100px;height:100px}
+}
+
+/* ===== top bar fix: the menu keeps its own colours on top of the header ===== */
+@media(min-width:900px){
+.tabs{background:none;border:0;box-shadow:none}
+.tabs button{color:#fff}
+.tabs button[aria-pressed=true]{background:rgba(255,255,255,.2);color:#fff}
+}
+.hb{grid-template-columns:140px 1fr 44px}
+/* ===== ratings, promotions ===== */
+.rate{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.stars{font-size:22px;color:#d9a21b;letter-spacing:2px}
+.stars.pick{display:flex;gap:2px;margin:6px 0}
+.stars.pick button{background:none;border:0;font-size:32px;line-height:1;color:#d9d0c7;cursor:pointer;padding:2px 4px}
+.stars.pick button:hover,.stars.pick button:focus-visible{color:#e0a000}
+.ncard.promo{background:linear-gradient(145deg,#e07b00,#8f1650)}
+.livetag{color:var(--ok);font-weight:800}
+
+/* ===== directions ===== */
+.am-entrance{background:#8f1650}
+.routeline{stroke:var(--brand);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.routepin{position:absolute;width:18px;height:18px;border-radius:50%;background:#2b6fd6;border:3px solid #fff;transform:translate(-50%,-50%);box-shadow:0 2px 8px rgba(0,0,0,.4);z-index:3;pointer-events:none}
+.dirs{border:1.5px dashed var(--line);border-radius:18px;padding:14px;margin-top:14px}
+.dirs h3{margin:0 0 4px}
 </style>
 </head>
 <body>
 <header><div class="bar"><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><rect x="1.5" y="1.5" width="45" height="45" rx="12" fill="#8f1650" stroke="#fff" stroke-opacity=".85" stroke-width="2"/><path d="M15 20h18a1.5 1.5 0 0 1 1.5 1.6l-1 15A2 2 0 0 1 31.5 38h-15a2 2 0 0 1-2-1.9l-1-15A1.5 1.5 0 0 1 15 20z" fill="#fff"/><path d="M18.5 20v-2.5a5.5 5.5 0 0 1 11 0V20" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><path d="M19.5 29l3.3 3.3L29 26" fill="none" stroke="#8f1650" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><h1>AEON Mall BSD City<small>Reports and parking</small></h1><div class="hbtns"><button class="hbtn" data-act="view" data-v="account" aria-label="Account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span class="hlabel">Sign in</span></button><button class="hbtn" id="langbtn" data-act="lang" aria-label="Change language"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span id="langtxt">EN</span></button><button class="hbtn" id="themebtn" data-act="theme" aria-label="Switch theme"></button></div></div></header>
-<div id="offline" class="hidden" style="background:var(--warn);color:#1a1a1a;text-align:center;padding:8px;font-weight:700">You are offline. Parking and reports need an internet connection.</div>
+<div id="offline" class="hidden" style="background:var(--warn);color:#1a1a1a;text-align:center;padding:8px;font-weight:700">You are offline. The store directory still works. Parking and reports need an internet connection.</div>
 <main id="app"><div class="sk" style="height:150px"></div><div class="sk" style="height:96px;margin-top:14px"></div><div class="sk" style="height:96px;margin-top:14px"></div></main>
 <div id="sheet" class="sheet hidden" role="dialog" aria-modal="true" aria-label="Install the app"><div class="sheet-card"><h2>Install the app</h2><ol id="sheetbody"></ol><div id="sheetnote" class="muted" style="margin-bottom:12px"></div><button class="btn" style="width:100%" data-act="closesheet">Got it</button></div></div>
 <nav class="tabs" aria-label="Main">
@@ -570,9 +627,10 @@ a.ncard{text-decoration:none;color:#fff}a.ncard.event{color:#2a1a00}
 const SB_URL = "https://smgxmflhgdrubmyufxft.supabase.co";
 const SB_KEY = "sb_publishable_ADxUBk5XdjwSgicntwWFgg_BJIcNwsh";
 
+const VAPID_PUBLIC = ""; /* paste your VAPID public key here to turn on push alerts, see the README */
 const STORE_DATA = "180 SPM|FASHION|GF;Ace Hardware|GOODS|3MF;Adidas|FASHION|GF;AEON BSD CITY Dept Store 1F|FASHION|1F;AEON BSD CITY Dept Store 2F|FASHION|2F;AEON BSD CITY Supermarket GF|FOOD|GF;Asics|FASHION|GF;ATM CENTER (3F)|SERVICE|3F;ATM CENTER (GF)|SERVICE|GF;Auntie Anne's|FOOD|GF;B-Quik|SERVICE|GF;Baby Shop|FASHION|2F;Bakmi Ayam Alok|FOOD|3F;Bakmi GM|FOOD|2F;Bakso Afung|FOOD|3F;Bakso Malang Cak Rosso|FOOD|3F;Ban ban|FOOD|GF;Bank Mandiri|SERVICE|GF;BASGOR 89|FOOD|3F;Bath & Body Works|GOODS|GF;BCA|SERVICE|GF;Beard Papa|FOOD|GF;Beatrice Clothing|FASHION|2F;Beauty Scent|GOODS|GF;Bellamama|FOOD|GF;Beluga Jewellery|GOODS|1F;Bijin Nabe|FOOD|GF;Birkenstock|FASHION|1F;Blibli|GOODS|3F;BNI|SERVICE|GF;Bobo Tokyo|FASHION|1F;Boost Juice|FOOD|GF;Botanical Essentials|GOODS|1F;BRANZ (Property)|SERVICE|GF;Bugatea|FOOD|3F;Bugatea (2nd outlet)|FOOD|3F;Bungeoppang|FOOD|3F;Burger King|FOOD|3F;Burger King|FOOD|3MF;Buttonscarves|FASHION|2F;C&F perfumery|GOODS|GF;Calvin Klein|FASHION|GF;Casio|GOODS|1F;Chagee|FOOD|GF;Charles & Keith|FASHION|1F;Châteraisé|FOOD|GF;Chatime|FOOD|GF;CIMB Niaga Digital Lounge|SERVICE|GF;Cindy|GOODS|2F;Cinema XXI|ENTERTAINMENT|3F;Cold Stone|FOOD|GF;Colorbox|FASHION|2F;Converse|FASHION|GF;COWAY|GOODS|1F;Crocs|FASHION|1F;D'Crepes|FOOD|2F;Daiso Japan|GOODS|2F;Daniel Wellington|GOODS|1F;Dapur Solo|FOOD|2F;De Wasz Laundry|SERVICE|GF;Di Bawah Tangga|FOOD|2F;Digimap|GOODS|GF;Doner Kebab|FOOD|3F;DORE by LeTAO|FOOD|GF;Dough Lab|FOOD|GF;Dparis|GOODS|1F;Dum Dum Thai Tea|FOOD|3F;Dwidaya Tour|SERVICE|3F;Edogawa Sushi|FOOD|n/a;Eka Karya Orchid|GOODS|GF;Eprise|FASHION|2F;Erafone|GOODS|3F;Erha Store|GOODS|GF;Et Cetera|FASHION|1F;Everbest|FASHION|1F;Executive|FASHION|1F;Expat Roasters|FOOD|GF;Eyes Spice|GOODS|1F;Facility|FASHION|2F;Fan Fries|FOOD|3F;Fat Duck|FOOD|GF;Fitflop|GOODS|1F;Flying Tiger Copenhagen|GOODS|1F;Frank & Co|GOODS|GF;Fruitylicious|FOOD|3F;Garmin|GOODS|1F;Ginza Nail|SERVICE|1F;Gion Sushi|FOOD|GF;Giordano|FASHION|1F;Glam On|GOODS|2F;GMS BSD|SERVICE|1F;Gococo|FOOD|3F;Gramedia|GOODS|2F;Greyhound|FOOD|GF;GS Shop|GOODS|2F;Guardian|GOODS|GF;Guess|FASHION|GF;Guldens Mice|FOOD|3F;Gyukaku|FOOD|GF;Gyukatsu Kyoto Katsugyu|FOOD|GF;H&M|FASHION|1F;Haagen-Dazs|FOOD|3F;Haircode|SERVICE|2F;Happy Dental Clinic|SERVICE|n/a;Havaianas|GOODS|1F;Huawei|GOODS|3F;Hush Puppies|FASHION|1F;I Love Emas|SERVICE|2F;Ice Gentong|FOOD|3F;Ichiro|FOOD|3F;Ikkudo Ichi|FOOD|3F;Imperial Kitchen|FOOD|3F;Iqos|GOODS|GF;Itsu|GOODS|3F;Jewel Cafe|SERVICE|1F;Jittlada Thai Cuisine|FOOD|GF;Jolly Time|FOOD|3F;Kaneko Hannosuke|FOOD|GF;KFC|FOOD|3F;KFC|FOOD|3MF;Kiddycuts|SERVICE|2F;Kidz Station|GOODS|2F;Kimukatsu|FOOD|3F;Kluk Sandal|FASHION|GF;Koi Cafe|FOOD|1F;Kokuo Reflexology|SERVICE|3MF;Kopi Kenangan|FOOD|1F;Krispy Kreme|FOOD|GF;L'Occitane|GOODS|GF;Lacoste|FASHION|GF;Laxmi Tailor|FASHION|1F;LEGO|GOODS|1F;Levi's|FASHION|1F;Lewis Emma|FASHION|2F;Lock & Lock with Hello, Bebe|GOODS|2F;Loly Poly|GOODS|3F;Love, Bonito|FASHION|1F;M&G Life|GOODS|2F;Maison Tatsuya|FOOD|GF;Mama Roz|FOOD|1F;Mandalika Parfum|GOODS|2F;Marco Chop Shop|SERVICE|2F;Max Fashions|FASHION|2F;McDonald's|FOOD|3F;Megane Prince|GOODS|2F;Megaze Coffee|FOOD|3F;Melissa|FASHION|1F;Menya Sakura|FOOD|3F;Mi Home|GOODS|3F;Miniso|GOODS|2F;Minoshe|FASHION|2F;Miss Thai Boat Noodle|FOOD|3F;Moo Chuu|GOODS|2F;Mooimom|FASHION|2F;Mothercare & Early Learning Center|FASHION|2F;My Feet|FASHION|2F;Nanny's Pavillon|FOOD|GF;Nasgor Randang One|FOOD|3F;Nespresso|GOODS|GF;New Balance|FASHION|GF;New Era|FASHION|1F;Nike|FASHION|GF;Noodle King|FOOD|3F;Noodle King|FOOD|3MF;Nuansa Musik|SERVICE|3MF;Oh! Some|GOODS|2F;Ootoya|FOOD|GF;Oppo|GOODS|3F;Optik Melawai|GOODS|1F;Optik Seis|GOODS|1F;OWL Eyewear|GOODS|2F;Owndays|FASHION|2F;Paradise Dynasty|FOOD|GF;Pedro|FASHION|1F;Pempek Hoi|FOOD|3F;Pepperlunch|FOOD|3F;Pho Baba|FOOD|GF;Pika Piku Ice Cream|FOOD|3F;Pizza Marzano|FOOD|GF;Planet Sports. Asia|FASHION|1F;Playtopia|ENTERTAINMENT|3F;Playworks|GOODS|3F;Pokemon Mezastar|ENTERTAINMENT|3F;Polo|FASHION|1F;Puyo|FOOD|2F;Ramen Seirock-ya|FOOD|3F;Rejuve|FOOD|3F;Relx|GOODS|1F;Remboelan|FOOD|GF;Rempah Bistro|FOOD|GF;Rockstar Academy|SERVICE|3F;Rujak Kolam Medan|FOOD|3F;Sai Ramen|FOOD|3F;Samsonite|GOODS|1F;Samsung|GOODS|3F;Sate Dombud|FOOD|3F;Sate Padang Mak Syukur|FOOD|3F;Saturdays|GOODS|1F;Scandia|GOODS|2F;Secret Garden|GOODS|1F;Sephora|GOODS|1F;Shake Shake|FOOD|3F;Shihlin Taiwan Street Snacks|FOOD|GF;Shortcut Barbershop|SERVICE|2F;Shu Shu|FOOD|3F;Simply|FOOD|3F;Skechers|FASHION|GF;Skin+|SERVICE|2F;Skinfood|GOODS|GF;Smart Hand DIY|ENTERTAINMENT|2F;Smiggle|GOODS|2F;Social Affair|FOOD|GF;Sociolla|GOODS|GF;Soes Lelo|FOOD|3F;Solaria|FOOD|3F;Sop Ikan Batam|FOOD|3F;Sop Konro Cendana|FOOD|3F;Soto Betawi H. Mamat|FOOD|3F;Soto Mie Pak Kadir|FOOD|3F;Staccato|FASHION|1F;Starbucks Coffee|FOOD|GF;Steak 21|FOOD|3F;Steve Madden|FASHION|1F;Stop n Go|SERVICE|GF;Sukiya|FOOD|3F;Susu Mbok Darmi|FOOD|3F;Taucy|FOOD|3F;Tawan|FOOD|3F;The Bath Box|GOODS|GF;The Body Shop|GOODS|GF;The Chicken Rice Shop|FOOD|3F;The Palace|GOODS|GF;The RR Chocolate|FOOD|GF;This Is April|FASHION|2F;Tiga Semut|FOOD|3F;Tokio Sushi|FOOD|3F;Tokyo Belle|SERVICE|3F;Tommy Hilfiger|FASHION|GF;Toys City|GOODS|2F;Urban & Co|FASHION|2F;Urban Beats|GOODS|3F;Vans|GOODS|GF;Vines|FOOD|GF;VIVAIA|FASHION|1F;Wacoal|FASHION|2F;Wardah|GOODS|1F;Waroeng Teh Kotjok|FOOD|3F;Watson|GOODS|2F;White Noise|GOODS|GF;Wingstop|FOOD|3F;Wood|FASHION|1F;Yamada Best|GOODS|3F;Yayang|FASHION|2F;YEN PAO|FOOD|3F;Yole|FOOD|GF;Yoshinoya|FOOD|2F;Yves Rocher|GOODS|GF;Zenbu|FOOD|GF;Zoomoov|SERVICE|2F;UNIQLO|FASHION|1F;Foot Locker|FASHION|GF;Golden Lamian|FOOD|3F;Rokurenya|FOOD|3F;Dear Butter|FOOD|3F".split(";").map(x => x.split("|"));
 const ok = /^https:\/\//.test(SB_URL) && SB_KEY.length > 20;
-const sb = ok ? supabase.createClient(SB_URL, SB_KEY) : null;
+const sb = ok && typeof supabase !== "undefined" ? supabase.createClient(SB_URL, SB_KEY) : null;
 const GT_FAC = ["Toilet or cleanliness","Escalator or elevator","Spill or safety","Air conditioning","Electrical","Plumbing","Lighting","Other facility problem"];
 const STAGES = ["Submitted","Assigned","In Progress","Completed"];
 const STORES = STORE_DATA.map(([n, c, f]) => n + (f === "n/a" ? "" : " (" + f + ")")).sort((a, b) => a.localeCompare(b));
@@ -585,7 +643,7 @@ const fmtH = h => h < 48 ? Math.max(1, Math.round(h)) + " h" : Math.round(h / 24
 const codes = () => { try { return JSON.parse(localStorage.getItem("aeon_codes") || "[]"); } catch (e) { return []; } };
 const DEV = (() => { try { let d = localStorage.getItem("aeon_device"); if (!d) { d = (crypto.randomUUID ? crypto.randomUUID() : Date.now() + "-" + Math.random().toString(36).slice(2)); localStorage.setItem("aeon_device", d); } return d; } catch (e) { return ""; } })();
 const typing = () => document.activeElement && document.activeElement.matches && document.activeElement.matches("input,textarea,select");
-let view = "home", user = null, role = "none", profile = null, LANG = "en";
+let view = "home", user = null, role = "none", profile = null, LANG = "en", techRow = null;
 let D = {tickets:[], techs:[], parking:[], profiles:[], admins:[], comments:[], activity:[], notices:[]};
 const openN = new Set();
 try { LANG = localStorage.getItem("aeon_lang") === "id" ? "id" : "en"; } catch (e) {}
@@ -721,18 +779,21 @@ const bcls = t => t.verification === "pending" ? "s-mute" : t.verification === "
 function parkRow(l, ed) {
   const taken = l.capacity ? Math.min(100, Math.round((l.capacity - l.free) / l.capacity * 100)) : 100, full = l.free === 0;
   return "<div class='pk'><span><b>" + esc(l.level) + "</b>" + (l.direct_access ? "<br><span class='dtag'>Direct to mall</span>" : "") + "</span><span class='trk' style='background:var(--ok)'><i style='width:" + taken + "%;background:var(--bad)'></i></span>" +
-    (ed ? "<input type='number' min='0' max='" + l.capacity + "' value='" + l.free + "' data-act='park' data-id='" + esc(l.level) + "' aria-label='Free spaces on " + esc(l.level) + "'>" : "<span" + (full ? " style='color:var(--bad);font-weight:700'>Full" : ">" + l.free + " free") + "</span>") + "</div>";
+    (ed ? "<input type='number' min='0' max='" + l.capacity + "' value='" + l.free + "'" + (l.source === "sensor" ? " disabled title='Live from sensors'" : "") + " data-act='park' data-id='" + esc(l.level) + "' aria-label='Free spaces on " + esc(l.level) + "'>" : "<span" + (full ? " style='color:var(--bad);font-weight:700'>Full" : ">" + l.free + " free") + "</span>") + "</div>";
 }
 let parkVeh = "car", lastPark = [];
 function stat(l) {
   const r = l.capacity ? l.free / l.capacity : 0;
   return l.free === 0 ? ["full", "Full"] : r < .1 ? ["low", "Almost full"] : r < .3 ? ["warn", "Filling up"] : ["ok", "Plenty of space"];
 }
+function pkRing(free, cap, big) {
+  const C = 2 * Math.PI * 34, fp = cap ? Math.max(0, Math.min(1, free / cap)) : 0, t = free.toLocaleString("en-US");
+  return "<div class='ring" + (big ? " big" : "") + (t.length > 4 ? " long" : "") + "'><svg viewBox='0 0 80 80' aria-hidden='true'><circle class='rt' cx='40' cy='40' r='34'/><circle class='rf' cx='40' cy='40' r='34' transform='rotate(-90 40 40)' stroke-dasharray='" + (fp * C).toFixed(1) + " " + C.toFixed(1) + "'/></svg><div class='rn'><b>" + t + "</b><span>free</span></div></div>";
+}
 function lvCard(l) {
-  const st = stat(l), taken = Math.max(0, l.capacity - l.free), fp = l.capacity ? Math.max(0, Math.min(100, Math.round(l.free / l.capacity * 100))) : 0;
-  return "<div class='lv st-" + st[0] + "'><div class='lv-top'><b>" + esc(l.level) + "</b><span class='stchip'>" + st[1] + "</span></div>" + (l.direct_access ? "<div class='dtag'>Direct to mall</div>" : "") +
-    "<div class='lv-num'><b>" + l.free.toLocaleString("en-US") + "</b> <span>free</span></div><span class='trk fr'><i style='width:" + fp + "%'></i></span>" +
-    "<div class='lv-foot'><span>" + taken.toLocaleString("en-US") + " taken</span> &middot; <span>" + l.capacity.toLocaleString("en-US") + " total</span></div></div>";
+  const st = stat(l), taken = Math.max(0, l.capacity - l.free);
+  return "<div class='lv st-" + st[0] + "'>" + pkRing(l.free, l.capacity) + "<div class='lv-info'><b class='lv-name'>" + esc(l.level) + "</b><span class='stchip'>" + st[1] + "</span>" + (l.direct_access ? "<div class='dtag'>Direct to mall</div>" : "") +
+    "<div class='lv-foot'><span>" + taken.toLocaleString("en-US") + " taken</span> &middot; <span>" + l.capacity.toLocaleString("en-US") + " total</span>" + (l.source === "sensor" ? " &middot; <span class='livetag'>Live</span>" : "") + "</div></div></div>";
 }
 function bestSpot(L) {
   const open = L.filter(l => l.free > 0).sort((a, b) => b.free - a.free), direct = open.filter(l => l.direct_access && l.free >= 20);
@@ -746,15 +807,15 @@ const parkBox = P => {
   lastPark = P;
   const L = P.filter(l => l.vehicle === parkVeh), car = parkVeh === "car", best = bestSpot(L);
   const free = L.reduce((n, l) => n + l.free, 0), cap = L.reduce((n, l) => n + l.capacity, 0), up = P.reduce((m, l) => (l.updated_at && l.updated_at > m ? l.updated_at : m), "");
-  const old = up && (Date.now() - new Date(up)) > 3 * 36e5;
+  const old = up && (Date.now() - new Date(up)) > 3 * 36e5, sstale = L.some(l => l.source === "sensor" && (!l.sensor_updated_at || Date.now() - new Date(l.sensor_updated_at) > 20 * 6e4));
   const seg = "<div class='segx pkseg'><button data-act='pkveh' data-k='car' aria-pressed='" + car + "'>Cars</button><button data-act='pkveh' data-k='motorcycle' aria-pressed='" + !car + "'>Motorbikes</button></div>";
   const bestBox = !L.length ? "<div class='panel empty'><div>No parking data yet.</div></div>" : best ?
-    "<div class='pkbest st-" + stat(best)[0] + "'><div class='eyebrow'>" + (car ? "Best place to park right now" : "Most space for motorbikes right now") + "</div><div class='pkbig'><b class='serif'>" + esc(best.level) + "</b><span class='stchip'>" + stat(best)[1] + "</span></div><div class='pkline'>" + esc(best.building) + (best.direct_access ? " &middot; <b>Direct to mall</b>" : "") + "</div><div class='pkline'><b>" + best.free.toLocaleString("en-US") + "</b> <span>free spaces</span></div><div class='muted'>" + (best.direct_access ? "Walk straight into the mall from this level." : "This level has the most free spaces right now.") + "</div></div>" :
+    "<div class='pkbest st-" + stat(best)[0] + "'><div class='pkring'>" + pkRing(best.free, best.capacity, true) + "</div><div class='eyebrow'>" + (car ? "Best place to park right now" : "Most space for motorbikes right now") + "</div><div class='pkbig'><b class='serif'>" + esc(best.level) + "</b><span class='stchip'>" + stat(best)[1] + "</span></div><div class='pkline'>" + esc(best.building) + (best.direct_access ? " &middot; <b>Direct to mall</b>" : "") + "</div><div class='pkline'><b>" + best.free.toLocaleString("en-US") + "</b> <span>free spaces</span></div><div class='muted'>" + (best.direct_access ? "Walk straight into the mall from this level." : "This level has the most free spaces right now.") + "</div></div>" :
     "<div class='pkbest st-full'><div class='eyebrow'>Right now</div><div class='pkbig'><b class='serif'>Full</b></div><div class='pkline'>" + (car ? "All car levels are full right now. Try again in a few minutes, or use the motorbike levels." : "All motorbike levels are full right now. Try again in a few minutes.") + "</div></div>";
   return seg + bestBox + (cap ? "<div class='pktotal'><b>" + free.toLocaleString("en-US") + "</b> <span>" + (car ? "car spaces free of" : "motorbike spaces free of") + "</span> <b>" + cap.toLocaleString("en-US") + "</b></div>" : "") + parkGroups(L) +
-    (old ? "<div class='pkwarn'>These numbers were last updated <span>" + ago(up) + "</span>. Ask at the information desk if you need to be sure.</div>" : "");
+    (old ? "<div class='pkwarn'>These numbers were last updated <span>" + ago(up) + "</span>. Ask at the information desk if you need to be sure.</div>" : "") + (sstale ? "<div class='pkwarn'>Some live sensor readings have not updated for a while, so these numbers may be out of date.</div>" : "");
 }
-const KIND = {info:"Notice", closure:"Closure", event:"Event"};
+const KIND = {info:"Notice", closure:"Closure", event:"Event", promo:"Promotion"};
 const safeUrl = u => /^https?:\/\//i.test(u || "") ? u : "";
 const safeImg = u => typeof u === "string" && u.startsWith(SB_URL + "/storage/v1/object/public/") ? u : "";
 const cssUrl = u => encodeURI(u).replace(/['()]/g, c => "%" + c.charCodeAt(0).toString(16));
@@ -782,13 +843,55 @@ function myCard(t, MC) {
 function myCard0(t, MC) {
   const pend = t.verification === "pending", rej = t.verification === "rejected", cm = MC.filter(c => c.code === t.code);
   return "<div class='ticket " + (rej ? "normal" : t.urgency.toLowerCase()) + "'><div class='row'><span><span class='id'>" + t.code + "</span> <span class='badge " + bcls(t) + "'>" + (pend ? "Awaiting review" : rej ? "Could not be confirmed" : t.status) + "</span></span><span class='muted'>" + ago(t.created_at) + "</span></div><div><b>" + esc(t.category) + "</b>" + (t.location ? " at " + esc(t.location) : "") + "</div><div>" + esc(t.description) + "</div>" + photoHtml(t) +
-    (!pend && !rej && t.kind === "fac" ? "<div class='muted'>Technician: " + (t.technician ? esc(t.technician) : "not assigned yet") + "</div>" : "") +
+    (!pend && !rej && t.kind === "fac" ? "<div class='muted'>Technician: " + (t.technician ? esc(t.technician) : "not assigned yet") + "</div>" : "") + ratingAndAlerts(t, pend, rej) +
     cm.map(c => "<div class='cm'><b>" + esc(c.author_label) + "</b> <span class='muted'>" + ago(c.created_at) + "</span><div>" + esc(c.body) + "</div></div>").join("") + "</div>";
+}
+const pushOK = () => !!VAPID_PUBLIC && "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
+const alertsBtn = () => pushOK() ? "<button class='btn alt sm' data-act='pushon'>Alerts</button>" : "";
+function b64(s) { const p = "=".repeat((4 - s.length % 4) % 4), r = atob((s + p).replace(/-/g, "+").replace(/_/g, "/")); return Uint8Array.from([...r].map(c => c.charCodeAt(0))); }
+async function enablePush(code) {
+  if (!pushOK()) { toast("Alerts are not available on this device."); return false; }
+  if (!need()) return false;
+  try {
+    const perm = await Notification.requestPermission();
+    if (perm !== "granted") { toast("Alerts are blocked in your browser settings."); return false; }
+    const reg = await navigator.serviceWorker.ready; let sub = await reg.pushManager.getSubscription();
+    if (!sub) sub = await reg.pushManager.subscribe({userVisibleOnly: true, applicationServerKey: b64(VAPID_PUBLIC)});
+    const j = sub.toJSON(), {error} = await sb.rpc("save_push", {p_endpoint: j.endpoint, p_p256dh: j.keys.p256dh, p_auth: j.keys.auth, p_ticket_code: code || ""});
+    if (error) { toast("Failed: " + error.message); return false; }
+    toast("Alerts are on"); return true;
+  } catch (e) { toast("Could not turn on alerts: " + (e.message || e)); return false; }
+}
+async function disablePush() {
+  try { const reg = await navigator.serviceWorker.ready, sub = await reg.pushManager.getSubscription(); if (sub) { if (sb) await sb.rpc("remove_push", {p_endpoint: sub.endpoint}); await sub.unsubscribe(); } toast("Alerts are off"); } catch (e) { toast("Could not turn off alerts."); }
+}
+function pushBtn0(t) {
+  if (!pushOK()) return "";
+  const full = codes().find(c => c.startsWith(t.code + "-")); if (!full) return "";
+  let on = []; try { on = JSON.parse(localStorage.getItem("aeon_push_codes") || "[]"); } catch (e) {}
+  return on.includes(full) ? "<div class='muted' style='margin-top:8px'>Alerts are on for this report.</div>" : "<div class='acts'><button class='btn alt sm' data-act='pushticket' data-code='" + esc(full) + "'>Notify me about updates</button></div>";
+}
+function ratingAndAlerts(t, pend, rej) {
+  const done = t.status === "Completed" || t.status === "Resolved";
+  if (pend || rej || !done) return pend || rej ? "" : pushBtn0(t);
+  if (t.rating) return "<div class='rate done'><b>Your rating</b> <span class='stars'>" + "\u2605".repeat(t.rating) + "\u2606".repeat(5 - t.rating) + "</span>" + (t.rating_comment ? "<div class='muted'>" + esc(t.rating_comment) + "</div>" : "") + "<div class='muted'>Thank you for your feedback.</div></div>";
+  const full = codes().find(c => c.startsWith(t.code + "-")); if (!full) return "";
+  return "<div class='rate'><b>How did we do?</b><div class='stars pick'>" + [1, 2, 3, 4, 5].map(n => "<button type='button' data-act='rate' data-n='" + n + "' data-code='" + esc(full) + "' aria-label='" + n + " out of 5'>\u2605</button>").join("") + "</div><textarea maxlength='300' placeholder='Tell us more (optional)' style='min-height:56px'></textarea></div>";
 }
 async function pubData() {
   const c = codes(), none = Promise.resolve({data: []});
-  const [pk, nt, mine, mc] = await Promise.all([sb.from("parking").select("*").order("sort").order("level"), sb.from("notices").select("*").order("created_at", {ascending: false}), c.length ? sb.rpc("my_tickets", {p_codes: c}) : none, c.length ? sb.rpc("my_comments", {p_codes: c}) : none]);
-  return {P: SIM ? simRows(pk.data || []) : (pk.data || []), N: nt.data || [], M: mine.data || [], MC: mc.data || []};
+  const fin = o => { o.P = SIM ? simRows(o.P) : o.P; return o; };
+  try {
+    if (!sb) throw new Error("offline");
+    const [pk, nt, mine, mc] = await Promise.all([sb.from("parking").select("*").order("sort").order("level"), sb.from("notices").select("*").order("created_at", {ascending: false}), c.length ? sb.rpc("my_tickets", {p_codes: c}) : none, c.length ? sb.rpc("my_comments", {p_codes: c}) : none]);
+    if (pk.error || nt.error) throw (pk.error || nt.error);
+    const o = {P: pk.data || [], N: (nt.data || []).filter(n => !n.status || n.status === "approved"), M: mine.data || [], MC: mc.data || []};
+    try { localStorage.setItem("aeon_pub", JSON.stringify({t: Date.now(), P: o.P, N: o.N})); } catch (e) {}
+    return fin(o);
+  } catch (e) {
+    let s = {}; try { s = JSON.parse(localStorage.getItem("aeon_pub") || "{}"); } catch (x) {}
+    return fin({P: s.P || [], N: s.N || [], M: [], MC: [], cached: s.t || 1});
+  }
 }
 /* ---------- Demo mode: simulated live parking (this device only, nothing is saved) ---------- */
 let SIM = false, simMode = "normal", simBase = [], simFree = {};
@@ -903,10 +1006,10 @@ function dirBody() {
     return "<div class='crumbs'><button data-act='dclose'>Back to the list</button></div><div class='panel'><div class='row' style='align-items:center;justify-content:flex-start;gap:14px;flex-wrap:nowrap'>" + av(s0, true) + "<h2 style='margin:0;flex:1'>" + esc(s0.name) + "</h2>" + heart(s0) + "<span class='badge floor f-" + fcls(s0.floor) + "'>" + floorTag(s0.floor) + "</span></div>" +
       "<div class='muted'><span>" + catName(s0.cat) + "</span> &rsaquo; <span>" + s0.sub + "</span></div><p class='sdesc'>" + esc(desc(s0)) + "</p>" +
       "<div class='bigfloor f-" + fcls(s0.floor) + "'>" + (s0.floor === "n/a" ? "?" : s0.floor) + "</div><div><b>" + FLOOR_NAME[s0.floor] + "</b></div>" +
-      unitLine(s0) + miniMap(s0) + "<p class='muted'>The mall website lists the floor only. It does not give a unit number or a spot on the floor, so use the directory boards in the mall or ask at the information desk to find the exact position.</p>" +
+      unitLine(s0) + miniMap(s0) + directionsBlock(s0) + "<p class='muted'>The mall website lists the floor only. It does not give a unit number or a spot on the floor, so use the directory boards in the mall or ask at the information desk to find the exact position.</p>" +
       (same.length ? "<div class='muted' style='margin-top:10px'>Also on this floor in this group:</div><div>" + same.map(x => esc(x.name)).join(", ") + "</div>" : "") +
       (EXTRA.has(s0.name) ? "<p class='muted'>This store was on the website list earlier but not in the latest copy. Check that it is still open.</p>" : "") +
-      "<div class='acts'><button class='btn sm' data-act='gostore' data-kind='report' data-store='" + esc(s0.key) + "'>Report a problem here</button><button class='btn alt sm' data-act='gostore' data-kind='lost' data-store='" + esc(s0.key) + "'>Lost or found something here</button></div></div>";
+      "<div class='acts'><button class='btn sm' data-act='sharestore' data-i='" + s0.i + "'>Share</button><button class='btn alt sm' data-act='gostore' data-kind='report' data-store='" + esc(s0.key) + "'>Report a problem here</button><button class='btn alt sm' data-act='gostore' data-kind='lost' data-store='" + esc(s0.key) + "'>Lost or found something here</button></div></div>";
   }
   const q = dir.q.trim().toLowerCase();
   if (q) {
@@ -1037,10 +1140,10 @@ function quick(k) {
 }
 async function parkingView() {
   const d = await pubData(), up = d.P.reduce((m, l) => (l.updated_at && l.updated_at > m ? l.updated_at : m), "");
-  return "<div style='max-width:720px;margin:0 auto'><div class='pbanner' style='--img:url(images/aerial.jpg);--pos:center 60%'><h2>Where should I park?</h2><div class='sub'>See which level has free spaces before you drive in.</div></div>" + simBar() + "<div id='parkbox'>" + parkBox(d.P) + "</div>" +
+  return "<div style='max-width:720px;margin:0 auto'><div class='pbanner' style='--img:url(images/aerial.jpg);--pos:center 60%'><h2>Where should I park?</h2><div class='sub'>See which level has free spaces before you drive in.</div></div>" + simBar() + (d.cached ? "<div class='pkwarn'>You are offline. These numbers were saved " + ago(new Date(d.cached).toISOString()) + ".</div>" : "") + "<div id='parkbox'>" + parkBox(d.P) + "</div>" +
     "<div class='panel' style='margin-top:18px'><h3>How to read this page</h3><ul class='gl'><li>Each card is one parking level.</li><li>The bar shows free space. The longer the bar, the more room there is.</li><li>Levels marked Direct to mall connect straight into the mall.</li><li>Mall staff update the numbers by hand, so they can be a few minutes behind.</li></ul></div>" +
     (up ? "<div class='muted' style='margin-top:10px'>Last updated <span>" + ago(up) + "</span></div>" : "") +
-    "<div class='acts'><button class='btn alt sm' data-act='view' data-v='getting'>How to get here</button></div></div>";
+    "<div class='acts'><button class='btn sm' data-act='sharepark'>Share</button><button class='btn alt sm' data-act='view' data-v='getting'>How to get here</button></div></div>";
 }
 const myList = (d, kind) => { const M = d.M.filter(t => !kind || t.kind === kind); return M.length ? M.map(t => myCard(t, d.MC)).join("") : "<div class='panel empty'><span class='ticon'>" + ICON.report + "</span><div>No reports yet. Use the form to send your first one.</div></div>"; };
 async function reportView(mode) {
@@ -1076,7 +1179,20 @@ function desc(x) {
   const d = DESCS[x.name]; if (d) return idl ? d[1] : d[0];
   const g = SUBDESC[x.sub]; return g ? g[idl ? 1 : 0] : "";
 }
-async function loadInfo() { if (!sb) return; try { const r = await sb.from("store_info").select("*"); INFO = {}; (r.data || []).forEach(x => { INFO[x.store] = x; }); } catch (e) {} buildStores(); dir.store = null; mapSel.i = null; }
+async function loadInfo() {
+  let rows = null;
+  try { if (sb) { const r = await sb.from("store_info").select("*"); if (!r.error) { rows = r.data || []; try { localStorage.setItem("aeon_info", JSON.stringify(rows)); } catch (e) {} } } } catch (e) {}
+  if (!rows) { try { rows = JSON.parse(localStorage.getItem("aeon_info") || "[]"); } catch (e) { rows = []; } }
+  INFO = {}; rows.forEach(x => { INFO[x.store] = x; }); buildStores(); dir.store = null; mapSel.i = null;
+}
+let POINTS = [];
+async function loadPoints() {
+  let rows = null;
+  try { if (sb) { const r = await sb.from("map_points").select("*"); if (!r.error) { rows = r.data || []; try { localStorage.setItem("aeon_points", JSON.stringify(rows)); } catch (e) {} } } } catch (e) {}
+  if (!rows) { try { rows = JSON.parse(localStorage.getItem("aeon_points") || "[]"); } catch (e) { rows = []; } }
+  POINTS = rows; Object.keys(AMEN).forEach(k => delete AMEN[k]);
+  rows.forEach(r => { const A = AMEN[r.floor] || (AMEN[r.floor] = {}); (A[r.kind] || (A[r.kind] = [])).push([+r.x, +r.y]); });
+}
 function compressPng(file) {
   return new Promise((res, rej) => {
     const img = new Image(), u = URL.createObjectURL(file);
@@ -1187,12 +1303,14 @@ const AM_ICON = {
   steps: "<svg viewBox='0 0 24 24'><path d='M3 19h5v-5h5V9h5V5h3'/></svg>",
   toilet: "<svg viewBox='0 0 24 24'><circle cx='12' cy='5' r='2.3' fill='currentColor' stroke='none'/><path d='M8.5 21v-8l1.5-3h4l1.5 3v8M12 10v11'/></svg>"
 };
-const mapAm = {lift: true, steps: false, toilet: false};
+const mapAm = {lift: true, steps: false, toilet: false, entrance: false};
+AM_LABEL.entrance = "Entrance";
+AM_ICON.entrance = "<svg viewBox='0 0 24 24'><path d='M10 4h8v16h-8M3 12h10M10 9l3 3-3 3'/></svg>";
 const mapOpt = {mode: "digital", z: 1};
 const MAP_COL = {FASHION: "#8fc99a", GOODS: "#7fbfe3", FOOD: "#f2a65a", SERVICE: "#b39ddb", ENTERTAINMENT: "#e56aa3"};
 function nearestAm(f, px, py) {
   const out = {}, A = AMEN[f]; if (!A) return out;
-  for (const t in A) { let b = null, bd = 1e9; A[t].forEach(q => { const d = Math.hypot((q[0] - px) * AR[f], q[1] - py); if (d < bd) { bd = d; b = q; } }); if (b) out[t] = b; }
+  for (const t in A) { if (t === "entrance") continue; let b = null, bd = 1e9; A[t].forEach(q => { const d = Math.hypot((q[0] - px) * AR[f], q[1] - py); if (d < bd) { bd = d; b = q; } }); if (b) out[t] = b; }
   return out;
 }
 function miniMap(x) {
@@ -1208,6 +1326,127 @@ function miniMap(x) {
 /* Unit numbers read from the mall's directory boards (Oct 2026). Used to help place pins. */
 const UNITS = {"AEON BSD CITY Supermarket GF (GF)": "001", "Rempah Bistro (GF)": "002, 003", "Gion Sushi (GF)": "005, 038", "Pizza Marzano (GF)": "007", "Starbucks Coffee (GF)": "008", "Social Affair (GF)": "009", "Maison Tatsuya (GF)": "010", "Nanny's Pavillon (GF)": "011", "The RR Chocolate (GF)": "012, 015", "Zenbu (GF)": "017", "Jittlada Thai Cuisine (GF)": "018", "Ootoya (GF)": "022", "Ban ban (GF)": "039", "Auntie Anne's (GF)": "042", "Beard Papa (GF)": "043", "Boost Juice (GF)": "045", "Chatime (GF)": "046", "Shihlin Taiwan Street Snacks (GF)": "047", "Châteraisé (GF)": "048", "Cold Stone (GF)": "049", "Pho Baba (GF)": "082", "Gyukaku (GF)": "083, 085", "Expat Roasters (GF)": "FC01", "Gyukatsu Kyoto Katsugyu (GF)": "FC02", "Paradise Dynasty (GF)": "FC03", "Remboelan (GF)": "FC05", "Bijin Nabe (GF)": "FC06", "Fat Duck (GF)": "FC07", "Chagee (GF)": "FC08A", "Kaneko Hannosuke (GF)": "FC08B", "Greyhound (GF)": "FC09", "Dough Lab (GF)": "FC10", "DORE by LeTAO (GF)": "FC10B", "Yole (GF)": "CLG03B", "L'Occitane (GF)": "027", "The Palace (GF)": "030", "Frank & Co (GF)": "031A, 031B", "180 SPM (GF)": "032", "C&F perfumery (GF)": "033, 035", "Sociolla (GF)": "036, 037", "Vines (GF)": "058", "Guardian (GF)": "059", "Beauty Scent (GF)": "060", "Yves Rocher (GF)": "061", "Skinfood (GF)": "062", "Erha Store (GF)": "063", "Bath & Body Works (GF)": "065", "The Body Shop (GF)": "066, 067", "Digimap (GF)": "079A", "Eka Karya Orchid (GF)": "IC06", "White Noise (GF)": "CLG10", "Nespresso (GF)": "CLG11", "ATM CENTER (GF) (GF)": "041A", "De Wasz Laundry (GF)": "041", "Stop n Go (GF)": "050", "CIMB Niaga Digital Lounge (GF)": "052", "BNI (GF)": "055, 057", "Bank Mandiri (GF)": "079B", "BCA (GF)": "080A, 081A", "B-Quik (GF)": "P01", "BRANZ (Property) (GF)": "IC03", "Iqos (GF)": "CLG06B", "Asics (GF)": "023", "Adidas (GF)": "025", "Guess (GF)": "029", "Tommy Hilfiger (GF)": "068, 069", "Calvin Klein (GF)": "070", "Lacoste (GF)": "071, 072", "Foot Locker (GF)": "073, 075", "Vans (GF)": "077", "New Balance (GF)": "078A, 078B", "Converse (GF)": "080", "AEON BSD CITY Dept Store 1F (1F)": "101", "Hush Puppies (1F)": "103", "Giordano (1F)": "105", "Optik Seis (1F)": "106", "Optik Melawai (1F)": "107", "LEGO (1F)": "108", "VIVAIA (1F)": "109", "Charles & Keith (1F)": "110", "Garmin (1F)": "110A", "H&M (1F)": "111, 119", "UNIQLO (1F)": "121, 122", "Planet Sports. Asia (1F)": "123", "Skechers (GF)": "125", "Executive (1F)": "126, 127", "Saturdays (1F)": "128", "New Era (1F)": "129", "Fitflop (1F)": "130", "Staccato (1F)": "131", "Bobo Tokyo (1F)": "132", "Flying Tiger Copenhagen (1F)": "133", "Sephora (1F)": "135, 136, 137A", "Ginza Nail (1F)": "137", "Birkenstock (1F)": "138A", "Steve Madden (1F)": "138B", "Love, Bonito (1F)": "139", "Pedro (1F)": "140", "Wood (1F)": "141", "Laxmi Tailor (1F)": "142", "Polo (1F)": "143", "Samsonite (1F)": "145", "Crocs (1F)": "146", "Et Cetera (1F)": "147", "Everbest (1F)": "148", "Melissa (1F)": "149", "Levi's (1F)": "106A", "Havaianas (1F)": "IC103", "COWAY (1F)": "IC105", "Daniel Wellington (1F)": "IC105A", "Koi Cafe (1F)": "IC102", "Relx (1F)": "IC107", "Beluga Jewellery (1F)": "CL101", "Casio (1F)": "CL102", "Dparis (1F)": "CL107", "Eyes Spice (1F)": "CL108", "Wardah (1F)": "CL109", "Secret Garden (1F)": "CL110", "Botanical Essentials (1F)": "CL111", "Kopi Kenangan (1F)": "120", "Jewel Cafe (1F)": "OD1", "AEON BSD CITY Dept Store 2F (2F)": "201", "Toys City (2F)": "205", "Wacoal (2F)": "209", "Minoshe (2F)": "210", "Lewis Emma (2F)": "211", "Mothercare & Early Learning Center (2F)": "219, 220", "Max Fashions (2F)": "221, 227", "Facility (2F)": "228", "Baby Shop (2F)": "245, 246", "This Is April (2F)": "252", "Buttonscarves (2F)": "260", "Beatrice Clothing (2F)": "261", "Colorbox (2F)": "262, 263", "My Feet (2F)": "265A", "Urban & Co (2F)": "266", "Eprise (2F)": "267", "Smiggle (2F)": "212", "Smart Hand DIY (2F)": "215", "GS Shop (2F)": "216", "Lock & Lock with Hello, Bebe (2F)": "217", "Kidz Station (2F)": "218", "M&G Life (2F)": "229, 230", "Yayang (2F)": "231", "Cindy (2F)": "232", "Scandia (2F)": "235, 237", "Gramedia (2F)": "238", "Glam On (2F)": "249", "Megane Prince (2F)": "253", "Owndays (2F)": "255", "OWL Eyewear (2F)": "268", "Miniso (2F)": "269, 270", "Mandalika Parfum (2F)": "CL208", "Moo Chuu (2F)": "CL209", "Zoomoov (2F)": "CL201", "Kiddycuts (2F)": "241", "Haircode (2F)": "242", "Watson (2F)": "247", "Skin+ (2F)": "248", "Shortcut Barbershop (2F)": "250", "I Love Emas (2F)": "258", "Happy Dental Clinic": "258A", "Marco Chop Shop (2F)": "259", "Bakmi GM (2F)": "202, 203", "Yoshinoya (2F)": "240", "Dapur Solo (2F)": "257", "D'Crepes (2F)": "IC205", "Puyo (2F)": "CL207", "Rockstar Academy (3F)": "301", "Yamada Best (3F)": "302, 303", "The Chicken Rice Shop (3F)": "305", "Solaria (3F)": "306", "Noodle King (3F)": "307", "Burger King (3F)": "309", "KFC (3F)": "310", "Erafone (3F)": "312", "Samsung (3F)": "315", "Playtopia (3F)": "322, 323", "Playworks (3F)": "319", "Blibli (3F)": "320", "Cinema XXI (3F)": "321", "Loly Poly (3F)": "325", "Huawei (3F)": "327", "Itsu (3F)": "328", "Mi Home (3F)": "330", "Oppo (3F)": "332, 333", "Dwidaya Tour (3F)": "335", "Tokyo Belle (3F)": "336", "Pepperlunch (3F)": "338", "Kimukatsu (3F)": "340", "Imperial Kitchen (3F)": "341", "Tawan (3F)": "343", "Steak 21 (3F)": "345, 346", "Wingstop (3F)": "347", "Sukiya (3F)": "348", "Fan Fries (3F)": "349", "ATM CENTER (3F) (3F)": "350", "Bakso Malang Cak Rosso (3F)": "FC01", "Bakmi Ayam Alok (3F)": "FC02", "Sop Ikan Batam (3F)": "FC03", "Doner Kebab (3F)": "FC05", "Soto Mie Pak Kadir (3F)": "FC06", "Sate Padang Mak Syukur (3F)": "FC10", "Soto Betawi H. Mamat (3F)": "FC11", "Rujak Kolam Medan (3F)": "FC12", "Sate Dombud (3F)": "FC15", "Nasgor Randang One (3F)": "FC16", "Sop Konro Cendana (3F)": "FC17", "Miss Thai Boat Noodle (3F)": "FC20", "Megaze Coffee (3F)": "FC21", "Shake Shake (3F)": "FC102", "Pika Piku Ice Cream (3F)": "FC103", "Shu Shu (3F)": "FC105", "Ice Gentong (3F)": "FC106", "Pempek Hoi (3F)": "FC107", "Simply (3F)": "FC108", "Guldens Mice (3F)": "FC110", "YEN PAO (3F)": "FC111", "Fruitylicious (3F)": "FC112", "Bungeoppang (3F)": "FC115", "Susu Mbok Darmi (3F)": "FC116", "Dum Dum Thai Tea (3F)": "FC117", "BASGOR 89 (3F)": "FC118", "Sai Ramen (3F)": "RV01", "Ichiro (3F)": "RV02", "Ikkudo Ichi (3F)": "RV03", "Ramen Seirock-ya (3F)": "RV05", "Menya Sakura (3F)": "RV07", "Tokio Sushi (3F)": "RV08", "Gococo (3F)": "IC302", "Jolly Time (3F)": "IC305", "Waroeng Teh Kotjok (3F)": "IC306", "Taucy (3F)": "IC307", "Bugatea (3F)": "CL301", "McDonald's (3F)": "CL306", "Haagen-Dazs (3F)": "CL307", "Soes Lelo (3F)": "CL308", "Rejuve (3F)": "CL309", "Dear Butter (3F)": "CL310", "Tiga Semut (3F)": "CL311"};
 const unitLine = x => UNITS[x.key] ? "<div class='muted' style='margin-top:6px'>Unit " + esc(UNITS[x.key]) + "</div>" : "";
+function shareOut(o) {
+  if (navigator.share) navigator.share(o).catch(() => {});
+  else if (navigator.clipboard) navigator.clipboard.writeText(o.text + "\n" + o.url).then(() => toast("Copied"), () => toast(o.url));
+  else toast(o.url);
+}
+const siteUrl = () => location.origin + location.pathname;
+function routeFromHash() {
+  let m = ""; try { m = decodeURIComponent(location.hash.slice(1)); } catch (e) {}
+  if (m.startsWith("store=")) { const x = STORE_OBJ.find(o => o.key === m.slice(6)); if (x) { dir.store = x.i; dir.q = ""; dir.fl = null; dir.cat = null; dir.sub = null; view = "stores"; return true; } }
+  if (m.startsWith("go=") && ["home", "parking", "report", "lost", "plan", "stores", "account", "getting"].includes(m.slice(3))) { view = m.slice(3); return true; }
+  return false;
+}
+addEventListener("hashchange", () => { if (routeFromHash()) { window.scrollTo(0, 0); render(); } });
+/* ---------- Walking directions: find a route through the corridors of the floor plan ---------- */
+const GW = 360;
+function gridFromRGBA(d, w, h) {
+  const g = new Uint8Array(w * h);
+  for (let i = 0; i < w * h; i++) {
+    const r = d[i * 4], gg = d[i * 4 + 1], b = d[i * 4 + 2], mx = Math.max(r, gg, b), mn = Math.min(r, gg, b), v = mx / 255, s = mx ? (mx - mn) / mx : 0;
+    g[i] = (s < 0.22 && v > 0.55) ? (v > 0.965 && s < 0.03 ? 2 : 1) : 0;
+  }
+  return g;
+}
+function carve(g, w, h, cx, cy, r) {
+  for (let y = Math.max(0, cy - r); y <= Math.min(h - 1, cy + r); y++) for (let x = Math.max(0, cx - r); x <= Math.min(w - 1, cx + r); x++) if ((x - cx) * (x - cx) + (y - cy) * (y - cy) <= r * r && !g[y * w + x]) g[y * w + x] = 1;
+}
+function astar(g, w, h, sx, sy, tx, ty) {
+  const N = w * h, dist = new Float32Array(N).fill(Infinity), prev = new Int32Array(N).fill(-1), done = new Uint8Array(N), H = [];
+  const push = (f, i) => { H.push([f, i]); let k = H.length - 1; while (k > 0) { const p = (k - 1) >> 1; if (H[p][0] <= H[k][0]) break; [H[p], H[k]] = [H[k], H[p]]; k = p; } };
+  const pop = () => { const top = H[0], last = H.pop(); if (H.length) { H[0] = last; let k = 0; for (;;) { let l = 2 * k + 1, r = l + 1, m = k; if (l < H.length && H[l][0] < H[m][0]) m = l; if (r < H.length && H[r][0] < H[m][0]) m = r; if (m === k) break; [H[m], H[k]] = [H[k], H[m]]; k = m; } } return top; };
+  const oct = (x, y) => { const dx = Math.abs(x - tx), dy = Math.abs(y - ty); return (dx + dy) + (1.414 - 2) * Math.min(dx, dy); };
+  const s = sy * w + sx, t = ty * w + tx; dist[s] = 0; push(oct(sx, sy), s);
+  while (H.length) {
+    const i = pop()[1]; if (done[i]) continue; done[i] = 1; if (i === t) break;
+    const x = i % w, y = (i / w) | 0;
+    for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+      if (!dx && !dy) continue; const nx = x + dx, ny = y + dy; if (nx < 0 || ny < 0 || nx >= w || ny >= h) continue;
+      const n = ny * w + nx, c = g[n]; if (!c || done[n]) continue;
+      if (dx && dy && (!g[y * w + nx] || !g[ny * w + x])) continue;
+      const nd = dist[i] + (dx && dy ? 1.414 : 1) * (c === 2 ? 3 : 1);
+      if (nd < dist[n]) { dist[n] = nd; prev[n] = i; push(nd + oct(nx, ny), n); }
+    }
+  }
+  if (!done[t]) return null;
+  const out = []; for (let i = t; i !== -1; i = prev[i]) out.push([i % w, (i / w) | 0]); return out.reverse();
+}
+function simplify(p, eps) {
+  if (p.length < 3) return p;
+  const [a, b] = [p[0], p[p.length - 1]]; let md = 0, mi = 0;
+  for (let i = 1; i < p.length - 1; i++) { const d = Math.abs((b[0] - a[0]) * (a[1] - p[i][1]) - (a[0] - p[i][0]) * (b[1] - a[1])) / (Math.hypot(b[0] - a[0], b[1] - a[1]) || 1); if (d > md) { md = d; mi = i; } }
+  if (md <= eps) return [a, b];
+  return simplify(p.slice(0, mi + 1), eps).slice(0, -1).concat(simplify(p.slice(mi), eps));
+}
+const gridCache = {};
+function loadGrid(f) {
+  if (gridCache[f]) return gridCache[f];
+  return gridCache[f] = new Promise(res => {
+    const img = new Image();
+    img.onload = () => { const w = GW, hh = Math.max(1, Math.round(GW * img.naturalHeight / img.naturalWidth)), c = document.createElement("canvas"); c.width = w; c.height = hh; const x = c.getContext("2d", {willReadFrequently: true}); x.drawImage(img, 0, 0, w, hh); try { res({g: gridFromRGBA(x.getImageData(0, 0, w, hh).data, w, hh), w, h: hh}); } catch (e) { res(null); } };
+    img.onerror = () => res(null); img.src = mapSrc(f);
+  });
+}
+async function routePath(f, a, b) {
+  const G = await loadGrid(f); if (!G) return {pts: [a, b], approx: true};
+  const g = G.g.slice(), w = G.w, hh = G.h, cx = q => Math.min(w - 1, Math.max(0, Math.round(q[0] / 100 * (w - 1)))), cy = q => Math.min(hh - 1, Math.max(0, Math.round(q[1] / 100 * (hh - 1))));
+  carve(g, w, hh, cx(a), cy(a), 6); carve(g, w, hh, cx(b), cy(b), 6);
+  const path = astar(g, w, hh, cx(a), cy(a), cx(b), cy(b));
+  const straight = Math.hypot(cx(a) - cx(b), cy(a) - cy(b));
+  if (!path || (straight > 12 && path.length > straight * 4)) return {pts: [a, b], approx: true};
+  return {pts: simplify(path, 1.2).map(q => [q[0] / (w - 1) * 100, q[1] / (hh - 1) * 100]), approx: false};
+}
+const route = {key: "", start: "", kind: "lift", step: 0, steps: null};
+const entrancePts = () => POINTS.filter(p => p.kind === "entrance");
+const startLabel = p => p.label || ((FLOOR_NAME[p.floor] || p.floor) + " entrance");
+async function buildRoute(x) {
+  const pin = INFO[x.key], dest = [+pin.map_x, +pin.map_y], s = POINTS.find(p => String(p.id) === route.start); if (!s) return null;
+  const start = [+s.x, +s.y], steps = [], near = (list, q) => list.reduce((bst, r) => !bst || Math.hypot(r[0] - q[0], r[1] - q[1]) < Math.hypot(bst[0] - q[0], bst[1] - q[1]) ? r : bst, null);
+  if (s.floor === x.floor) steps.push({floor: s.floor, from: start, to: dest, text: "Walk from " + startLabel(s) + " to " + x.name + "."});
+  else {
+    const kind = route.kind, L1 = (AMEN[s.floor] || {})[kind] || [], L2 = (AMEN[x.floor] || {})[kind] || [], word = kind === "lift" ? "lift" : "stairs or escalator";
+    if (!L1.length || !L2.length) return [{floor: x.floor, from: dest, to: dest, text: "No " + word + " is marked on one of the floors yet. Please ask at the information desk.", missing: true}];
+    const c1 = near(L1, start), c2 = near(L2, c1);
+    steps.push({floor: s.floor, from: start, to: c1, text: "Walk from " + startLabel(s) + " to the nearest " + word + "."});
+    steps.push({floor: x.floor, from: c2, to: dest, text: "Take the " + word + " to the " + (FLOOR_NAME[x.floor] || x.floor).toLowerCase() + ", then walk to " + x.name + "."});
+  }
+  for (const st of steps) { if (st.missing) continue; const r = await routePath(st.floor, st.from, st.to); st.pts = r.pts; st.approx = r.approx; }
+  return steps;
+}
+function routeHtml() {
+  const S = route.steps; if (!S || !S.length) return ""; const st = S[Math.min(route.step, S.length - 1)];
+  const tabs = S.length > 1 ? "<div class='chips'>" + S.map((q, k) => "<button class='chip' data-act='dstep' data-n='" + k + "' aria-pressed='" + (k === route.step) + "'>" + (k + 1) + ". " + q.floor + "</button>").join("") + "</div>" : "";
+  const line = st.pts && st.pts.length > 1 ? "<svg class='amlines' viewBox='0 0 100 100' preserveAspectRatio='none'><polyline class='routeline' points='" + st.pts.map(q => q[0].toFixed(2) + "," + q[1].toFixed(2)).join(" ") + "' vector-effect='non-scaling-stroke'/></svg>" : "";
+  return tabs + "<ol class='gl'>" + S.map(q => "<li>" + esc(q.text) + "</li>").join("") + "</ol>" + (S.some(q => q.approx) ? "<div class='muted'>The line is approximate where the plan could not be followed.</div>" : "") +
+    (st.missing ? "" : "<div class='mapwrap' style='margin-top:10px'><img class='mapimg' src='" + mapSrc(st.floor) + "' alt='Route on the floor plan'>" + line + "<span class='routepin' style='left:" + st.from[0] + "%;top:" + st.from[1] + "%'></span><span class='youpin' style='left:" + st.to[0] + "%;top:" + st.to[1] + "%'></span></div>");
+}
+function directionsBlock(x) {
+  const i = INFO[x.key], E = entrancePts();
+  if (!(i && i.map_x != null) || !E.length || x.floor === "n/a") return "";
+  if (route.key !== x.key) { route.key = x.key; route.steps = null; route.step = 0; }
+  if (!E.some(p => String(p.id) === route.start)) route.start = String(E[0].id);
+  const s = E.find(p => String(p.id) === route.start), multi = s && s.floor !== x.floor;
+  return "<div class='dirs'><h3>Directions</h3><label for='dstart'>Where are you?</label><select id='dstart' data-act='dstart'>" + E.map(p => "<option value='" + p.id + "'" + (String(p.id) === route.start ? " selected" : "") + ">" + esc(startLabel(p)) + "</option>").join("") + "</select>" +
+    (multi ? "<div class='chips'><button class='chip' data-act='dkind' data-k='lift' aria-pressed='" + (route.kind === "lift") + "'>Lift</button><button class='chip' data-act='dkind' data-k='steps' aria-pressed='" + (route.kind === "steps") + "'>Stairs or escalator</button></div>" : "") +
+    "<div class='acts'><button class='btn sm' data-act='dgo' data-i='" + x.i + "'>Show route</button></div><div id='routebox'>" + (route.steps ? routeHtml() : "") + "</div></div>";
+}
+document.addEventListener("change", e => { if (e.target.dataset && e.target.dataset.act === "dstart") { route.start = e.target.value; route.steps = null; const bx = $("routebox"); if (bx) bx.innerHTML = ""; } });
+
+/* ---------- Admin: place lifts, stairs, toilets and entrances on the plans ---------- */
+const ptEd = {floor: "GF", kind: "lift", label: ""};
+function ptBody() {
+  const f = ptEd.floor, rows = POINTS.filter(p => p.floor === f);
+  return "<div class='mapscroll'><div class='mapwrap' id='ptwrap'><img class='mapimg' src='" + mapSrc(f) + "' alt='Floor plan' onerror=\"this.parentNode.classList.add('nomap')\">" + rows.map(p => "<button type='button' class='am am-" + p.kind + "' style='left:" + p.x + "%;top:" + p.y + "%;pointer-events:auto;cursor:pointer' data-act='delpoint' data-id='" + p.id + "' title='Tap to remove: " + esc(AM_LABEL[p.kind] + (p.label ? " (" + p.label + ")" : "")) + "'>" + AM_ICON[p.kind] + "</button>").join("") + "<div class='nomsg'>Add " + mapSrc(f) + " to the website first.</div></div></div><div class='muted' style='margin-top:6px'>" + rows.length + " points on this floor.</div>";
+}
+const pointsPanel = () => "<div class='panel' style='margin-top:20px'><h2>Lifts, stairs, toilets and entrances</h2><div class='muted'>Choose a floor and a type, then tap the plan to add a point. Tap a point to remove it. These power the closest lift and toilet lines and the walking directions, so add the entrances and the lifts or stairs.</div><div class='chips'>" + FLOORS.map(f => "<button class='chip f-" + fcls(f) + "' data-act='ptfloor' data-f='" + f + "' aria-pressed='" + (ptEd.floor === f) + "'>" + f + "</button>").join("") + "</div><div class='chips' style='margin-top:0'>" + Object.keys(AM_LABEL).map(t => "<button class='chip' data-act='ptkind' data-k='" + t + "' aria-pressed='" + (ptEd.kind === t) + "'>" + AM_LABEL[t] + "</button>").join("") + "</div><input type='text' id='ptl' maxlength='60' placeholder='Label, for example GF West entrance (optional)' value='" + esc(ptEd.label) + "'><div id='ptbox'>" + ptBody() + "</div></div>";
+document.addEventListener("click", async e => {
+  if (role !== "admin") return; const w = e.target.closest("#ptwrap"); if (!w || w.classList.contains("nomap") || e.target.closest("[data-act]")) return;
+  const r = w.querySelector(".mapimg").getBoundingClientRect(), x = Math.round((e.clientX - r.left) / r.width * 1000) / 10, y = Math.round((e.clientY - r.top) / r.height * 1000) / 10;
+  const {error} = await sb.from("map_points").insert({floor: ptEd.floor, kind: ptEd.kind, x, y, label: (ptEd.label || "").trim() || null});
+  if (error) { toast("Failed: " + error.message); return; } await loadPoints(); render(); toast("Point added");
+});
+document.addEventListener("input", e => { if (e.target.id === "ptl") ptEd.label = e.target.value; });
 const mapSel = {f: "GF", i: null};
 function mapCard() {
   if (mapSel.i === null) return ""; const x = STORE_OBJ[mapSel.i], has = INFO[x.key] && INFO[x.key].map_x != null;
@@ -1219,7 +1458,7 @@ function mapBody() {
   const ams = Object.keys(AM_LABEL).map(t => (mapAm[t] ? (A[t] || []) : (near[t] ? [near[t]] : [])).map(q => "<span class='am am-" + t + (near[t] === q ? " near" : "") + "' style='left:" + q[0] + "%;top:" + q[1] + "%'>" + AM_ICON[t] + "</span>").join("")).join("");
   const lines = si ? "<svg class='amlines' viewBox='0 0 100 100' preserveAspectRatio='none'>" + Object.values(near).map(q => "<line x1='" + si.map_x + "' y1='" + si.map_y + "' x2='" + q[0] + "' y2='" + q[1] + "' vector-effect='non-scaling-stroke'/>").join("") + "</svg>" : "";
   return "<div class='chips'>" + FLOORS.map(g => "<button class='chip f-" + fcls(g) + "' data-act='mapfloor' data-f='" + g + "' aria-pressed='" + (g === f) + "'>" + g + "</button>").join("") + "</div>" +
-    (A.lift ? "<div class='chips' style='margin-top:0'>" + Object.keys(AM_LABEL).map(t => "<button class='chip' data-act='mapam' data-k='" + t + "' aria-pressed='" + mapAm[t] + "'>" + AM_LABEL[t] + "</button>").join("") + "</div>" : "") +
+    (Object.keys(A).length ? "<div class='chips' style='margin-top:0'>" + Object.keys(AM_LABEL).filter(t => A[t]).map(t => "<button class='chip' data-act='mapam' data-k='" + t + "' aria-pressed='" + mapAm[t] + "'>" + AM_LABEL[t] + "</button>").join("") + "</div>" : "") +
     "<div class='chips' style='margin-top:0'>" + [].map(([k, l]) => "<button class='chip' data-act='mapmode' data-k='" + k + "' aria-pressed='" + ((k === "digital") === dig) + "'>" + l + "</button>").join("") + "<button class='chip' data-act='mapzoom' data-d='-1' aria-label='Zoom out'>&minus;</button><button class='chip' data-act='mapzoom' data-d='1' aria-label='Zoom in'>+</button></div>" +
     "<div class='mapscroll'><div class='mapwrap' style='width:" + (mapOpt.z * 100) + "%'><img class='mapimg' src='" + mapSrc(f) + "' alt='Floor plan' onerror=\"this.parentNode.classList.add('nomap')\">" + lines + ams +
     pins.map(x => "<button class='pin" + (sel && sel.i === x.i ? " on" : "") + "' style='left:" + INFO[x.key].map_x + "%;top:" + INFO[x.key].map_y + "%' data-act='mappin' data-i='" + x.i + "' aria-label='" + esc(x.name) + "'><span>" + esc(initials(x.name)) + "</span></button>").join("") +
@@ -1317,6 +1556,7 @@ async function uploadPhoto(file) {
   if (error) throw error; return sb.storage.from("report-photos").getPublicUrl(path).data.publicUrl;
 }
 async function send() {
+  if (!need()) return;
   const d = $("desc").value.trim(), store = role === "tenant" ? "" : $("store").value.trim(), f = $("ph").files[0], err = $("err"), btn = $("sendbtn");
   err.textContent = "";
   if (d.length < 10) { err.textContent = tr2("Add at least 10 characters so staff can check your report."); return; }
@@ -1332,8 +1572,10 @@ async function send() {
   } catch (e) { err.textContent = "Could not send: " + (e.message || e); btn.disabled = false; btn.textContent = tr2("Send report"); }
 }
 const tr2 = s => LANG === "id" ? tr(s) : s;
+function need() { if (!sb || !navigator.onLine) { toast("You are offline. Connect to the internet and try again."); return false; } return true; }
 let recovery = false;
 async function lookup() {
+  if (!need()) return;
   const v = $("track").value.trim().toUpperCase(), er = $("terr"); er.textContent = "";
   if (!/^MR-\d+-[0-9A-F]{10}$/.test(v)) { er.textContent = tr2("That does not look like a tracking code. It looks like MR-1001-A1B2C3D4E5."); return; }
   const {data, error} = await sb.rpc("my_tickets", {p_codes: [v]});
@@ -1342,6 +1584,7 @@ async function lookup() {
   toast("Report found"); const kv = data[0].kind === "lost" ? "lost" : "report"; if (view !== kv) { view = kv; render(); } else refreshPublic();
 }
 async function forgot() {
+  if (!need()) return;
   const em = $("em").value.trim(), el = $("lerr"); el.style.color = "";
   if (!em) { el.textContent = tr2("Type your email above first."); return; }
   const {error} = await sb.auth.resetPasswordForEmail(em, {redirectTo: location.origin + location.pathname});
@@ -1362,13 +1605,15 @@ async function setpw() {
 /* ---------- Login, roles ---------- */
 const loginView = () => "<div class='grid eq' style='max-width:900px;margin:0 auto'><div class='panel'><h2>Log in</h2><div class='muted'>For mall staff and tenants.</div><label for='em'>Email</label><input type='text' id='em' inputmode='email' autocomplete='username'><label for='pw'>Password</label><input type='password' id='pw' autocomplete='current-password'><div class='err' id='lerr' role='alert'></div><div class='acts'><button class='btn' data-act='login'>Log in</button><button class='btn alt sm' data-act='forgot'>Forgot password?</button></div></div>" +
   "<div class='panel'><h2>New tenant? Create an account</h2><div class='muted'>Pick your store. A mall admin approves your account before you can see reports for it.</div><label for='sstore'>Your store</label><input type='text' id='sstore' list='stores2' placeholder='Start typing your store name'><datalist id='stores2'>" + STORES.map(x => "<option value='" + esc(x) + "'>").join("") + "</datalist><label for='sem'>Email</label><input type='text' id='sem' inputmode='email' autocomplete='email'><label for='spw'>Password (6+ characters)</label><input type='password' id='spw' autocomplete='new-password'><div class='err' id='serr' role='alert'></div><button class='btn' data-act='signup'>Create tenant account</button></div></div>";
-const reload = () => role === "admin" ? loadAdmin() : role === "tenant" ? loadTenant() : Promise.resolve();
+const reload = () => role === "admin" ? loadAdmin() : role === "tenant" ? loadTenant() : role === "tech" ? loadTech() : Promise.resolve();
 async function checkRole() {
   const {data: {session}} = await sb.auth.getSession();
-  user = session ? session.user : null; role = "none"; profile = null;
+  user = session ? session.user : null; role = "none"; profile = null; techRow = null;
   if (!user) return;
   const a = await sb.from("admins").select("user_id").eq("user_id", user.id);
   if (a.data && a.data.length) { role = "admin"; await loadAdmin(); return; }
+  const tq = await sb.from("technicians").select("*").eq("user_id", user.id);
+  if (tq.data && tq.data.length) { role = "tech"; techRow = tq.data[0]; await loadTech(); return; }
   const pr = await sb.from("profiles").select("*").eq("user_id", user.id);
   profile = (pr.data && pr.data[0]) || null; role = profile && profile.approved ? "tenant" : "pending";
   if (role === "tenant") await loadTenant();
@@ -1381,16 +1626,18 @@ async function loadAdmin() {
   D = {tickets: t.data || [], techs: te.data || [], parking: p.data || [], profiles: pr.data || [], admins: ad.data || [], comments: cm.data || [], activity: ac.data || [], notices: nt.data || []}; lastLoad = Date.now();
 }
 async function loadTenant() {
-  const [t, cm] = await Promise.all([sb.from("tickets").select("*").order("created_at", {ascending: false}), sb.from("comments").select("*").order("created_at")]);
-  D.tickets = t.data || []; D.comments = cm.data || [];
+  const [t, cm, pr] = await Promise.all([sb.from("tickets").select("*").order("created_at", {ascending: false}), sb.from("comments").select("*").order("created_at"), sb.from("notices").select("*").eq("author_id", user.id).order("created_at", {ascending: false})]);
+  D.tickets = t.data || []; D.comments = cm.data || []; D.myPromos = pr.data || [];
 }
 async function rpcAdmin(fn, id, msg) { const {error} = await sb.rpc(fn, {p_user: id}); if (error) toast("Failed: " + error.message); else { await reload(); render(); toast(msg); } }
 async function login() {
+  if (!need()) return;
   const {error} = await sb.auth.signInWithPassword({email: $("em").value.trim(), password: $("pw").value});
   if (error) { $("lerr").textContent = error.message; return; }
   await checkRole(); subscribe(); render();
 }
 async function signup() {
+  if (!need()) return;
   const store = $("sstore").value.trim(), em = $("sem").value.trim(), pw = $("spw").value, err = $("serr");
   if (!STORES.includes(store)) { err.textContent = tr2("Pick your store from the list."); return; }
   if (!em || pw.length < 6) { err.textContent = tr2("Enter an email and a password of at least 6 characters."); return; }
@@ -1413,17 +1660,31 @@ function tcard(t, mine) {
 }
 function tenantView() {
   const pub = D.tickets.filter(t => t.source === "guest"), mine = D.tickets.filter(t => t.reporter_id === user.id), open = pub.filter(t => t.status !== "Resolved" && t.status !== "Completed").length;
-  return topbar(esc(profile.store), esc(user.email)) +
+  return topbar(esc(profile.store), esc(user.email), alertsBtn()) + promoPanel() +
     "<div class='panel' style='margin-bottom:20px'><h2>Reports from the public (" + open + " open)</h2><div class='muted'>Visitor reports about your store that mall staff confirmed. Add a note to tell the reporter what is happening, and mark it done once handled, for example when a lost item is returned.</div>" + (pub.length ? pub.map(t => tcard(t, false)).join("") : "<div class='muted' style='margin-top:10px'>Nothing yet. Confirmed reports about your store appear here.</div>") + "</div>" +
     "<div class='panel'><h2>Your reports to mall staff</h2><div class='muted'>Use the Report tab to send a new one.</div>" + (mine.length ? mine.map(t => tcard(t, true)).join("") : "<div class='muted' style='margin-top:10px'>No reports yet.</div>") + "</div>";
 }
 
+async function loadTech() {
+  const [t, cm] = await Promise.all([sb.from("tickets").select("*").order("created_at", {ascending: false}), sb.from("comments").select("*").order("created_at")]);
+  D.tickets = t.data || []; D.comments = cm.data || [];
+}
+function jobCard(t) {
+  const act = t.status === "Assigned" ? "<button class='btn sm' data-act='tstatus' data-id='" + t.id + "' data-s='In Progress'>Start work</button>" : t.status === "In Progress" ? "<button class='btn sm' data-act='tstatus' data-id='" + t.id + "' data-s='Completed'>Mark completed</button>" : "";
+  return "<div class='ticket " + t.urgency.toLowerCase() + "'><div class='row'><span><span class='id'>" + t.code + "</span> <span class='badge " + bcls(t) + "'>" + t.status + "</span></span><span class='muted'>" + ago(t.created_at) + "</span></div><div><b>" + esc(t.category) + "</b>" + (t.location ? " at " + esc(t.location) : "") + (t.urgency !== "Normal" ? ", priority " + t.urgency : "") + "</div>" + (t.store ? "<div class='muted'>Store: " + esc(t.store) + "</div>" : "") + "<div>" + esc(t.description) + "</div>" + photoHtml(t) + notesBlock(t, act) + "</div>";
+}
+function techView() {
+  const jobs = D.tickets.filter(t => t.technician === techRow.name && t.kind === "fac"), open = jobs.filter(t => t.status !== "Completed"), done = jobs.filter(t => t.status === "Completed").slice(0, 10);
+  return topbar(esc(techRow.name), esc(user.email) + (techRow.specialty ? " | " + esc(techRow.specialty) : ""), alertsBtn()) +
+    "<div class='panel' style='margin-bottom:20px'><h2>My jobs (" + open.length + " open)</h2><div class='muted'>Jobs assigned to you by mall staff. Start work when you arrive and mark completed when it is fixed.</div>" + (open.length ? "<div class='tgrid'>" + open.map(jobCard).join("") + "</div>" : "<div class='muted' style='margin-top:10px'>No open jobs right now.</div>") + "</div>" +
+    (done.length ? "<div class='panel'><h2>Recently completed</h2><div class='tgrid'>" + done.map(jobCard).join("") + "</div></div>" : "");
+}
 /* ---------- Admin view ---------- */
 function card(t) {
   const lost = t.kind === "lost", pend = t.verification === "pending", rej = t.verification === "rejected", ov = overdue(t), pr = prior(t);
   let h = "<div class='ticket " + (rej ? "normal" : t.urgency.toLowerCase()) + (ov ? " overdue" : "") + "'><div class='row'><span><span class='id'>" + t.code + "</span> <span class='badge " + bcls(t) + "'>" + (pend ? "Awaiting review" : rej ? "Rejected" : t.status) + "</span>" + (ov ? " <span class='badge bad'>Overdue " + fmtH(ov) + "</span>" : "") + (pr ? " <span class='badge warn'>Repeat flag: " + pr + " rejected before</span>" : "") + "</span><span class='muted'>" + ago(t.created_at) + "</span></div>";
   h += "<div><b>" + esc(t.category) + "</b>" + (t.location ? " at " + esc(t.location) : "") + (t.urgency !== "Normal" ? ", priority " + t.urgency : "") + "</div><div>" + esc(t.description) + "</div>" + photoHtml(t);
-  h += "<div class='muted'>" + (t.source === "tenant" ? "Tenant" : "Guest") + (t.store ? ", store: " + esc(t.store) : "") + (t.contact ? " | Contact: " + esc(t.contact) : "") + (!lost && t.technician ? " | Technician: " + esc(t.technician) : "") + "</div>";
+  h += "<div class='muted'>" + (t.source === "tenant" ? "Tenant" : "Guest") + (t.store ? ", store: " + esc(t.store) : "") + (t.contact ? " | Contact: " + esc(t.contact) : "") + (!lost && t.technician ? " | Technician: " + esc(t.technician) : "") + (t.rating ? " | Rating: " + t.rating + "/5" : "") + "</div>";
   if (lost && !rej && t.status !== "Resolved") {
     const m = matches(t);
     if (m.length) h += "<div class='cm'><b>Possible match" + (m.length > 1 ? "es" : "") + "</b>" + m.map(({x}) => "<div class='row' style='align-items:center;margin-top:6px'><span>" + x.code + ": " + esc(x.category) + (x.store ? " at " + esc(x.store) : "") + ", " + esc(x.description.slice(0, 60)) + "</span><button class='btn alt sm' data-act='both' data-id='" + t.id + "' data-b='" + x.id + "'>Resolve both</button></div>").join("") + "</div>";
@@ -1442,9 +1703,21 @@ const panel = (t, s, list) => {
   return "<div class='panel' style='margin-bottom:20px'><h2>" + t + "</h2><div class='muted'>" + s + "</div>" +
     (list.length ? "<div class='tgrid'>" + shown.map(card).join("") + "</div>" + (list.length > lim ? "<div class='acts'><button class='btn alt sm' data-act='admore' data-k='" + esc(t) + "'>Show " + (list.length - lim) + " more</button></div>" : "") : "<div class='muted' style='margin-top:10px'>Nothing here yet.</div>") + "</div>";
 };
-const techPanel = () => "<div class='panel'><h2>Technicians</h2>" + (D.techs.length ? D.techs.map(t => "<div class='row note' style='align-items:center'><span>" + esc(t.name) + " <span class='muted'>" + esc(t.specialty || "") + "</span></span><button class='btn alt sm' data-act='deltech' data-id='" + t.id + "'>Remove</button></div>").join("") : "<div class='muted'>No technicians yet.</div>") + "<label for='tn'>Add technician</label><input type='text' id='tn' placeholder='Name'><input type='text' id='ts' placeholder='Specialty' style='margin-top:8px'><button class='btn sm' style='margin-top:10px' data-act='addtech'>Add</button></div>";
+const techPanel = () => {
+  const accounts = D.profiles.filter(x => !isAd(x.user_id));
+  return "<div class='panel'><h2>Technicians</h2><div class='muted'>Link a technician to a login so they can see and update only their own jobs. First add the person in Supabase (Authentication, Add user), then pick their email here.</div>" +
+    (D.techs.length ? D.techs.map(t => { const lk = D.profiles.find(x => x.user_id === t.user_id);
+      return "<div class='note'><div class='row' style='align-items:center'><span><b>" + esc(t.name) + "</b> <span class='muted'>" + esc(t.specialty || "") + "</span> " + (lk ? "<span class='badge s-ok'>Login: " + esc(lk.email || "linked") + "</span>" : "<span class='badge s-mute'>No login</span>") + "</span><button class='btn alt sm' data-act='deltech' data-id='" + t.id + "'>Remove</button></div><select data-act='linktech' data-id='" + t.id + "' aria-label='Link login' style='margin-top:8px'><option value=''>No login</option>" + accounts.map(x => "<option value='" + esc(x.user_id) + "'" + (x.user_id === t.user_id ? " selected" : "") + ">" + esc(x.email || x.user_id) + (x.store ? " (" + esc(x.store) + ")" : "") + "</option>").join("") + "</select></div>"; }).join("") : "<div class='muted'>No technicians yet.</div>") +
+    "<label for='tn'>Add technician</label><input type='text' id='tn' placeholder='Name'><input type='text' id='ts' placeholder='Specialty' style='margin-top:8px'><button class='btn sm' style='margin-top:10px' data-act='addtech'>Add</button></div>";
+};
 const parkEdRows = () => { const bl = []; D.parking.forEach(l => { if (!bl.includes(l.building)) bl.push(l.building); });
   return "<div class='pkedit'>" + bl.map(b => "<div><h3>" + esc(b) + "</h3>" + D.parking.filter(l => l.building === b).map(l => parkRow(l, true).replace("<b>" + esc(l.level) + "</b>", "<b>" + esc(l.level) + "</b>" + (l.vehicle === "motorcycle" ? " <span class='muted'>Motorbikes</span>" : "")).replace(/<\/div>$/, "<button class='btn alt sm' data-act='dellevel' data-id='" + esc(l.level) + "'>Remove</button></div>")).join("") + "</div>").join("") + "</div>"; };
+const sensorPanel = () => {
+  const sample = '{"levels":[{"sensor_id":"P1-CAR","free":120}]}';
+  return "<div class='panel' style='margin-top:20px'><h2>Live sensor connection</h2><div class='muted'>If AEON's parking system can send counts, set a level to Sensor. Its numbers then update by themselves and guests see a Live tag. The sensor ID is what AEON's system calls the level. Leave it empty to match by level name.</div>" +
+    D.parking.map(l => "<div class='row note' style='align-items:center'><span><b>" + esc(l.level) + "</b> <span class='muted'>" + esc(l.building) + (l.source === "sensor" ? (l.sensor_updated_at ? " | last reading " + ago(l.sensor_updated_at) : " | no reading yet") : "") + "</span></span><span class='ctl'><select data-act='psrc' data-id='" + esc(l.level) + "' aria-label='Source' style='width:auto;min-width:120px'><option value='manual'" + (l.source !== "sensor" ? " selected" : "") + ">Staff update</option><option value='sensor'" + (l.source === "sensor" ? " selected" : "") + ">Sensor</option></select><input type='text' data-act='psid' data-id='" + esc(l.level) + "' value='" + esc(l.sensor_id || "") + "' placeholder='Sensor ID' aria-label='Sensor ID' style='width:140px'></span></div>").join("") +
+    "<h3 style='margin-top:18px'>What to give AEON's IT team</h3><ul class='gl'><li>Address: <code>" + esc(SB_URL) + "/functions/v1/parking-ingest</code></li><li>Method POST, with the header <code>x-api-key</code> set to the key you chose</li><li>Body example: <code>" + esc(sample) + "</code></li><li>They can send <code>free</code>, or <code>taken</code> and <code>capacity</code>, as often as they like</li></ul></div>";
+};
 const parkEditor = () => "<div class='panel'><h2>Parking levels</h2><div class='muted'>Guests see these numbers live. Red is taken, green is free.</div>" + parkEdRows() +
   "<label for='pl'>Add level</label><input type='text' id='pl' placeholder='Level name, for example P4'><input type='text' id='pb' placeholder='Building, for example New parking building' style='margin-top:8px'><select id='pv' style='margin-top:8px'><option value='car'>Cars</option><option value='motorcycle'>Motorbikes</option></select><input type='number' id='pc' placeholder='Total spaces' min='0' style='margin-top:8px'><label style='display:flex;gap:8px;align-items:center;font-weight:600;margin:10px 0'><input type='checkbox' id='pd' style='width:auto'> Direct access to the mall</label><button class='btn sm' data-act='addlevel'>Add level</button></div>";
 const isAd = id => (D.admins || []).some(x => x.user_id === id);
@@ -1452,23 +1725,62 @@ const tenantAccounts = () => "<div class='panel' style='margin-bottom:20px'><h2>
   D.profiles.map(x => { const ad = isAd(x.user_id), id = "data-id='" + x.user_id + "'"; return "<div class='row note' style='align-items:center'><span>" + (ad ? "<span class='badge'>Admin</span> " : "") + esc(x.store || "(no store)") + " <span class='muted'>" + esc(x.email || "") + "</span></span><span class='ctl'>" +
     (ad ? (x.user_id === user.id ? "" : "<button class='btn alt sm' data-act='rmadmin' " + id + ">Remove admin</button>") : (x.approved ? "<button class='btn alt sm' data-act='revoke' " + id + ">Revoke tenant</button>" : "<button class='btn sm' data-act='approve' " + id + ">Approve tenant</button>") + "<button class='btn alt sm' data-act='mkadmin' " + id + ">Make admin</button><button class='btn alt sm' data-act='rmuser' " + id + ">Remove</button>") + "</span></div>"; }).join("") +
   (D.profiles.length ? "" : "<div class='muted' style='margin-top:10px'>No accounts yet.</div>") + "</div>";
-const noticeAdmin = () => "<div class='panel' style='margin-bottom:20px'><h2>Notice board</h2><div class='muted'>Notices show at the top of the Report tab for every visitor.</div>" +
-  (D.notices.length ? D.notices.map(n => "<div class='row note' style='align-items:center'><span><span class='badge'>" + KIND[n.kind] + "</span> <b>" + esc(n.title) + "</b>" + (n.image_url ? " <span class='badge'>Image</span>" : "") + (n.link_url ? " <span class='badge'>Link</span>" : "") + (n.expires_at ? " <span class='muted'>until " + new Date(n.expires_at).toLocaleDateString() + "</span>" : "") + "</span><button class='btn alt sm' data-act='delnotice' data-id='" + n.id + "'>Delete</button></div>").join("") : "<div class='muted' style='margin-top:10px'>No notices yet.</div>") +
+function promoPanel() {
+  const L = D.myPromos || [], st = n => n.status === "approved" ? ["Live", "s-ok"] : n.status === "rejected" ? ["Not approved", "s-bad"] : ["Waiting for approval", "s-mute"];
+  return "<div class='panel' style='margin-bottom:20px'><h2>Promotions</h2><div class='muted'>Post an offer or event for your store. Mall staff approve it before it shows on the home page.</div>" +
+    L.map(n => { const s = st(n); return "<div class='row note' style='align-items:center'><span><span class='badge " + s[1] + "'>" + s[0] + "</span> <b>" + esc(n.title) + "</b>" + (n.expires_at ? " <span class='muted'>until " + new Date(n.expires_at).toLocaleDateString() + "</span>" : "") + "</span>" + (n.status === "pending" ? "<button class='btn alt sm' data-act='delpromo' data-id='" + n.id + "'>Withdraw</button>" : "") + "</div>"; }).join("") +
+    "<label for='pt'>Title</label><input type='text' id='pt' maxlength='80' placeholder='For example: 20% off all shoes this weekend'><label for='pm'>Message (optional)</label><textarea id='pm' maxlength='300' style='min-height:70px'></textarea><label for='pn'>Show for how many days? (1 to 60)</label><input type='number' id='pn' min='1' max='60' placeholder='14'><label for='pk'>Link (optional)</label><input type='text' id='pk' placeholder='https://...' inputmode='url'><label for='pg'>Image (optional)</label><input type='file' id='pg' accept='image/*'><div class='err' id='perr' role='alert'></div><button class='btn sm' style='margin-top:12px' data-act='addpromo'>Send for approval</button></div>";
+}
+async function addPromo() {
+  const ti = $("pt").value.trim(), d = parseInt($("pn").value, 10), link = $("pk").value.trim(), f = $("pg").files[0], er = $("perr"); er.textContent = "";
+  if (!ti) { er.textContent = "Add a title."; return; }
+  if (link && !safeUrl(link)) { er.textContent = "The link must start with https://"; return; }
+  if (f && f.size > 15e6) { er.textContent = "That photo is too large. Choose one under 15 MB."; return; }
+  try {
+    let img = null;
+    if (f) { const blob = await compress(f), path = "promo-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8) + ".jpg"; const up = await sb.storage.from("promo-images").upload(path, blob, {contentType: "image/jpeg"}); if (up.error) throw up.error; img = sb.storage.from("promo-images").getPublicUrl(path).data.publicUrl; }
+    const {error} = await sb.from("notices").insert({title: ti, body: $("pm").value.trim() || null, expires_at: d > 0 ? new Date(Date.now() + Math.min(d, 60) * 864e5).toISOString() : null, link_url: link || null, image_url: img});
+    if (error) throw error; await reload(); render(); toast("Sent for approval");
+  } catch (e) { er.textContent = "Could not send: " + (e.message || e); }
+}
+function promoQueue() {
+  const P = D.notices.filter(n => n.status === "pending");
+  return "<div class='panel' style='margin-bottom:20px'><h2>Promotions waiting for approval (" + P.length + ")</h2><div class='muted'>Tenants post these. Approve to show them on the home page.</div>" +
+    (P.length ? P.map(n => "<div class='note'><div class='row'><span><b>" + esc(n.title) + "</b> <span class='muted'>" + esc(n.store || "") + "</span></span><span class='muted'>" + ago(n.created_at) + "</span></div>" + (n.body ? "<div>" + esc(n.body) + "</div>" : "") + (safeImg(n.image_url) ? "<a href='" + esc(n.image_url) + "' target='_blank' rel='noopener'><img class='ph' loading='lazy' alt='Promotion image' src='" + esc(n.image_url) + "'></a>" : "") + (safeUrl(n.link_url) ? "<div class='muted'>Link: " + esc(n.link_url) + "</div>" : "") + (n.expires_at ? "<div class='muted'>Until " + new Date(n.expires_at).toLocaleDateString() + "</div>" : "") +
+      "<div class='acts'><button class='btn sm' data-act='promoapprove' data-id='" + n.id + "'>Approve</button><button class='btn alt sm' data-act='promoreject' data-id='" + n.id + "'>Reject</button></div></div>").join("") : "<div class='muted' style='margin-top:10px'>Nothing waiting.</div>") + "</div>";
+}
+const noticeAdmin = () => promoQueue() + "<div class='panel' style='margin-bottom:20px'><h2>Notice board</h2><div class='muted'>Notices show at the top of the Report tab for every visitor.</div>" +
+  (D.notices.filter(n => n.status !== "pending").length ? D.notices.filter(n => n.status !== "pending").map(n => "<div class='row note' style='align-items:center'><span><span class='badge'>" + KIND[n.kind] + "</span> <b>" + esc(n.title) + "</b>" + (n.image_url ? " <span class='badge'>Image</span>" : "") + (n.link_url ? " <span class='badge'>Link</span>" : "") + (n.expires_at ? " <span class='muted'>until " + new Date(n.expires_at).toLocaleDateString() + "</span>" : "") + "</span><button class='btn alt sm' data-act='delnotice' data-id='" + n.id + "'>Delete</button></div>").join("") : "<div class='muted' style='margin-top:10px'>No notices yet.</div>") +
   "<label for='nt'>Title</label><input type='text' id='nt' maxlength='80' placeholder='For example: Parking P3 closed on Saturday'><label for='nb'>Message (optional)</label><textarea id='nb' maxlength='300' style='min-height:70px'></textarea><label for='nk'>Type</label><select id='nk'><option value='info'>Notice</option><option value='closure'>Closure</option><option value='event'>Event</option></select><label for='nd'>Show for how many days? (empty = until you delete it)</label><input type='number' id='nd' min='1' placeholder='7'><label for='nl'>Link (optional)</label><input type='text' id='nl' placeholder='https://...' inputmode='url'><label for='ni'>Event image (optional)</label><input type='file' id='ni' accept='image/*'><div class='err' id='nerr' role='alert'></div><button class='btn sm' style='margin-top:12px' data-act='addnotice'>Post notice</button></div>";
 const activityPanel = () => "<div class='panel' style='margin-bottom:20px'><h2>Activity log</h2><div class='muted'>Who did what to each report. Written by the database, so it cannot be edited here.</div>" +
   (D.activity.length ? D.activity.slice(0, 40).map(a => "<div class='row note'><span><b>" + esc(a.actor_email || "system") + "</b> " + esc(a.action) + " <b>" + esc(a.ticket_code) + "</b>" + (a.detail ? " <span class='muted'>(" + esc(a.detail) + ")</span>" : "") + "</span><span class='muted'>" + ago(a.created_at) + "</span></div>").join("") : "<div class='muted' style='margin-top:10px'>No activity yet.</div>") + "</div>";
 function insights() {
   const T = D.tickets, wk = 7 * 864e5, mon = new Date(); mon.setHours(0, 0, 0, 0); mon.setDate(mon.getDate() - ((mon.getDay() + 6) % 7));
+  const hrs = (a, b) => (new Date(b) - new Date(a)) / 36e5, avg = a => a.length ? a.reduce((s, x) => s + x, 0) / a.length : 0, fh = v => v ? v.toFixed(1) + " h" : "-";
+  const group = (list, kf) => { const o = {}; list.forEach(t => { const k = kf(t); if (k) (o[k] = o[k] || []).push(t); }); return o; };
+  const bars = (rows, dec) => { const m = Math.max(1, ...rows.map(r => r[1])); return rows.length ? rows.map(([k, v]) => "<div class='hb'><span>" + esc(k) + "</span><span class='b' style='width:" + Math.max(3, Math.round(v / m * 100)) + "%'></span><b>" + (dec ? v.toFixed(1) : v) + "</b></div>").join("") : "<div class='muted'>No data yet.</div>"; };
+  const cols = (vals, labels) => { const m = Math.max(1, ...vals); return "<div class='chart'>" + vals.map((v, i) => "<div><span>" + (v || "") + "</span><i style='height:" + Math.max(2, Math.round(v / m * 90)) + "px'></i><span>" + labels[i] + "</span></div>").join("") + "</div>"; };
   const weeks = []; for (let i = 7; i >= 0; i--) weeks.push({s: new Date(mon.getTime() - i * wk), n: 0});
   T.forEach(t => { const c = new Date(t.created_at); for (let i = weeks.length - 1; i >= 0; i--) if (c >= weeks[i].s) { weeks[i].n++; break; } });
-  const mx = Math.max(1, ...weeks.map(w => w.n)), cats = {}; T.forEach(t => { cats[t.category] = (cats[t.category] || 0) + 1; });
-  const top = Object.entries(cats).sort((a, b) => b[1] - a[1]).slice(0, 6), cm = Math.max(1, ...top.map(x => x[1]));
-  const hrs = (a, b) => (new Date(b) - new Date(a)) / 36e5, avg = a => a.length ? a.reduce((s, x) => s + x, 0) / a.length : 0;
-  const asg = avg(T.filter(t => t.assigned_at).map(t => hrs(t.created_at, t.assigned_at))), res = avg(T.filter(t => t.resolved_at).map(t => hrs(t.created_at, t.resolved_at)));
+  const days = [0, 0, 0, 0, 0, 0, 0], hours = new Array(24).fill(0); T.forEach(t => { const c = new Date(t.created_at); days[(c.getDay() + 6) % 7]++; hours[c.getHours()]++; });
+  const asg = avg(T.filter(t => t.assigned_at).map(t => hrs(t.created_at, t.assigned_at))), fin = T.filter(t => t.resolved_at && t.verification !== "rejected"), res = avg(fin.map(t => hrs(t.created_at, t.resolved_at)));
+  const fac = fin.filter(t => t.kind === "fac" && SLA[t.urgency]), onTime = fac.filter(t => hrs(t.created_at, t.resolved_at) <= SLA[t.urgency]).length;
   const rv = T.filter(t => t.source === "guest" && t.verification !== "pending"), real = rv.filter(t => t.verification === "verified").length, guests = T.filter(t => t.source === "guest").length;
-  return "<div class='panel' style='margin-bottom:20px'><h2>Insights</h2><div class='stat'><div><b>" + asg.toFixed(1) + " h</b>Average time to assign</div><div><b>" + res.toFixed(1) + " h</b>Average time to finish</div><div><b>" + (T.length ? Math.round(guests / T.length * 100) : 0) + "%</b>Reports from guests</div><div><b>" + (rv.length ? Math.round(real / rv.length * 100) : 0) + "%</b>Guest reports confirmed real</div></div>" +
-    "<h3>Reports per week</h3><div class='chart'>" + weeks.map(w => "<div><span>" + w.n + "</span><i style='height:" + Math.max(2, Math.round(w.n / mx * 90)) + "px'></i><span>" + w.s.getDate() + "/" + (w.s.getMonth() + 1) + "</span></div>").join("") + "</div>" +
-    "<h3 style='margin-top:18px'>Most common faults</h3>" + (top.length ? top.map(([k, v]) => "<div class='hb'><span>" + esc(k) + "</span><span class='b' style='width:" + Math.round(v / cm * 100) + "%'></span><b>" + v + "</b></div>").join("") : "<div class='muted'>No reports yet.</div>") + "</div>";
+  const rated = T.filter(t => t.rating), ar = avg(rated.map(t => t.rating)), late = T.filter(t => overdue(t) > 0).length;
+  const cats = Object.entries(group(T, t => t.category)).map(([k, v]) => [k, v.length]).sort((a, b) => b[1] - a[1]).slice(0, 6);
+  const catFin = Object.entries(group(fin, t => t.category)).map(([k, v]) => [k, avg(v.map(t => hrs(t.created_at, t.resolved_at)))]).sort((a, b) => b[1] - a[1]).slice(0, 6);
+  const stores = Object.entries(group(T, t => t.store)).map(([k, v]) => [k, v.length]).sort((a, b) => b[1] - a[1]).slice(0, 6);
+  const techRows = D.techs.map(x => { const mine = T.filter(t => t.technician === x.name && t.kind === "fac"), done = mine.filter(t => t.resolved_at);
+    return "<div class='row note'><span><b>" + esc(x.name) + "</b></span><span class='muted'>" + mine.filter(t => t.status !== "Completed").length + " open, " + done.length + " done, avg " + fh(avg(done.map(t => hrs(t.assigned_at || t.created_at, t.resolved_at)))) + "</span></div>"; }).join("");
+  const dist = [5, 4, 3, 2, 1].map(n => [n + " stars", rated.filter(t => t.rating === n).length]);
+  const comments = rated.filter(t => t.rating_comment).slice(0, 3).map(t => "<div class='cm'><span class='stars' style='font-size:15px'>" + "\u2605".repeat(t.rating) + "</span> " + esc(t.rating_comment) + "</div>").join("");
+  const wd = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"], pct = (a, b) => b ? Math.round(a / b * 100) + "%" : "-";
+  return "<div class='panel' style='margin-bottom:20px'><h2>Insights</h2><div class='stat'><div><b>" + fh(asg) + "</b>Average time to assign</div><div><b>" + fh(res) + "</b>Average time to finish</div><div><b>" + pct(onTime, fac.length) + "</b>Finished within the time limit</div><div><b>" + late + "</b>Overdue right now</div><div><b>" + (rated.length ? ar.toFixed(1) + " / 5" : "-") + "</b>Average rating (" + rated.length + ")</div><div><b>" + pct(guests, T.length) + "</b>Reports from guests</div><div><b>" + pct(real, rv.length) + "</b>Guest reports confirmed real</div></div>" +
+    "<h3>Reports per week</h3>" + cols(weeks.map(w => w.n), weeks.map(w => w.s.getDate() + "/" + (w.s.getMonth() + 1))) +
+    "<div class='adpair' style='margin-top:18px'><div><h3>Busiest days</h3>" + cols(days, wd) + "</div><div><h3>Busiest hours</h3>" + cols(hours, hours.map((_, i) => i % 3 === 0 ? i : "")) + "</div></div>" +
+    "<div class='adpair' style='margin-top:18px'><div><h3>Most common faults</h3>" + bars(cats) + "</div><div><h3>Average hours to finish, by type</h3>" + bars(catFin, true) + "</div></div>" +
+    "<div class='adpair' style='margin-top:18px'><div><h3>Stores with the most reports</h3>" + bars(stores) + "</div><div><h3>Ratings</h3>" + (rated.length ? bars(dist) + comments : "<div class='muted'>No ratings yet. Guests can rate a report once it is finished.</div>") + "</div></div>" +
+    "<h3 style='margin-top:18px'>Technician workload</h3>" + (techRows || "<div class='muted'>No technicians yet.</div>") + "</div>";
 }
 let lastLoad = Date.now(), liveOk = false;
 const ago2 = ms => { const x = Math.round((Date.now() - ms) / 1000); return x < 5 ? "just now" : x < 60 ? x + " s ago" : Math.round(x / 60) + " min ago"; };
@@ -1476,9 +1788,9 @@ let adTab = null;
 const AD_TABS = [["ad-review", "Review"], ["ad-jobs", "Jobs"], ["ad-lf", "Lost & found"], ["ad-rej", "Rejected"], ["|"], ["ad-insights", "Insights"], ["ad-parking", "Parking"], ["ad-tech", "Technicians"], ["ad-notices", "Notices"], ["ad-stores", "Stores"], ["ad-accounts", "Accounts"], ["ad-activity", "Activity"]];
 function adminBar(q, act, late, lf, rej, tab) {
   const kpi = (n, label, target, warn) => "<button class='kpi" + (warn ? " warn" : "") + "' data-act='adgo' data-t='" + target + "'><b>" + n + "</b><span>" + label + "</span></button>";
-  const cnt = {"ad-review": q.length, "ad-jobs": act.length, "ad-lf": lf.length, "ad-rej": rej.length, "ad-accounts": D.profiles.filter(x => !x.approved && !isAd(x.user_id)).length};
+  const cnt = {"ad-review": q.length, "ad-jobs": act.length, "ad-lf": lf.length, "ad-rej": rej.length, "ad-notices": D.notices.filter(n => n.status === "pending").length, "ad-accounts": D.profiles.filter(x => !x.approved && !isAd(x.user_id)).length};
   return "<div class='abar'><div class='abar-top'><div class='abar-id'><span class='livedot" + (liveOk ? "" : " off") + "' title='Live updates'></span><div><h2 style='margin:0'>Admin panel</h2><div class='muted'>" + esc(user.email) + " &middot; <span id='abupd'>Updated " + ago2(lastLoad) + "</span></div></div></div>" +
-    "<div class='abar-actions'><button class='btn alt sm' data-act='refresh'>Refresh</button><details class='menu'><summary class='btn alt sm' aria-label='More actions'>More</summary><div class='menu-list'><button data-act='simtoggle'>" + (SIM ? "Stop demo mode" : "Start demo mode") + "</button><button data-act='exp'>Export CSV</button><button data-act='expact'>Export log</button><button data-act='logout'>Log out</button></div></details></div></div>" +
+    "<div class='abar-actions'><button class='btn alt sm' data-act='refresh'>Refresh</button><details class='menu'><summary class='btn alt sm' aria-label='More actions'>More</summary><div class='menu-list'><button data-act='simtoggle'>" + (SIM ? "Stop demo mode" : "Start demo mode") + "</button>" + (pushOK() ? "<button data-act='pushon'>Turn on alerts</button><button data-act='pushoff'>Turn off alerts</button>" : "") + "<button data-act='exp'>Export CSV</button><button data-act='expact'>Export log</button><button data-act='logout'>Log out</button></div></details></div></div>" +
     "<div class='kpis'>" + kpi(q.length, "Waiting for review", "ad-review", false) + kpi(late, "Overdue", "ad-jobs", late > 0) + kpi(act.length, "Open facility jobs", "ad-jobs", false) + kpi(act.filter(t => !t.technician).length, "Need a technician", "ad-jobs", false) + "</div></div>" +
     "<nav class='abnav' id='abnav' aria-label='Admin sections'>" + AD_TABS.map(([id, l]) => id === "|" ? "<span class='abdiv'></span>" : "<button data-act='adgo' data-t='" + id + "' aria-current='" + (id === tab) + "'>" + l + (cnt[id] ? "<i>" + cnt[id] + "</i>" : "") + "</button>").join("") + "</nav>";
 }
@@ -1491,8 +1803,8 @@ function adminView() {
     "ad-jobs": () => panel("Open facility jobs", "Overdue limits: Urgent " + SLA.Urgent + " h, High " + SLA.High + " h, Normal " + SLA.Normal + " h. Overdue jobs show first.", act),
     "ad-lf": () => panel("Lost and found log", "Confirmed lost and found reports, with suggested matches.", lf),
     "ad-rej": () => panel("Rejected reports", "Kept for your records. Delete to remove.", rej),
-    "ad-insights": insights, "ad-parking": parkEditor, "ad-tech": techPanel, "ad-notices": noticeAdmin,
-    "ad-stores": () => "<div class='adpair'>" + storeInfoPanel() + pinPanel() + "</div>" + storeManagePanel(), "ad-accounts": tenantAccounts, "ad-activity": activityPanel
+    "ad-insights": insights, "ad-parking": () => parkEditor() + sensorPanel(), "ad-tech": techPanel, "ad-notices": noticeAdmin,
+    "ad-stores": () => "<div class='adpair'>" + storeInfoPanel() + pinPanel() + "</div>" + storeManagePanel() + pointsPanel(), "ad-accounts": tenantAccounts, "ad-activity": activityPanel
   }[tab]();
   return adminBar(q, act, late, lf, rej, tab) + "<div class='adbody'>" + body + "</div>";
 }
@@ -1519,9 +1831,9 @@ async function addNote(id) {
 async function render() {
   document.querySelectorAll(".tabs [data-act=view],.hbtn[data-act=view]").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === view || (b.dataset.v === "stores" && ["map", "saved"].includes(view))));
   const ab = document.querySelector("[data-v=account]"); if (ab) ab.querySelector("span").textContent = user ? "Dashboard" : "Sign in";
-  if (!sb) { $("app").innerHTML = SETUP; applyLang(); return; }
+  if (!sb && !ok) { $("app").innerHTML = SETUP; applyLang(); return; }
   const changed = lastView !== view; if (changed && view !== "account") await swapIn(SKEL, lastView, view);
-  if (view === "account") $("app").innerHTML = recovery ? resetView() : !user ? loginView() : role === "admin" ? adminView() : role === "tenant" ? "<div style='max-width:860px;margin:0 auto'>" + tenantView() + "</div>" : pendingView();
+  if (view === "account") $("app").innerHTML = recovery ? resetView() : !user ? loginView() : role === "admin" ? adminView() : role === "tenant" ? "<div style='max-width:860px;margin:0 auto'>" + tenantView() + "</div>" : role === "tech" ? "<div style='max-width:860px;margin:0 auto'>" + techView() + "</div>" : pendingView();
   else $("app").innerHTML = await ({home: homeView, parking: parkingView, report: () => reportView("fac"), lost: () => reportView("lost"), stores: async () => storesView(), plan: async () => planView(), map: async () => mapView(), saved: async () => savedView(), getting: async () => gettingView()}[view] || homeView)();
   showInstall();
   applyLang();
@@ -1716,9 +2028,21 @@ document.addEventListener("click", async e => {
   else if (a === "forgot") forgot();
   else if (a === "setpw") setpw();
   else if (a === "lookup") lookup();
-  else if (a === "logout") { await sb.auth.signOut(); user = null; role = "none"; profile = null; D = {tickets:[], techs:[], parking:[], profiles:[], admins:[], comments:[], activity:[], notices:[]}; render(); }
+  else if (a === "logout") { await sb.auth.signOut(); user = null; role = "none"; profile = null; techRow = null; D = {tickets:[], techs:[], parking:[], profiles:[], admins:[], comments:[], activity:[], notices:[]}; render(); }
   else if (a === "refresh") { await reload(); render(); toast("Refreshed"); }
   else if (a === "claim" && user) { const {data, error} = await sb.rpc("claim_first_admin"); if (error) toast("Failed: " + error.message); else if (data) { await checkRole(); render(); toast("You are now the admin"); } else toast("An admin already exists. Ask them to approve you."); }
+  else if (a === "sharestore") { const x = STORE_OBJ[+b.dataset.i]; if (x) shareOut({title: x.name, text: x.name + " at AEON Mall BSD City, " + (FLOOR_NAME[x.floor] || ""), url: siteUrl() + "#store=" + encodeURIComponent(x.key)}); }
+  else if (a === "sharepark") { const L = lastPark.filter(l => l.vehicle === "car"), best = bestSpot(L); shareOut({title: "Parking at AEON Mall BSD City", text: best ? "Parking at AEON Mall BSD City: " + best.level + " has " + best.free + " free car spaces right now." : "Check parking at AEON Mall BSD City", url: siteUrl() + "#go=parking"}); }
+  else if (a === "rate") { if (!need()) return; const box = b.closest(".rate"), ta = box && box.querySelector("textarea"); const {error} = await sb.rpc("rate_ticket", {p_code: b.dataset.code, p_rating: +b.dataset.n, p_comment: ta ? ta.value.trim() : ""}); if (error) toast("Failed: " + error.message); else { toast("Thank you for your feedback"); refreshPublic(); } }
+  else if (a === "pushon") enablePush();
+  else if (a === "pushoff") disablePush();
+  else if (a === "pushticket") { if (await enablePush(b.dataset.code)) { let on = []; try { on = JSON.parse(localStorage.getItem("aeon_push_codes") || "[]"); } catch (e) {} on.push(b.dataset.code); try { localStorage.setItem("aeon_push_codes", JSON.stringify(on)); } catch (e) {} refreshPublic(); } }
+  else if (a === "tstatus" && role === "tech") { const {error} = await sb.rpc("tech_set_status", {p_id: +id, p_status: b.dataset.s}); if (error) toast("Failed: " + error.message); else { await reload(); render(); toast("Updated"); } }
+  else if (a === "addpromo" && role === "tenant") addPromo();
+  else if (a === "delpromo" && role === "tenant") { const {error} = await sb.from("notices").delete().eq("id", id); if (error) toast("Failed: " + error.message); else { await reload(); render(); toast("Withdrawn"); } }
+  else if (a === "dkind") { route.kind = b.dataset.k; route.steps = null; drawDir(); }
+  else if (a === "dgo") { const x = STORE_OBJ[+b.dataset.i]; if (x) { b.disabled = true; b.textContent = "Finding route..."; route.steps = await buildRoute(x); route.step = 0; drawDir(); } }
+  else if (a === "dstep") { route.step = +b.dataset.n; const bx = $("routebox"); if (bx) { bx.innerHTML = routeHtml(); applyLang(); } }
   else if (a === "togglenote") { const k = +id; if (openN.has(k)) openN.delete(k); else openN.add(k); render(); }
   else if (a === "addnote" && user) addNote(id);
   else if (a === "tresolve" && role === "tenant") { const {error} = await sb.rpc("tenant_resolve", {p_id: +id}); if (error) toast("Failed: " + error.message); else { await reload(); render(); toast("Marked as done"); } }
@@ -1749,6 +2073,8 @@ document.addEventListener("click", async e => {
   else if (a === "smmore") { SM.all = true; drawSM(); }
   else if (a === "delpin") savePin(true);
   else if (a === "addnotice") addNotice();
+  else if (a === "promoapprove") mut(sb.from("notices").update({status: "approved"}).eq("id", id));
+  else if (a === "promoreject") mut(sb.from("notices").update({status: "rejected"}).eq("id", id));
   else if (a === "delnotice") { if (ask("Delete this notice?")) mut(sb.from("notices").delete().eq("id", id)); }
   else if (a === "exp") download("aeon-reports-" + new Date().toISOString().slice(0, 10) + ".csv", csv(D.tickets, ["code","created_at","source","store","kind","category","location","description","contact","urgency","status","verification","technician","assigned_at","resolved_at","photo_url"]));
   else if (a === "expact") download("aeon-activity-" + new Date().toISOString().slice(0, 10) + ".csv", csv(D.activity, ["created_at","ticket_code","actor_email","action","detail"]));
@@ -1761,6 +2087,12 @@ document.addEventListener("change", async e => {
   if (b.id === "sip") { fillStoreForm(b.value); return; }
   if (a === "smfloor") { const x = ALL_STORES.find(o => o.key === b.dataset.k); if (x && b.value !== effFloor(x)) setStore(x.key, {floor: b.value === x.base ? null : b.value, map_x: null, map_y: null}, "Store floor updated"); return; }
   if (a === "assign" && b.value) upd(b.dataset.id, {technician: b.value, status: "Assigned", assigned_at: new Date().toISOString()});
+  else if (a === "ptfloor") { ptEd.floor = b.dataset.f; render(); }
+  else if (a === "ptkind") { ptEd.kind = b.dataset.k; render(); }
+  else if (a === "delpoint") { const {error} = await sb.from("map_points").delete().eq("id", id); if (error) toast("Failed: " + error.message); else { await loadPoints(); render(); toast("Point removed"); } }
+  else if (a === "psrc") mut(sb.from("parking").update({source: b.value}).eq("level", b.dataset.id));
+  else if (a === "psid") mut(sb.from("parking").update({sensor_id: b.value.trim() || null}).eq("level", b.dataset.id));
+  else if (a === "linktech") mut(sb.from("technicians").update({user_id: b.value || null}).eq("id", b.dataset.id));
   else if (a === "park") mut(sb.from("parking").update({free: Math.max(0, Math.min(+b.max, parseInt(b.value, 10) || 0)), updated_at: new Date().toISOString()}).eq("level", b.dataset.id));
 });
 
@@ -1773,11 +2105,11 @@ function subscribe() {
 }
 async function live() {
   if (PUBVIEWS.includes(view)) await refreshPublic();
-  else if ((role === "admin" || role === "tenant") && !typing()) { await reload(); render(); }
+  else if ((role === "admin" || role === "tenant" || role === "tech") && !typing()) { await reload(); render(); }
 }
 setInterval(() => { if (!typing()) live(); }, 30000);
 if (sb) sb.auth.onAuthStateChange(ev => { if (ev === "PASSWORD_RECOVERY") { recovery = true; view = "account"; setTimeout(async () => { await checkRole(); render(); }, 0); } });
-(async () => { if (sb) { await checkRole(); subscribe(); await loadInfo(); } render(); })();
+(async () => { if (sb) { try { await checkRole(); subscribe(); } catch (e) {} } await loadInfo(); try { await loadPoints(); } catch (e) {} routeFromHash(); render(); })();
 
 /* ---------- Theme, language and install button ---------- */
 const SUN = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
@@ -1849,7 +2181,7 @@ function closeChat() { $("chatpanel").classList.add("hidden"); document.body.cla
 function toggleChat() { $("chatpanel").classList.contains("hidden") ? openChat() : closeChat(); }
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("chatpanel").classList.contains("hidden")) closeChat(); });
 function net() { $("offline").classList.toggle("hidden", navigator.onLine); }
-addEventListener("online", () => { net(); render(); }); addEventListener("offline", net); net();
+addEventListener("online", async () => { net(); await loadInfo(); try { await loadPoints(); } catch (e) {} render(); }); addEventListener("offline", net); net();
 document.addEventListener("click", async e => {
   const b = e.target.closest("[data-act]"); if (!b) return; const a = b.dataset.act;
   if (a === "theme") { try { localStorage.setItem("aeon_theme", isDark() ? "light" : "dark"); } catch (x) {} applyTheme(); }
