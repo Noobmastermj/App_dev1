@@ -607,6 +607,10 @@ a.ncard{text-decoration:none;color:#fff}a.ncard.event{color:#2a1a00}
 .stars.pick button:hover,.stars.pick button:focus-visible{color:#e0a000}
 .ncard.promo{background:linear-gradient(145deg,#e07b00,#8f1650)}
 .livetag{color:var(--ok);font-weight:800}
+.trend{font-size:12px;font-weight:700;margin-top:2px}.trend.dn{color:var(--bad)}.trend.up{color:var(--ok)}
+.pklive{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;color:var(--muted);margin:10px 2px 4px}
+.pkdot{flex:none;width:10px;height:10px;border-radius:50%;background:#1e9e62;box-shadow:0 0 0 4px rgba(30,158,98,.18)}
+@media(prefers-reduced-motion:no-preference){.pkdot{animation:pkpulse 2s ease-in-out infinite}@keyframes pkpulse{50%{box-shadow:0 0 0 7px rgba(30,158,98,.05)}}}
 
 /* ===== directions ===== */
 .am-entrance{background:#8f1650}
@@ -646,6 +650,7 @@ const rank = {Urgent:0, High:1, Normal:2};
 const SLA = {Urgent:4, High:24, Normal:48}, REVIEW_SLA = 12; // hours before a report counts as overdue
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const agoS = t => { const s = Math.max(0, Math.round((Date.now() - new Date(t)) / 1000)); return s < 10 ? "just now" : s < 60 ? s + " s ago" : s < 3600 ? Math.round(s / 60) + " min ago" : ago(t); };
 const ago = t => { const h = Math.round((Date.now() - new Date(t)) / 36e5); return h < 1 ? "just now" : h < 48 ? h + " h ago" : Math.round(h / 24) + " d ago"; };
 const fmtH = h => h < 48 ? Math.max(1, Math.round(h)) + " h" : Math.round(h / 24) + " d";
 const codes = () => { try { return JSON.parse(localStorage.getItem("aeon_codes") || "[]"); } catch (e) { return []; } };
@@ -708,6 +713,7 @@ Object.assign(ID, {"Demo mode": "Mode demo", "Simulated numbers. Nothing here is
 Object.assign(ID, {"Previous": "Sebelumnya", "Next": "Berikutnya", "stores": "toko", "levels": "lantai", "car spaces": "tempat parkir mobil", "Popular here": "Populer di sini", "What are you craving today?": "Anda sedang ingin apa hari ini?", "Dessert, a savoury meal or some shopping? Tell us and we will suggest where to go.": "Makanan penutup, makanan gurih atau belanja? Beri tahu kami dan kami sarankan ke mana.", "Find a space before you arrive": "Temukan tempat parkir sebelum tiba", "Check parking": "Cek parkir", "See what's on": "Lihat yang sedang berlangsung"});
 Object.assign(ID, {"Mezzanine above 3F": "Mezanin di atas 3F", "Store logos and descriptions": "Logo dan deskripsi toko", "Add a logo and a short description for a store. Both show on the store page for everyone.": "Tambahkan logo dan deskripsi singkat untuk toko. Keduanya tampil di halaman toko untuk semua orang.", "Description (English)": "Deskripsi (Inggris)", "Description (Bahasa Indonesia)": "Deskripsi (Bahasa Indonesia)", "Logo (PNG or JPG, square works best)": "Logo (PNG atau JPG, persegi paling baik)", "Save store info": "Simpan info toko", "Store": "Toko", "Store info saved": "Info toko disimpan"});
 Object.assign(ID, {"Where should I park?": "Di mana saya harus parkir?", "Best place to park right now": "Tempat parkir terbaik saat ini", "Most space for motorbikes right now": "Tempat motor paling lega saat ini", "Plenty of space": "Masih banyak", "Filling up": "Mulai penuh", "Almost full": "Hampir penuh", "free": "kosong", "free spaces": "tempat kosong", "Right now": "Saat ini", "All car levels are full right now. Try again in a few minutes, or use the motorbike levels.": "Semua lantai mobil penuh saat ini. Coba lagi beberapa menit lagi, atau gunakan lantai motor.", "All motorbike levels are full right now. Try again in a few minutes.": "Semua lantai motor penuh saat ini. Coba lagi beberapa menit lagi.", "Walk straight into the mall from this level.": "Berjalan langsung masuk ke mal dari lantai ini.", "This level has the most free spaces right now.": "Lantai ini punya tempat kosong terbanyak saat ini.", "Levels marked Direct to mall connect straight into the mall.": "Lantai bertanda Langsung ke mal terhubung langsung ke mal.", "How to read this page": "Cara membaca halaman ini", "Each card is one parking level.": "Setiap kartu adalah satu lantai parkir.", "The bar shows how full it is. Green is free space and red is taken space.": "Bilah menunjukkan seberapa penuh. Hijau adalah tempat kosong dan merah adalah tempat terisi.", "Mall staff update the numbers by hand, so they can be a few minutes behind.": "Petugas mal memperbarui angka secara manual, jadi bisa tertinggal beberapa menit.", "Last updated": "Terakhir diperbarui", "These numbers were last updated": "Angka ini terakhir diperbarui", ". Ask at the information desk if you need to be sure.": ". Tanyakan di meja informasi jika Anda ingin memastikan.", "car spaces free of": "tempat parkir mobil kosong dari", "motorbike spaces free of": "tempat parkir motor kosong dari"});
+Object.assign(ID, {"Live from AEON's parking system": "Langsung dari sistem parkir AEON", "updated": "diperbarui", "Levels marked Live come straight from the mall's parking sensors and update by themselves.": "Lantai bertanda Live langsung dari sensor parkir mal dan diperbarui sendiri.", "The arrow shows whether a level is filling up or emptying.": "Panah menunjukkan apakah lantai makin penuh atau makin kosong.", "Too many reports from this device. Please wait an hour or ask at the information desk.": "Terlalu banyak laporan dari perangkat ini. Tunggu satu jam atau tanyakan di meja informasi.", "This report was already sent a moment ago.": "Laporan ini baru saja dikirim."});
 Object.assign(ID, {"Plan": "Rencana", "Directory": "Direktori", "Map": "Peta", "Saved": "Tersimpan", "My visit": "Kunjungan saya", "Stores you saved, grouped by floor so you can plan your walk. Tap the heart on any store to save it.": "Toko yang Anda simpan, dikelompokkan per lantai agar mudah merencanakan jalan. Ketuk hati pada toko mana pun untuk menyimpannya.", "Share my list": "Bagikan daftar saya", "WhatsApp": "WhatsApp", "Clear list": "Hapus daftar", "Nothing saved yet. Tap the heart on a store to add it here.": "Belum ada yang disimpan. Ketuk hati pada toko untuk menambahkannya di sini.", "Save to favourites": "Simpan ke favorit", "Saved to favourites": "Disimpan ke favorit", "Removed from favourites": "Dihapus dari favorit", "Pick an occasion": "Pilih suasana", "Get a ready-made plan in one tap.": "Dapatkan rencana siap pakai dengan satu ketukan.", "Date night": "Malam kencan", "Family day": "Hari keluarga", "Quick bite": "Makan cepat", "Rainy day": "Hari hujan", "Friends hangout": "Nongkrong bareng teman", "Shopping spree": "Puas belanja", "Gift hunting": "Cari hadiah", "Dinner, a movie and a sweet finish.": "Makan malam, film dan penutup yang manis.", "A relaxed meal, play for the kids and treats.": "Makan santai, bermain untuk anak dan camilan manis.", "Something salty and a drink, fast.": "Sesuatu yang asin dan minuman, dengan cepat.", "A movie, coffee and a bookshop browse.": "Film, kopi dan melihat-lihat toko buku.", "Drinks, games and a shared meal.": "Minuman, permainan dan makan bersama.", "Clothes, shoes and a coffee break.": "Pakaian, sepatu dan istirahat kopi.", "Beauty, watches or jewellery, and a dessert box.": "Kecantikan, jam tangan atau perhiasan, dan kotak makanan penutup.", "Dinner": "Makan malam", "Movie": "Film", "Dessert": "Makanan penutup", "Lunch": "Makan siang", "Play": "Bermain", "Treat": "Camilan manis", "Bite": "Camilan", "Drink": "Minuman", "Coffee": "Kopi", "Browse": "Lihat-lihat", "Clothes": "Pakaian", "Shoes": "Sepatu", "Coffee break": "Istirahat kopi", "Beauty": "Kecantikan", "Watches or jewellery": "Jam tangan atau perhiasan", "Home gift": "Hadiah rumah", "Dessert box": "Kotak makanan penutup", "Shuffle ideas": "Acak ide", "Share": "Bagikan", "Save all": "Simpan semua", "Nothing to share yet.": "Belum ada yang dibagikan.", "Copied": "Disalin", "My saved stores": "Toko tersimpan saya", "My visit plan": "Rencana kunjungan saya", "Mall map": "Peta mal", "Pick a floor and tap a pin to see the store.": "Pilih lantai dan ketuk pin untuk melihat toko.", "Find a store on the map": "Cari toko di peta", "The floor plan for this floor has not been added yet.": "Denah lantai ini belum ditambahkan.", "No stores are pinned on this floor yet.": "Belum ada toko yang dipin di lantai ini.", "This store is not pinned on the map yet.": "Toko ini belum dipin di peta.", "Open store page": "Buka halaman toko", "Floor plan": "Denah lantai", "Search by voice": "Cari dengan suara", "Listening...": "Mendengarkan...", "Voice search is not available here.": "Pencarian suara tidak tersedia di sini.", "Floor map pins": "Pin peta lantai", "Save pin": "Simpan pin", "Remove pin": "Hapus pin", "Pin saved": "Pin disimpan", "Pin removed": "Pin dihapus"});
 Object.assign(ID, {"Review": "Periksa", "Jobs": "Pekerjaan", "Lost & found": "Barang hilang", "Notices": "Pengumuman", "Accounts": "Akun", "Activity": "Aktivitas", "More": "Lainnya", "Admin sections": "Bagian admin", "More actions": "Aksi lainnya", "Live updates": "Pembaruan langsung"});
 Object.assign(ID, {"Or build your own": "Atau susun sendiri", "Plan your day": "Rencanakan hari Anda", "Pick an occasion and get a ready-made route, grouped by floor.": "Pilih suasana dan dapatkan rute siap pakai, dikelompokkan per lantai.", "Reporting as tenant:": "Melapor sebagai penyewa:", "Your reports go straight to mall staff.": "Laporan Anda langsung ke petugas mal."});
@@ -729,6 +735,7 @@ const RX = [
  [/^\((.+) to (.+)\)$/, m => "(" + (ID[m[1]] || m[1]) + " menjadi " + (ID[m[2]] || m[2]) + ")"],
  [/^Delete (MR-\d+)\? This cannot be undone\.$/, m => "Hapus " + m[1] + "? Tindakan ini tidak dapat dibatalkan."], [/^Remove parking level (.+)\?$/, m => "Hapus lantai parkir " + m[1] + "?"]
 ];
+RX.push([/^▼ Filling up: (\d+) fewer free in 5 min$/, m => "▼ Makin penuh: " + m[1] + " tempat berkurang dalam 5 menit"], [/^▲ Emptying: (\d+) more free in 5 min$/, m => "▲ Makin kosong: " + m[1] + " tempat bertambah dalam 5 menit"], [/^(\d+) s ago$/, m => m[1] + " dtk lalu"], [/^(\d+) min ago$/, m => m[1] + " mnt lalu"]);
 function tr(s) { const k = s.trim(); if (!k) return s; let o = ID[k]; if (!o) for (const [re, f] of RX) { const m = k.match(re); if (m) { o = f(m); break; } } if (!o) { const v = frag(k); if (v !== k) o = v; } return o ? s.replace(k, o) : s; }
 const PR = {Urgent: "Mendesak", High: "Tinggi", Normal: "Normal"};
 function frag(k) {
@@ -801,7 +808,11 @@ function pkRing(free, cap, big) {
 function lvCard(l) {
   const st = stat(l), taken = Math.max(0, l.capacity - l.free);
   return "<div class='lv st-" + st[0] + "'>" + pkRing(l.free, l.capacity) + "<div class='lv-info'><b class='lv-name'>" + esc(l.level) + "</b><span class='stchip'>" + st[1] + "</span>" + (l.direct_access ? "<div class='dtag'>Direct to mall</div>" : "") +
-    "<div class='lv-foot'><span>" + taken.toLocaleString("en-US") + " taken</span> &middot; <span>" + l.capacity.toLocaleString("en-US") + " total</span>" + (l.source === "sensor" ? " &middot; <span class='livetag'>Live</span>" : "") + "</div></div></div>";
+    "<div class='lv-foot'><span>" + taken.toLocaleString("en-US") + " taken</span> &middot; <span>" + l.capacity.toLocaleString("en-US") + " total</span>" + (l.source === "sensor" ? " &middot; <span class='livetag'>Live</span>" : "") + "</div>" + trendTag(l) + "</div></div>";
+}
+function trendTag(l) {
+  if (l.source !== "sensor" || !l.trend || !l.capacity || Math.abs(l.trend) < Math.max(3, l.capacity * .01)) return "";
+  return l.trend < 0 ? "<div class='trend dn'>&#9660; Filling up: " + (-l.trend) + " fewer free in 5 min</div>" : "<div class='trend up'>&#9650; Emptying: " + l.trend + " more free in 5 min</div>";
 }
 function bestSpot(L) {
   const open = L.filter(l => l.free > 0).sort((a, b) => b.free - a.free), direct = open.filter(l => l.direct_access && l.free >= 20);
@@ -820,7 +831,9 @@ const parkBox = P => {
   const bestBox = !L.length ? "<div class='panel empty'><div>No parking data yet.</div></div>" : best ?
     "<div class='pkbest st-" + stat(best)[0] + "'><div class='pkring'>" + pkRing(best.free, best.capacity, true) + "</div><div class='eyebrow'>" + (car ? "Best place to park right now" : "Most space for motorbikes right now") + "</div><div class='pkbig'><b class='serif'>" + esc(best.level) + "</b><span class='stchip'>" + stat(best)[1] + "</span></div><div class='pkline'>" + esc(best.building) + (best.direct_access ? " &middot; <b>Direct to mall</b>" : "") + "</div><div class='pkline'><b>" + best.free.toLocaleString("en-US") + "</b> <span>free spaces</span></div><div class='muted'>" + (best.direct_access ? "Walk straight into the mall from this level." : "This level has the most free spaces right now.") + "</div></div>" :
     "<div class='pkbest st-full'><div class='eyebrow'>Right now</div><div class='pkbig'><b class='serif'>Full</b></div><div class='pkline'>" + (car ? "All car levels are full right now. Try again in a few minutes, or use the motorbike levels." : "All motorbike levels are full right now. Try again in a few minutes.") + "</div></div>";
-  return seg + bestBox + (cap ? "<div class='pktotal'><b>" + free.toLocaleString("en-US") + "</b> <span>" + (car ? "car spaces free of" : "motorbike spaces free of") + "</span> <b>" + cap.toLocaleString("en-US") + "</b></div>" : "") + parkGroups(L) +
+  const lastS = L.reduce((m, l) => (l.source === "sensor" && l.sensor_updated_at && l.sensor_updated_at > m ? l.sensor_updated_at : m), "");
+  const liveLine = lastS && !sstale ? "<div class='pklive'><i class='pkdot' aria-hidden='true'></i><span><span>Live from AEON's parking system</span> &middot; <span>updated</span> <span class='agos' data-t='" + esc(lastS) + "'>" + agoS(lastS) + "</span></span></div>" : "";
+  return seg + bestBox + liveLine + (cap ? "<div class='pktotal'><b>" + free.toLocaleString("en-US") + "</b> <span>" + (car ? "car spaces free of" : "motorbike spaces free of") + "</span> <b>" + cap.toLocaleString("en-US") + "</b></div>" : "") + parkGroups(L) +
     (old ? "<div class='pkwarn'>These numbers were last updated <span>" + ago(up) + "</span>. Ask at the information desk if you need to be sure.</div>" : "") + (sstale ? "<div class='pkwarn'>Some live sensor readings have not updated for a while, so these numbers may be out of date.</div>" : "");
 }
 const KIND = {info:"Notice", closure:"Closure", event:"Event", promo:"Promotion"};
@@ -931,6 +944,7 @@ setInterval(() => {
   if ($("simfree")) $("simfree").textContent = P.filter(l => l.vehicle === "car").reduce((n, l) => n + l.free, 0).toLocaleString("en-US");
   if (LANG === "id") applyLang();
 }, 2500);
+setInterval(() => { document.querySelectorAll(".agos").forEach(e => { const v = agoS(e.dataset.t); if (e.textContent !== v) e.textContent = LANG === "id" ? tr(v) : v; }); }, 5000);
 const prefillRef = {v: ""};
 const sentRef = {v: ""};
 const dir = {cat: null, sub: null, floor: "all", store: null, q: "", fl: null};
@@ -1149,7 +1163,7 @@ function quick(k) {
 async function parkingView() {
   const d = await pubData(), up = d.P.reduce((m, l) => (l.updated_at && l.updated_at > m ? l.updated_at : m), "");
   return "<div style='max-width:720px;margin:0 auto'><div class='pbanner' style='--img:url(images/aerial.webp);--pos:center 60%'><h2>Where should I park?</h2><div class='sub'>See which level has free spaces before you drive in.</div></div>" + simBar() + (d.cached ? "<div class='pkwarn'>You are offline. These numbers were saved " + ago(new Date(d.cached).toISOString()) + ".</div>" : "") + "<div id='parkbox'>" + parkBox(d.P) + "</div>" +
-    "<div class='panel' style='margin-top:18px'><h3>How to read this page</h3><ul class='gl'><li>Each card is one parking level.</li><li>The bar shows free space. The longer the bar, the more room there is.</li><li>Levels marked Direct to mall connect straight into the mall.</li><li>Mall staff update the numbers by hand, so they can be a few minutes behind.</li></ul></div>" +
+    "<div class='panel' style='margin-top:18px'><h3>How to read this page</h3><ul class='gl'><li>Each card is one parking level.</li><li>The bar shows free space. The longer the bar, the more room there is.</li><li>Levels marked Direct to mall connect straight into the mall.</li>" + (d.P.some(l => l.source === "sensor") ? "<li>Levels marked Live come straight from the mall's parking sensors and update by themselves.</li><li>The arrow shows whether a level is filling up or emptying.</li>" : "<li>Mall staff update the numbers by hand, so they can be a few minutes behind.</li>") + "</ul></div>" +
     (up ? "<div class='muted' style='margin-top:10px'>Last updated <span>" + ago(up) + "</span></div>" : "") +
     "<div class='acts'><button class='btn sm' data-act='sharepark'>Share</button><button class='btn alt sm' data-act='view' data-v='getting'>How to get here</button></div></div>";
 }
@@ -1720,6 +1734,43 @@ const techPanel = () => {
 };
 const parkEdRows = () => { const bl = []; D.parking.forEach(l => { if (!bl.includes(l.building)) bl.push(l.building); });
   return "<div class='pkedit'>" + bl.map(b => "<div><h3>" + esc(b) + "</h3>" + D.parking.filter(l => l.building === b).map(l => parkRow(l, true).replace("<b>" + esc(l.level) + "</b>", "<b>" + esc(l.level) + "</b>" + (l.vehicle === "motorcycle" ? " <span class='muted'>Motorbikes</span>" : "")).replace(/<\/div>$/, "<button class='btn alt sm' data-act='dellevel' data-id='" + esc(l.level) + "'>Remove</button></div>")).join("") + "</div>").join("") + "</div>"; };
+/* Demo feed: acts like AEON's parking system and sends readings to the real
+   parking-ingest address, so every phone sees the same live numbers. */
+const FEED = {on: false, timer: null, key: "", mode: "normal", free: {}, last: "", sent: 0};
+try { FEED.key = sessionStorage.getItem("aeon_feedkey") || ""; } catch (e) {}
+function feedTarget() { return SB_URL + "/functions/v1/parking-ingest"; }
+async function feedSend(levels) {
+  const r = await fetch(feedTarget(), {method: "POST", headers: {"content-type": "application/json", "x-api-key": FEED.key}, body: JSON.stringify({levels})});
+  let j = {}; try { j = await r.json(); } catch (e) {}
+  if (!r.ok) throw new Error(j.error || ("HTTP " + r.status));
+  return j;
+}
+function feedLevels() {
+  const L = D.parking.filter(l => l.source === "sensor");
+  const bias = {quiet: .55, normal: 0, rush: -.85}[FEED.mode];
+  return L.map(l => {
+    if (!(l.level in FEED.free)) FEED.free[l.level] = l.free;
+    const step = Math.max(1, Math.round(l.capacity * .015)), f = FEED.free[l.level];
+    FEED.free[l.level] = Math.max(0, Math.min(l.capacity, f + Math.round((Math.random() * 2 - 1 + bias) * step * 2)));
+    return {sensor_id: l.sensor_id || l.level, free: FEED.free[l.level], capacity: l.capacity};
+  });
+}
+function feedStatus(msg) { FEED.last = msg; const e = $("feedstat"); if (e) e.textContent = msg; }
+async function feedTick() {
+  const levels = feedLevels();
+  if (!levels.length) { feedStop(); feedStatus("No level is set to Sensor. Switch some levels to Sensor first."); return; }
+  try {
+    const j = await feedSend(levels); FEED.sent++;
+    feedStatus("Sent " + FEED.sent + (FEED.sent === 1 ? " reading" : " readings") + ". Last: " + (j.updated || 0) + " levels updated" + (j.unmatched && j.unmatched.length ? ", not matched: " + j.unmatched.join(", ") : "") + ".");
+  } catch (e) { feedStop(); feedStatus("Stopped: " + e.message); }
+}
+function feedStart() { if (FEED.on) return; FEED.on = true; FEED.sent = 0; FEED.free = {}; feedTick(); FEED.timer = setInterval(feedTick, 5000); const b = $("feedbtn"); if (b) b.textContent = "Stop live demo feed"; }
+function feedStop() { FEED.on = false; clearInterval(FEED.timer); const b = $("feedbtn"); if (b) b.textContent = "Start live demo feed"; }
+const feedPanel = () => "<div class='panel' style='margin-top:20px'><h2>Live feed demo</h2><div class='muted'>Shows the AEON connection working before AEON's system is plugged in. This page acts like AEON's parking system and sends made-up counts to the same address their system will use, every 5 seconds. Every visitor's phone shows the same numbers, with the Live tag. Stop the feed before AEON's real system takes over.</div>" +
+  "<label for='fkey'>API key (the PARKING_INGEST_KEY you set in Supabase)</label><input type='password' id='fkey' autocomplete='off' value='" + esc(FEED.key) + "' placeholder='Paste the key'>" +
+  "<div class='chips' style='margin:10px 0'>" + [["quiet", "Quiet"], ["normal", "Normal"], ["rush", "Rush hour"]].map(([k, l]) => "<button class='chip' data-act='feedmode' data-k='" + k + "' aria-pressed='" + (FEED.mode === k) + "'>" + l + "</button>").join("") + "</div>" +
+  "<div class='acts'><button class='btn sm' id='feedbtn' data-act='feedgo'>" + (FEED.on ? "Stop live demo feed" : "Start live demo feed") + "</button><button class='btn alt sm' data-act='feedallsensor'>Set every level to Sensor</button><button class='btn alt sm' data-act='feedallmanual'>Set every level back to Staff update</button></div>" +
+  "<div class='muted' id='feedstat' role='status' style='margin-top:10px'>" + esc(FEED.last) + "</div></div>";
 const sensorPanel = () => {
   const sample = '{"levels":[{"sensor_id":"P1-CAR","free":120}]}';
   return "<div class='panel' style='margin-top:20px'><h2>Live sensor connection</h2><div class='muted'>If AEON's parking system can send counts, set a level to Sensor. Its numbers then update by themselves and guests see a Live tag. The sensor ID is what AEON's system calls the level. Leave it empty to match by level name.</div>" +
@@ -1811,7 +1862,7 @@ function adminView() {
     "ad-jobs": () => panel("Open facility jobs", "Overdue limits: Urgent " + SLA.Urgent + " h, High " + SLA.High + " h, Normal " + SLA.Normal + " h. Overdue jobs show first.", act),
     "ad-lf": () => panel("Lost and found log", "Confirmed lost and found reports, with suggested matches.", lf),
     "ad-rej": () => panel("Rejected reports", "Kept for your records. Delete to remove.", rej),
-    "ad-insights": insights, "ad-parking": () => parkEditor() + sensorPanel(), "ad-tech": techPanel, "ad-notices": noticeAdmin,
+    "ad-insights": insights, "ad-parking": () => parkEditor() + sensorPanel() + feedPanel(), "ad-tech": techPanel, "ad-notices": noticeAdmin,
     "ad-stores": () => "<div class='adpair'>" + storeInfoPanel() + pinPanel() + "</div>" + storeManagePanel() + pointsPanel(), "ad-accounts": tenantAccounts, "ad-activity": activityPanel
   }[tab]();
   return adminBar(q, act, late, lf, rej, tab) + "<div class='adbody'>" + body + "</div>";
@@ -2099,6 +2150,10 @@ document.addEventListener("change", async e => {
   else if (a === "ptkind") { ptEd.kind = b.dataset.k; render(); }
   else if (a === "delpoint") { const {error} = await sb.from("map_points").delete().eq("id", id); if (error) toast("Failed: " + error.message); else { await loadPoints(); render(); toast("Point removed"); } }
   else if (a === "psrc") mut(sb.from("parking").update({source: b.value}).eq("level", b.dataset.id));
+  else if (a === "feedgo") { if (FEED.on) feedStop(); else { const k = ($("fkey") || {}).value || ""; if (k.trim().length < 16) { toast("Paste the API key first"); return; } FEED.key = k.trim(); try { sessionStorage.setItem("aeon_feedkey", FEED.key); } catch (x) {} feedStart(); } }
+  else if (a === "feedmode") { FEED.mode = b.dataset.k; document.querySelectorAll("[data-act=feedmode]").forEach(x => x.setAttribute("aria-pressed", x.dataset.k === FEED.mode)); }
+  else if (a === "feedallsensor") { if (ask("Set every parking level to Sensor? Staff can no longer type numbers for them until you switch back.")) mut(sb.from("parking").update({source: "sensor"}).neq("source", "sensor")); }
+  else if (a === "feedallmanual") { feedStop(); mut(sb.from("parking").update({source: "manual"}).eq("source", "sensor")); }
   else if (a === "psid") mut(sb.from("parking").update({sensor_id: b.value.trim() || null}).eq("level", b.dataset.id));
   else if (a === "linktech") mut(sb.from("technicians").update({user_id: b.value || null}).eq("id", b.dataset.id));
   else if (a === "park") mut(sb.from("parking").update({free: Math.max(0, Math.min(+b.max, parseInt(b.value, 10) || 0)), updated_at: new Date().toISOString()}).eq("level", b.dataset.id));
