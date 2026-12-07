@@ -1,23 +1,60 @@
-// Network first, so a new version pushed to GitHub shows up right away.
-// The cache is only a fallback so the app shell still opens without internet.
-const CACHE = "aeon-shell-v15";
-const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
+/* AEON Mall BSD City: offline support and push notifications */
+const VERSION = "aeon-v12";
+const SHELL = ["./", "index.html", "manifest.webmanifest"];
 
-self.addEventListener("install", e => {
-  // Add files one by one so a single missing file can never stop the app from installing.
-  e.waitUntil(caches.open(CACHE).then(c => Promise.all(SHELL.map(u => c.add(u).catch(() => null)))));
-  self.skipWaiting();
+self.addEventListener("install", (e) => {
+  e.waitUntil(caches.open(VERSION).then((c) => c.addAll(SHELL).catch(() => {})).then(() => self.skipWaiting()));
 });
-self.addEventListener("activate", e => {
-  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))));
-  self.clients.claim();
+
+self.addEventListener("activate", (e) => {
+  e.waitUntil(
+    caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== VERSION).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim()),
+  );
 });
-self.addEventListener("fetch", e => {
-  const r = e.request;
-  // Never touch Supabase or other sites: live data must always come from the network.
-  if (r.method !== "GET" || new URL(r.url).origin !== location.origin) return;
+
+self.addEventListener("fetch", (e) => {
+  const req = e.request;
+  if (req.method !== "GET") return;
+  const url = new URL(req.url);
+  if (url.hostname.endsWith("supabase.co")) return; // live data is never cached here
+  if (req.mode === "navigate") {
+    // newest page when online, saved page when offline
+    e.respondWith(
+      fetch(req).then((r) => { const copy = r.clone(); caches.open(VERSION).then((c) => c.put("index.html", copy)); return r; })
+        .catch(() => caches.match("index.html").then((r) => r || caches.match("./"))),
+    );
+    return;
+  }
+  // everything else: show the saved copy at once and refresh it in the background
   e.respondWith(
-    fetch(r).then(res => { const copy = res.clone(); caches.open(CACHE).then(c => c.put(r, copy)); return res; })
-      .catch(() => caches.match(r).then(m2 => m2 || caches.match("./index.html")))
+    caches.match(req).then((hit) => {
+      const net = fetch(req).then((r) => {
+        if (r && (r.ok || r.type === "opaque")) { const copy = r.clone(); caches.open(VERSION).then((c) => c.put(req, copy)); }
+        return r;
+      }).catch(() => hit);
+      return hit || net;
+    }),
+  );
+});
+
+self.addEventListener("push", (e) => {
+  let d = {};
+  try { d = e.data.json(); } catch (_) { d = { title: "AEON Mall BSD City", body: e.data ? e.data.text() : "" }; }
+  e.waitUntil(self.registration.showNotification(d.title || "AEON Mall BSD City", {
+    body: d.body || "", icon: "icon-192.png", badge: "icon-192.png", tag: d.tag || undefined, data: { url: d.url || "./" },
+  }));
+});
+
+self.addEventListener("notificationclick", (e) => {
+  e.notification.close();
+  const target = new URL((e.notification.data && e.notification.data.url) || "./", self.registration.scope).href;
+  e.waitUntil(
+    clients.matchAll({ type: "window", includeUncontrolled: true }).then((list) => {
+      for (const c of list) {
+        if (c.url.startsWith(self.registration.scope) && "focus" in c) { return c.navigate(target).catch(() => {}).then(() => c.focus()); }
+      }
+      return clients.openWindow(target);
+    }),
   );
 });
