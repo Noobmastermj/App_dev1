@@ -1,6 +1,6 @@
 /* AEON Mall BSD City: offline support and push notifications */
-const VERSION = "aeon-v14";
-const SHELL = ["./", "index.html", "manifest.webmanifest", "vendor/supabase.js",
+const VERSION = "aeon-v15";
+const SHELL = ["./", "index.html", "manifest.webmanifest", "vendor/supabase.js", "js/data.js", "js/i18n-id.js",
   "icon-180.png", "icon-192.png", "icon-512.png", "icon-512-maskable.png",
   "images/aerial.webp", "images/atrium.webp", "images/evening.webp", "images/food-culture.webp", "images/mall-front.webp"];
 

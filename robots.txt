@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://noobmastermj.github.io/App_dev1/sitemap.xml
