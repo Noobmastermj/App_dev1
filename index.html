@@ -1955,7 +1955,7 @@ function astar(g, w, h, sx, sy, tx, ty) {
       if (!dx && !dy) continue; const nx = x + dx, ny = y + dy; if (nx < 0 || ny < 0 || nx >= w || ny >= h) continue;
       const n = ny * w + nx, c = g[n]; if (!c || done[n]) continue;
       if (dx && dy && (!g[y * w + nx] || !g[ny * w + x])) continue;
-      const nd = dist[i] + (dx && dy ? 1.414 : 1) * (c === 2 ? 3 : 1);
+      const nd = dist[i] + (dx && dy ? 1.414 : 1) * (c === 3 ? 25 : c === 4 ? 8 : c === 2 ? 3 : 1);
       if (nd < dist[n]) { dist[n] = nd; prev[n] = i; push(nd + oct(nx, ny), n); }
     }
   }
@@ -1980,7 +1980,7 @@ function loadGrid(f) {
 }
 /* Walkable grid from the vector plan: inside the floor outline and outside every shop, except the shops the route starts or ends in.
    Cells next to a wall cost more, so the line keeps to the middle of corridors. */
-const VW = 520;
+const VW = 900;
 function vecGrid(f, a, b) {
   const G = (window.MAP_GEO || {})[f]; if (!G || typeof Path2D === "undefined") return null;
   const w = VW, hh = Math.max(1, Math.round(VW * G.h / G.w)), c = document.createElement("canvas"); c.width = w; c.height = hh;
@@ -1989,14 +1989,35 @@ function vecGrid(f, a, b) {
   const inside = q => shops.findIndex(P => x.isPointInPath(P, q[0] / 100 * w, q[1] / 100 * hh)); /* canvas pixels: the transform applies to the path */
   const open = [inside(a), inside(b)].concat(G.shops.map((s0, i) => /^AEON BSD CITY/.test(s0.k || "") ? i : -1)); /* the AEON department store is walkable */
   x.fillStyle = "#000"; x.fillRect(0, 0, G.w, G.h); x.fillStyle = "#fff"; foot.forEach(P => x.fill(P));
-  x.fillStyle = "#000"; x.strokeStyle = "#000"; x.lineWidth = 2 / k; shops.forEach((P, i) => { if (!open.includes(i)) { x.fill(P); x.stroke(P); } });
+  x.fillStyle = "#000"; x.strokeStyle = "#000"; x.lineWidth = 1.2 / k; shops.forEach((P, i) => { if (!open.includes(i)) { x.fill(P); x.stroke(P); } });
   x.fillStyle = "#fff"; open.forEach(i => { if (i >= 0) x.fill(shops[i]); });
   const d = x.getImageData(0, 0, w, hh).data, g = new Uint8Array(w * hh);
   for (let i = 0; i < w * hh; i++) g[i] = d[i * 4] > 140 ? 1 : 0;
-  const near = new Uint8Array(w * hh), R = 3; /* mark cells within R of a wall as costly */
+  const near = new Uint8Array(w * hh), R = 4; /* mark cells within R of a wall as costly */
   for (let y = 0; y < hh; y++) for (let xx = 0; xx < w; xx++) { const i = y * w + xx; if (!g[i]) continue;
     for (let dy = -R; dy <= R && !near[i]; dy++) for (let dx = -R; dx <= R; dx++) { const nx = xx + dx, ny = y + dy; if (nx < 0 || ny < 0 || nx >= w || ny >= hh || !g[ny * w + nx]) { near[i] = 1; break; } } }
   for (let i = 0; i < w * hh; i++) if (g[i] && near[i]) g[i] = 2;
+  /* back-of-house: only the public walkways traced from the mall's floor boards are normal floor. Anything else
+     that is open on the plan (service space behind the shops) costs so much that a route uses it only as a last resort. */
+  const walk = (window.MAP_WALK || {})[f];
+  if (walk) {
+    x.fillStyle = "#000"; x.setTransform(1, 0, 0, 1, 0, 0); x.fillRect(0, 0, w, hh); x.setTransform(k, 0, 0, hh / G.h, 0, 0);
+    x.strokeStyle = "#fff"; x.lineCap = "round"; x.lineJoin = "round";
+    walk.forEach(l => { x.lineWidth = l[0]; x.beginPath(); x.moveTo(l[1], l[2]); if (l.length === 3) x.lineTo(l[1] + .01, l[2]); for (let i = 3; i < l.length; i += 2) x.lineTo(l[i], l[i + 1]); x.stroke(); });
+    x.fillStyle = "#fff"; open.forEach(i => { if (i >= 0) x.fill(shops[i]); });
+    const md = x.getImageData(0, 0, w, hh).data;
+    for (let i = 0; i < w * hh; i++) if (g[i] && md[i * 4] < 140) g[i] = 3;
+    /* kiosks stand in the walkway and people walk round them: on a traced walkway a kiosk does not close the way */
+    x.fillStyle = "#000"; x.setTransform(1, 0, 0, 1, 0, 0); x.fillRect(0, 0, w, hh); x.setTransform(k, 0, 0, hh / G.h, 0, 0);
+    x.fillStyle = "#fff"; G.shops.forEach((s0, i) => { if (s0.s && s0.s[0] * s0.s[1] < 900 && !open.includes(i)) { x.fill(shops[i]); x.lineWidth = 3 / k; x.strokeStyle = "#fff"; x.stroke(shops[i]); } });
+    const kd = x.getImageData(0, 0, w, hh).data;
+    for (let i = 0; i < w * hh; i++) if (!g[i] && kd[i * 4] > 140 && md[i * 4] > 140) g[i] = 2;
+    /* where the drawn plan lets two shop outlines touch across a real walkway, the walkway's centre line may squeeze through */
+    x.fillStyle = "#000"; x.setTransform(1, 0, 0, 1, 0, 0); x.fillRect(0, 0, w, hh); x.setTransform(k, 0, 0, hh / G.h, 0, 0);
+    walk.forEach(l => { if (l.length === 3) return; x.lineWidth = 8; x.beginPath(); x.moveTo(l[1], l[2]); for (let i = 3; i < l.length; i += 2) x.lineTo(l[i], l[i + 1]); x.stroke(); });
+    const cd = x.getImageData(0, 0, w, hh).data;
+    for (let i = 0; i < w * hh; i++) if (!g[i] && cd[i * 4] > 140) g[i] = 4;
+  }
   return {g, w, h: hh};
 }
 const chaikin = (p, n) => { for (let r = 0; r < n; r++) { const o = [p[0]]; for (let i = 0; i < p.length - 1; i++) { const A = p[i], B = p[i + 1]; o.push([A[0] * .75 + B[0] * .25, A[1] * .75 + B[1] * .25], [A[0] * .25 + B[0] * .75, A[1] * .25 + B[1] * .75]); } o.push(p[p.length - 1]); p = o; } return p; };
