@@ -93,6 +93,9 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .hbtn{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:12px;min-height:40px;min-width:40px;padding:0 11px;font:inherit;font-weight:800;font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
 .hbtn svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:480px){.hlabel{display:none}h1{font-size:17px}}
+.sitefoot{display:none;flex-wrap:wrap;justify-content:center;gap:6px 18px;max-width:900px;margin:30px auto 10px;padding:14px 16px;border-top:1px solid var(--line);font-size:13px}.sitefoot a,.sitefoot button{color:var(--muted);background:none;border:0;font:inherit;font-weight:700;cursor:pointer;padding:4px 0;text-decoration:none}.sitefoot a:hover,.sitefoot button:hover{color:var(--brand)}
+body.rdy .sitefoot{display:flex}
+.chatconsent{padding:18px;font-size:14px;line-height:1.5}.chatconsent a{color:var(--brand)}
 .sheet{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center;z-index:30}
 .sheet-card{background:var(--surface);border-radius:20px 20px 0 0;padding:20px 20px calc(20px + env(safe-area-inset-bottom,0px));width:100%;max-width:480px}
 .sheet-card ol{padding-left:20px;margin:10px 0 16px;line-height:1.9}
@@ -304,6 +307,8 @@ h2{font-family:"Playfair Display",Georgia,"Times New Roman",serif;font-weight:70
 .vmap .sh[data-act]{cursor:pointer}.vmap .sh[data-act]:hover path,.vmap .sh[data-act]:focus path{filter:brightness(.9)}.vmap .sh:focus{outline:none}.vmap .sh:focus-visible path{stroke:var(--ink);stroke-width:3}
 .vmap text{fill:#2b2228;font-weight:800;text-anchor:middle;dominant-baseline:central;pointer-events:none;letter-spacing:-.01em}
 .vmap .ent rect{fill:var(--brand)}.vmap .ent text{fill:#fff;font-size:10px}.vmap .pk text{fill:var(--muted);font-size:13px;font-weight:700}.vmap .pk rect{fill:#3d6fe0}.vmap .pk .pl{fill:#fff;font-size:11px}
+.vmap .sh.dim{opacity:.22}.vmap .sh.dim+text{opacity:.3}.herepin{position:absolute;width:22px;height:22px;border-radius:50%;background:#2b6fd6;border:3px solid #fff;transform:translate(-50%,-50%);box-shadow:0 2px 8px rgba(0,0,0,.45);z-index:3;pointer-events:none}.herepin b{position:absolute;left:50%;bottom:130%;transform:translateX(-50%);white-space:nowrap;background:#2b6fd6;color:#fff;font-size:11px;padding:2px 8px;border-radius:99px}
+.mapscroll{touch-action:pan-x pan-y}.lgbtn{display:inline-flex;align-items:center;gap:6px;background:none;border:1.5px solid transparent;border-radius:99px;padding:2px 8px;font:inherit;font-weight:700;color:inherit;cursor:pointer}.lgbtn[aria-pressed=true]{border-color:var(--brand);background:var(--soft)}
 .vmap .sh.on path{fill:var(--brand)!important}.vmap .sh.on+text,.vmap text.on{fill:#fff}
 .pin{position:absolute;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;border:2px solid #fff;background:var(--brand);color:#fff;font:inherit;font-weight:800;font-size:10px;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.35);display:grid;place-items:center;padding:0}
 .pin.on{background:var(--gold);color:#2a1a00;transform:translate(-50%,-50%) scale(1.3);z-index:2}
@@ -502,8 +507,8 @@ select,input[type=text],input[type=password],input[type=number],textarea{border-
 select:focus,input:focus,textarea:focus{border-color:var(--brand)}
 
 /* ===== AEON Japan style: white, magenta outlines, centred headings ===== */
-@media(prefers-color-scheme:light){:root:not([data-theme=dark]){--bg:#fff;--surface:#fff;--ink:#333;--muted:#777;--line:#e4e4e4;--field:#f4f4f4;--brand:#b0007a;--soft:#fbe6f3;--hdr1:#b0007a;--hdr2:#7a0055}}
-:root[data-theme=light]{--bg:#fff;--surface:#fff;--ink:#333;--muted:#777;--line:#e4e4e4;--field:#f4f4f4;--brand:#b0007a;--soft:#fbe6f3;--hdr1:#b0007a;--hdr2:#7a0055}
+@media(prefers-color-scheme:light){:root:not([data-theme=dark]){--bg:#fff;--surface:#fff;--ink:#333;--muted:#6b6b6b;--line:#e4e4e4;--field:#f4f4f4;--brand:#b0007a;--soft:#fbe6f3;--hdr1:#b0007a;--hdr2:#7a0055}}
+:root[data-theme=light]{--bg:#fff;--surface:#fff;--ink:#333;--muted:#6b6b6b;--line:#e4e4e4;--field:#f4f4f4;--brand:#b0007a;--soft:#fbe6f3;--hdr1:#b0007a;--hdr2:#7a0055}
 body::before{display:none}
 .sec>.eyebrow,.sec>.sech{text-align:center}
 .sec>.eyebrow{text-transform:lowercase;letter-spacing:.22em;font-size:15px;font-weight:500;color:var(--ink)}
@@ -523,7 +528,7 @@ body::before{display:none}
 /* ===== map amenities, event cards, alignment ===== */
 .am{position:absolute;transform:translate(-50%,-50%);width:22px;height:22px;border-radius:50%;border:2px solid #fff;display:grid;place-items:center;color:#fff;pointer-events:none;box-shadow:0 2px 6px rgba(0,0,0,.35)}
 .am svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.am-lift{background:#2b6fd6}.am-steps{background:#e07b00}.am-toilet{background:#1e9e62}
+.am-lift{background:#2b6fd6}.am-steps{background:#e07b00}.am-toilet{background:#1e9e62}.am-prayer{background:#2f7d5b}.am-nursing{background:#c2548f}.am-info{background:#d6303f}.am-atm{background:#5b4bb7}
 .am.near{width:30px;height:30px;box-shadow:0 0 0 3px var(--gold),0 2px 8px rgba(0,0,0,.4);z-index:2}.am.near svg{width:17px;height:17px}
 .amlines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.amlines line{stroke:var(--brand);stroke-width:2;stroke-dasharray:4 4}
 a.ncard{text-decoration:none;color:#fff}a.ncard.event{color:#2a1a00}
@@ -638,6 +643,7 @@ a.ncard{text-decoration:none;color:#fff}a.ncard.event{color:#2a1a00}
 <div id="offline" class="hidden" style="background:var(--warn);color:#1a1a1a;text-align:center;padding:8px;font-weight:700">You are offline. The store directory still works. Parking and reports need an internet connection.</div>
 <noscript><div style="max-width:560px;margin:24px auto;padding:16px;font:16px/1.5 sans-serif">This app needs JavaScript to show live parking, the store directory and reports. AEON Mall BSD City is at Jl. BSD Raya Utama, Sampora, Cisauk, Tangerang, Banten 15345. Customer service: 021 2916 8585.</div></noscript>
 <main id="app"><div class="sk" style="height:150px"></div><div class="sk" style="height:96px;margin-top:14px"></div><div class="sk" style="height:96px;margin-top:14px"></div></main>
+<footer class="sitefoot"><a href="privacy.html">Privacy</a><a href="terms.html">Terms of use</a><button type="button" data-act="feedback">Send feedback</button><button type="button" data-act="tour">Take a tour</button></footer>
 <div id="sheet" class="sheet hidden" role="dialog" aria-modal="true" aria-label="Install the app"><div class="sheet-card"><h2>Install the app</h2><ol id="sheetbody"></ol><div id="sheetnote" class="muted" style="margin-bottom:12px"></div><button class="btn" style="width:100%" data-act="closesheet">Got it</button></div></div>
 <nav class="tabs" aria-label="Main">
 <button data-act="view" data-v="home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg><span>Home</span></button>
@@ -650,7 +656,6 @@ a.ncard{text-decoration:none;color:#fff}a.ncard.event{color:#2a1a00}
 <script src="vendor/supabase.js"></script>
 <script src="js/data.js"></script>
 <script src="js/map-pins.js"></script>
-<script src="js/map-geo.js"></script>
 <script src="js/i18n-id.js"></script>
 <script>
 const SB_URL = "https://smgxmflhgdrubmyufxft.supabase.co";
@@ -675,19 +680,22 @@ const typing = () => document.activeElement && document.activeElement.matches &&
 let view = "home", user = null, role = "none", profile = null, LANG = "en", techRow = null;
 let D = {tickets:[], techs:[], parking:[], profiles:[], admins:[], comments:[], activity:[], notices:[]};
 const openN = new Set();
-try { LANG = localStorage.getItem("aeon_lang") === "id" ? "id" : "en"; } catch (e) {}
+try { const l = localStorage.getItem("aeon_lang"); LANG = l === "id" || l === "ja" ? l : "en"; } catch (e) {}
+/* Japanese is loaded only when picked */
+function loadJA(then) { if (window.JA) return then(); const sc = document.createElement("script"); sc.src = "js/i18n-ja.js"; sc.onload = then; sc.onerror = () => { LANG = "en"; then(); }; document.head.appendChild(sc); }
+if (LANG === "ja") loadJA(() => { if (typeof render === "function") render(); });
 
-function tr(s) { const k = s.trim(); if (!k) return s; let o = ID[k]; if (!o) for (const [re, f] of RX) { const m = k.match(re); if (m) { o = f(m); break; } } if (!o) { const v = frag(k); if (v !== k) o = v; } return o ? s.replace(k, o) : s; }
+function tr(s) { const k = s.trim(); if (!k) return s; const ja = LANG === "ja", DI = ja ? (window.JA || {}) : ID; let o = DI[k]; if (!o) for (const [re, f] of (ja ? (window.RXJA || []) : RX)) { const m = k.match(re); if (m) { o = f(m); break; } } if (!o && !ja) { const v = frag(k); if (v !== k) o = v; } return o ? s.replace(k, o) : s; }
 const PR = {Urgent: "Mendesak", High: "Tinggi", Normal: "Normal"};
 function frag(k) {
   return k.replace(/^at /, "di ").replace(/, priority (Urgent|High|Normal)/, (m, p) => ", prioritas " + PR[p]).replace(/^Guest(?=,| \||$)/, "Tamu").replace(/^Tenant(?=,| \||$)/, "Penyewa")
     .replace(", store: ", ", toko: ").replace(" | Contact: ", " | Kontak: ").replace(" | Technician: ", " | Teknisi: ").replace(/^Reporter contact: /, "Kontak pelapor: ")
     .replace(/^(MR-\d+): (Lost item|Found item)( at )?/, (m, c, k, a) => c + ": " + ID[k] + (a ? " di " : ""));
 }
-const ask = s => window.confirm(LANG === "id" ? tr(s) : s);
+const ask = s => window.confirm(LANG !== "en" ? tr(s) : s);
 const ORIG = new WeakMap();
 function applyLang() {
-  const id = LANG === "id"; document.documentElement.lang = id ? "id" : "en";
+  const id = LANG !== "en"; document.documentElement.lang = LANG;
   document.querySelectorAll("option:not([value])").forEach(o => o.setAttribute("value", o.textContent));
   const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let n;
   while ((n = w.nextNode())) {
@@ -700,9 +708,10 @@ function applyLang() {
     if (id) { const o = el.hasAttribute(k) ? el.getAttribute(k) : el.getAttribute(a); el.setAttribute(k, o); el.setAttribute(a, tr(o)); }
     else if (el.hasAttribute(k)) { el.setAttribute(a, el.getAttribute(k)); el.removeAttribute(k); }
   }));
-  const lb = $("langtxt"); if (lb) lb.textContent = id ? "ID" : "EN";
+  const lb = $("langtxt"); if (lb) lb.textContent = LANG.toUpperCase();
+  const lbb = $("langbtn"); if (lbb) lbb.setAttribute("aria-label", LANG.toUpperCase() + ", " + (LANG === "en" ? "change language" : tr("Change language")));
 }
-function toast(m) { const d = document.createElement("div"); d.className = "toast"; d.textContent = LANG === "id" ? tr(m) : m; document.body.appendChild(d); setTimeout(() => d.remove(), 2600); }
+function toast(m) { const d = document.createElement("div"); d.className = "toast"; d.textContent = LANG !== "en" ? tr(m) : m; document.body.appendChild(d); setTimeout(() => d.remove(), 2600); }
 
 const SKEL = "<div class='sk' style='height:150px'></div><div class='sk' style='height:96px;margin-top:14px'></div><div class='sk' style='height:96px;margin-top:14px'></div>";
 let lastView = null;
@@ -883,9 +892,9 @@ setInterval(() => {
   if ($("parkbox")) $("parkbox").innerHTML = parkBox(P);
   if ($("parksum")) $("parksum").innerHTML = parkSummary(P);
   if ($("simfree")) $("simfree").textContent = P.filter(l => l.vehicle === "car").reduce((n, l) => n + l.free, 0).toLocaleString("en-US");
-  if (LANG === "id") applyLang();
+  if (LANG !== "en") applyLang();
 }, 2500);
-setInterval(() => { document.querySelectorAll(".agos").forEach(e => { const v = agoS(e.dataset.t); if (e.textContent !== v) e.textContent = LANG === "id" ? tr(v) : v; }); }, 5000);
+setInterval(() => { document.querySelectorAll(".agos").forEach(e => { const v = agoS(e.dataset.t); if (e.textContent !== v) e.textContent = LANG !== "en" ? tr(v) : v; }); }, 5000);
 const prefillRef = {v: ""};
 const sentRef = {v: ""};
 const dir = {cat: null, sub: null, floor: "all", store: null, q: "", fl: null};
@@ -991,9 +1000,9 @@ function hoursNow(str, when) {
   return {open: false, note: ""};
 }
 function hoursLine(x) {
-  const h = INFO[x.key] && INFO[x.key].hours; if (!h) return "";
+  const h = INFO[x.key] && INFO[x.key].hours; if (!h) return ext("promoLine", x);
   const n = hoursNow(h);
-  return "<div class='hrs'>" + (n ? "<span class='badge " + (n.open ? "s-ok" : "s-bad") + "'>" + (n.open ? "Open now" : "Closed") + "</span>" + (n.note ? " <b>" + n.note + "</b>" : "") : "") + "<div class='muted'><span>Opening hours:</span> " + esc(h) + "</div></div>";
+  return "<div class='hrs'>" + (n ? "<span class='badge " + (n.open ? "s-ok" : "s-bad") + "'>" + (n.open ? "Open now" : "Closed") + "</span>" + (n.note ? " <b>" + n.note + "</b>" : "") : "") + "<div class='muted'><span>Opening hours:</span> " + esc(h) + "</div></div>" + ext("promoLine", x);
 }
 function dirBody() {
   const st = STORE_OBJ;
@@ -1147,10 +1156,10 @@ function quick(k) {
 }
 async function parkingView() {
   const d = await pubData(), up = d.P.reduce((m, l) => (l.updated_at && l.updated_at > m ? l.updated_at : m), "");
-  return "<div style='max-width:720px;margin:0 auto'><div class='pbanner' style='--img:url(images/aerial.webp);--pos:center 60%'><h2>Where should I park?</h2><div class='sub'>See which level has free spaces before you drive in.</div></div>" + simBar() + (d.cached ? "<div class='pkwarn'>You are offline. These numbers were saved " + ago(new Date(d.cached).toISOString()) + ".</div>" : "") + "<div id='parkbox'>" + parkBox(d.P) + "</div>" + spotPanel(d.P) +
+  return "<div style='max-width:720px;margin:0 auto'><div class='pbanner' style='--img:url(images/aerial.webp);--pos:center 60%'><h2>Where should I park?</h2><div class='sub'>See which level has free spaces before you drive in.</div></div>" + simBar() + (d.cached ? "<div class='pkwarn'>You are offline." + (d.cached > 1 ? " These numbers were saved " + ago(new Date(d.cached).toISOString()) + "." : " Connect to the internet to see parking numbers.") + "</div>" : "") + "<div id='parkbox'>" + parkBox(d.P) + "</div>" + spotPanel(d.P) +
     "<div class='panel' style='margin-top:18px'><h3>How to read this page</h3><ul class='gl'><li>Each card is one parking level.</li><li>The bar shows free space. The longer the bar, the more room there is.</li><li>Levels marked Direct to mall connect straight into the mall.</li>" + (d.P.some(l => l.source === "sensor") ? "<li>Levels marked Live come straight from the mall's parking sensors and update by themselves.</li><li>The arrow shows whether a level is filling up or emptying.</li>" : "<li>Mall staff update the numbers by hand, so they can be a few minutes behind.</li>") + "</ul></div>" +
     (up ? "<div class='muted' style='margin-top:10px'>Last updated <span>" + ago(up) + "</span></div>" : "") +
-    "<div class='acts'><button class='btn sm' data-act='sharepark'>Share</button><button class='btn alt sm' data-act='view' data-v='getting'>How to get here</button></div></div>";
+    "<div class='acts'><button class='btn sm' data-act='sharepark'>Share</button><button class='btn alt sm' data-act='view' data-v='getting'>How to get here</button></div>" + ext("busyPanel") + "</div>";
 }
 const myList = (d, kind) => { const M = d.M.filter(t => !kind || t.kind === kind); return M.length ? M.map(t => myCard(t, d.MC)).join("") : "<div class='panel empty'><span class='ticon'>" + ICON.report + "</span><div>No reports yet. Use the form to send your first one.</div></div>"; };
 async function reportView(mode) {
@@ -1297,7 +1306,7 @@ const planBody = () => occBlock() + "<h3 class='pgh' style='margin-top:26px'>Or 
 function planTops() { const out = []; plan.acts.forEach(k => { if (k === "eat" && !plan.taste) return; const L = ranked(actList(k), k); if (L.length) out.push({x: L[0], label: ACTS.find(a => a[0] === k)[1]}); }); return out; }
 const planItems = src => src === "fav" ? favItems().map(x => ({x})) : src === "occ" ? occSteps(plan.occ) : planTops();
 function shareText(src) {
-  const items = planItems(src), o = OCC.find(z => z[0] === plan.occ), T = t => LANG === "id" ? tr(t) : t;
+  const items = planItems(src), o = OCC.find(z => z[0] === plan.occ), T = t => LANG !== "en" ? tr(t) : t;
   const ttl = src === "occ" && o ? o[1] : src === "fav" ? "My saved stores" : "My visit plan";
   return "AEON Mall BSD City - " + T(ttl) + "\n" + items.map((it, i) => (i + 1) + ". " + it.x.name + " (" + T(FLOOR_NAME[it.x.floor]) + ")" + (it.label ? " - " + T(it.label) : "")).join("\n") + "\n" + location.origin + location.pathname;
 }
@@ -1310,7 +1319,13 @@ const mapSrc = f => "images/map-" + f + ".webp";
 function addDefaultAmen() { const D = window.MAP_AMEN || {}; for (const f in D) for (const t in D[f]) { const A = AMEN[f] || (AMEN[f] = {}); if (!A[t] || !A[t].length) A[t] = D[f][t].map(q => q.slice()); } }
 addDefaultAmen();
 /* A pin set by an admin wins; otherwise use the unit position from the directory board, unless the store was moved to another floor. */
-/* ---------- Digital floor plan: shop shapes drawn from MAP_GEO ---------- */
+/* Features in js/extras.js plug in here; they are skipped until that file has loaded. */
+const ext = (n, ...a) => typeof window[n] === "function" ? window[n](...a) : "";
+/* ---------- Digital floor plan: shop shapes drawn from MAP_GEO (loaded on first use) ---------- */
+const GEO_FLOORS = ["GF", "1F", "2F", "3F"];
+let geoLoading = false;
+function loadGeo() { if (window.MAP_GEO || geoLoading) return; geoLoading = true; const sc = document.createElement("script"); sc.src = "js/map-geo.js"; sc.onload = () => render(); sc.onerror = () => { geoLoading = false; }; document.head.appendChild(sc); }
+const SHAPE_OV = {};
 const AEON_COL = "#f2b8d2";
 const shortName = n => /^AEON BSD CITY/.test(n) ? "AEON" : n.replace(/ \((GF|1F|2F|3F)\)$/, "").replace("ATM CENTER", "ATM Center");
 function fitLabel(n, w, h) {
@@ -1320,22 +1335,27 @@ function fitLabel(n, w, h) {
     const L = [sp.slice(0, cut).join(" "), sp.slice(cut).join(" ")], fs = Math.min(h * .88 / 2.3, w * .88 / (Math.max(L[0].length, L[1].length) * k)); if (fs > one * 1.15) best = {fs, lines: L}; }
   best.fs = Math.min(best.fs, 15); return best;
 }
-function vecMap(f, sel) {
+function vecMap(f, sel, cat) {
+  if (!window.MAP_GEO && GEO_FLOORS.includes(f)) { loadGeo(); return "<div class='sk' style='aspect-ratio:" + (AR[f] || 1.4) + "'></div>"; }
   const G = (window.MAP_GEO || {})[f]; if (!G) return "";
+  const OV = SHAPE_OV[f] || {};
   const byKey = {}; STORE_OBJ.forEach(o => { if (o.floor === f && o.floor === o.base) byKey[o.key] = o; });
-  const sh = G.shops.map(s => {
-    const o = s.k && byKey[s.k], on = o && sel === s.k;
+  const sh = G.shops.map((s0, si) => {
+    const s = si in OV ? Object.assign({}, s0, {k: OV[si] || "", L: 1}) : s0;
+    const o = s.k && byKey[s.k], on = o && sel === s.k, dim = cat && o && o.cat !== cat && !on;
     let t = "";
     if (o && s.L) { const nm = shortName(o.name), L = fitLabel(nm, s.s[0], s.s[1]);
       if (L.fs >= 4.6) t = "<text class='" + (on ? "on" : "") + "' x='" + s.c[0] + "' y='" + s.c[1] + "' font-size='" + L.fs.toFixed(1) + "'>" + (L.lines.length > 1 ? L.lines.map((l, i) => "<tspan x='" + s.c[0] + "' dy='" + (i ? 1.15 : -.575) + "em'>" + esc(l) + "</tspan>").join("") : esc(nm)) + "</text>";
       else { const fi = Math.min(s.s[1] * .5, s.s[0] * .8 / 1.3); if (fi >= 4.6) t = "<text class='" + (on ? "on" : "") + "' x='" + s.c[0] + "' y='" + s.c[1] + "' font-size='" + fi.toFixed(1) + "'>" + esc(initials(o.name)) + "</text>"; } }
-    return (o ? "<g class='sh" + (on ? " on" : "") + "' data-act='mappin' data-i='" + o.i + "' role='button' tabindex='0' aria-label='" + esc(o.name) + "'><title>" + esc(o.name) + "</title>" : "<g class='sh u0'>") +
+    if (mapEdit && role === "admin") return "<g class='sh" + (o ? "" : " u0") + (shapeSel === f + ":" + si ? " on" : "") + "' data-act='shapepick' data-s='" + si + "' role='button' tabindex='0' aria-label='" + esc(o ? o.name : "Empty shape") + "'><path d='" + s.d + "'" + (o ? " style='fill:" + (/^AEON BSD CITY/.test(o.name) ? AEON_COL : MAP_COL[o.cat]) + "'" : "") + "/></g>" + t;
+    return (o ? "<g class='sh" + (on ? " on" : "") + (dim ? " dim" : "") + "' data-act='mappin' data-i='" + o.i + "' role='button' tabindex='0' aria-label='" + esc(o.name) + "'><title>" + esc(o.name) + "</title>" : "<g class='sh u0'>") +
       "<path d='" + s.d + "'" + (o ? " style='fill:" + (/^AEON BSD CITY/.test(o.name) ? AEON_COL : MAP_COL[o.cat]) + "'" : "") + "/></g>" + t;
   }).join("");
   const lab = (G.lab || []).map(([x, y, t, k]) => k === "e" ? "<g class='ent'><rect x='" + (x - t.length * 3.2 - 8) + "' y='" + (y - 8) + "' width='" + (t.length * 6.4 + 16) + "' height='16' rx='8'/><text x='" + x + "' y='" + y + "'>" + esc(t) + "</text></g>"
     : "<g class='pk'><rect x='" + (x - 72) + "' y='" + (y - 9) + "' width='18' height='18' rx='4'/><text class='pl' x='" + (x - 63) + "' y='" + y + "'>P</text><text x='" + (x + 10) + "' y='" + y + "'>" + esc(t) + "</text></g>").join("");
   return "<svg class='vmap' viewBox='0 0 " + G.w + " " + G.h + "' role='img' aria-label='" + esc((FLOOR_NAME[f] || f) + " floor plan") + "'>" + G.foot.map(d => "<path class='ft' d='" + d + "'/>").join("") + sh + lab + "</svg>";
 }
+let mapEdit = false, shapeSel = null;
 const mapArt = (f, sel, onerr) => vecMap(f, sel) || "<img class='mapimg' src='" + mapSrc(f) + "' alt='Floor plan' onerror=\"" + onerr + "\">";
 document.addEventListener("keydown", e => { const g = e.target.closest && e.target.closest(".vmap [role=button]"); if (g && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); g.dispatchEvent(new MouseEvent("click", {bubbles: true})); } });
 const pinOf = x => { const i = INFO[x.key]; if (i && i.map_x != null) return [+i.map_x, +i.map_y]; if (x.floor !== x.base) return null; return (window.MAP_PINS || {})[x.key] || null; };
@@ -1345,14 +1365,22 @@ const AM_ICON = {
   steps: "<svg viewBox='0 0 24 24'><path d='M3 19h5v-5h5V9h5V5h3'/></svg>",
   toilet: "<svg viewBox='0 0 24 24'><circle cx='12' cy='5' r='2.3' fill='currentColor' stroke='none'/><path d='M8.5 21v-8l1.5-3h4l1.5 3v8M12 10v11'/></svg>"
 };
-const mapAm = {lift: true, steps: false, toilet: false, entrance: false};
+const mapAm = {lift: true, steps: false, toilet: false, entrance: false, prayer: false, nursing: false, info: false, atm: false};
 AM_LABEL.entrance = "Entrance";
 AM_ICON.entrance = "<svg viewBox='0 0 24 24'><path d='M10 4h8v16h-8M3 12h10M10 9l3 3-3 3'/></svg>";
+Object.assign(AM_LABEL, {prayer: "Prayer room", nursing: "Nursing room", info: "Information desk", atm: "ATM"});
+Object.assign(AM_ICON, {
+  prayer: "<svg viewBox='0 0 24 24'><path d='M5 20v-7a7 7 0 0 1 14 0v7zM12 6V3M3 20h18'/></svg>",
+  nursing: "<svg viewBox='0 0 24 24'><path d='M9 3h6M10 3v3l-2 3v11h8V9l-2-3V3M8 13h8'/></svg>",
+  info: "<svg viewBox='0 0 24 24'><circle cx='12' cy='6' r='1.6' fill='currentColor' stroke='none'/><path d='M12 10v10M9.5 20h5M9.5 10H12'/></svg>",
+  atm: "<svg viewBox='0 0 24 24'><rect x='3' y='6' width='18' height='12' rx='2'/><path d='M3 10h18M7 15h3'/></svg>"
+});
 const mapOpt = {mode: "digital", z: 1};
 const MAP_COL = {FASHION: "#8fc99a", GOODS: "#7fbfe3", FOOD: "#f2a65a", SERVICE: "#b39ddb", ENTERTAINMENT: "#e56aa3"};
+const NEAR_KINDS = ["lift", "steps", "toilet"];
 function nearestAm(f, px, py) {
   const out = {}, A = AMEN[f]; if (!A) return out;
-  for (const t in A) { if (t === "entrance") continue; let b = null, bd = 1e9; A[t].forEach(q => { const d = Math.hypot((q[0] - px) * AR[f], q[1] - py); if (d < bd) { bd = d; b = q; } }); if (b) out[t] = b; }
+  for (const t in A) { if (!NEAR_KINDS.includes(t)) continue; let b = null, bd = 1e9; A[t].forEach(q => { const d = Math.hypot((q[0] - px) * AR[f], q[1] - py); if (d < bd) { bd = d; b = q; } }); if (b) out[t] = b; }
   return out;
 }
 function miniMap(x) {
@@ -1375,6 +1403,8 @@ const siteUrl = () => location.origin + location.pathname;
 function routeFromHash() {
   let m = ""; try { m = decodeURIComponent(location.hash.slice(1)); } catch (e) {}
   if (m.startsWith("store=")) { const x = STORE_OBJ.find(o => o.key === m.slice(6)); if (x) { dir.store = x.i; dir.q = ""; dir.fl = null; dir.cat = null; dir.sub = null; view = "stores"; return true; } }
+  if (m.startsWith("at=") && ext("hereFromHash", m.slice(3))) return true;
+  if (m === "tour") { setTimeout(() => ext("startTour"), 400); return false; }
   if (m.startsWith("go=") && ["home", "parking", "report", "lost", "plan", "stores", "account", "getting"].includes(m.slice(3))) { view = m.slice(3); return true; }
   return false;
 }
@@ -1438,10 +1468,10 @@ async function routePath(f, a, b) {
   return {pts: simplify(path, 1.2).map(q => [q[0] / (w - 1) * 100, q[1] / (hh - 1) * 100]), approx: false};
 }
 const route = {key: "", start: "", kind: "lift", step: 0, steps: null};
-const entrancePts = () => POINTS.filter(p => p.kind === "entrance");
+const entrancePts = () => { const db = POINTS.filter(p => p.kind === "entrance"), L = db.length ? db : (window.MAP_ENTR || []); return window.HERE ? [window.HERE].concat(L) : L; };
 const startLabel = p => p.label || ((FLOOR_NAME[p.floor] || p.floor) + " entrance");
 async function buildRoute(x) {
-  const dest = pinOf(x), s = POINTS.find(p => String(p.id) === route.start); if (!s) return null;
+  const dest = pinOf(x), s = entrancePts().find(p => String(p.id) === route.start); if (!s) return null;
   const start = [+s.x, +s.y], steps = [], near = (list, q) => list.reduce((bst, r) => !bst || Math.hypot(r[0] - q[0], r[1] - q[1]) < Math.hypot(bst[0] - q[0], bst[1] - q[1]) ? r : bst, null);
   if (s.floor === x.floor) steps.push({floor: s.floor, from: start, to: dest, text: "Walk from " + startLabel(s) + " to " + x.name + "."});
   else {
@@ -1490,20 +1520,20 @@ document.addEventListener("input", e => { if (e.target.id === "ptl") ptEd.label 
 const mapSel = {f: "GF", i: null};
 function mapCard() {
   if (mapSel.i === null) return ""; const x = STORE_OBJ[mapSel.i], has = !!pinOf(x);
-  return "<div class='panel' style='margin-top:14px'><div class='row' style='align-items:center;justify-content:flex-start;gap:14px;flex-wrap:nowrap'>" + av(x) + "<div style='flex:1'><b>" + esc(x.name) + "</b><br><span class='muted'>" + FLOOR_NAME[x.floor] + "</span></div>" + heart(x) + "</div><p class='sdesc'>" + esc(desc(x)) + "</p>" + (has ? "" : "<div class='muted'>This store is not pinned on the map yet.</div>") + "<div class='acts'><button class='btn sm' data-act='planstore' data-i='" + x.i + "'>Open store page</button></div></div>";
+  return "<div class='panel' style='margin-top:14px'><div class='row' style='align-items:center;justify-content:flex-start;gap:14px;flex-wrap:nowrap'>" + av(x) + "<div style='flex:1'><b>" + esc(x.name) + "</b><br><span class='muted'>" + FLOOR_NAME[x.floor] + "</span></div>" + heart(x) + "</div><p class='sdesc'>" + esc(desc(x)) + "</p>" + (has ? "" : "<div class='muted'>This store is not pinned on the map yet.</div>") + unitLine(x) + ext("promoLine", x) + "<div class='acts'><button class='btn sm' data-act='planstore' data-i='" + x.i + "'>Open store page</button>" + ext("hereDirBtn", x) + "</div></div>";
 }
 function mapBody() {
   const f = mapSel.f, sel = mapSel.i !== null ? STORE_OBJ[mapSel.i] : null, pins = STORE_OBJ.filter(x => x.floor === f && pinOf(x));
-  const dig = mapOpt.mode === "digital" && !!(window.MAP_GEO || {})[f], si = sel && sel.floor === f ? pinOf(sel) : null, near = si ? nearestAm(f, si[0], si[1]) : {}, A = AMEN[f] || {};
+  const dig = mapOpt.mode === "digital" && GEO_FLOORS.includes(f), si = sel && sel.floor === f ? pinOf(sel) : null, near = si ? nearestAm(f, si[0], si[1]) : {}, A = AMEN[f] || {};
   const ams = Object.keys(AM_LABEL).map(t => (mapAm[t] ? (A[t] || []) : (near[t] ? [near[t]] : [])).map(q => "<span class='am am-" + t + (near[t] === q ? " near" : "") + "' style='left:" + q[0] + "%;top:" + q[1] + "%'>" + AM_ICON[t] + "</span>").join("")).join("");
   const lines = si ? "<svg class='amlines' viewBox='0 0 100 100' preserveAspectRatio='none'>" + Object.values(near).map(q => "<line x1='" + si[0] + "' y1='" + si[1] + "' x2='" + q[0] + "' y2='" + q[1] + "' vector-effect='non-scaling-stroke'/>").join("") + "</svg>" : "";
   return "<div class='chips'>" + FLOORS.map(g => "<button class='chip f-" + fcls(g) + "' data-act='mapfloor' data-f='" + g + "' aria-pressed='" + (g === f) + "'>" + g + "</button>").join("") + "</div>" +
     (Object.keys(A).length ? "<div class='chips' style='margin-top:0'>" + Object.keys(AM_LABEL).filter(t => A[t]).map(t => "<button class='chip' data-act='mapam' data-k='" + t + "' aria-pressed='" + mapAm[t] + "'>" + AM_LABEL[t] + "</button>").join("") + "</div>" : "") +
-    "<div class='chips' style='margin-top:0'>" + ((window.MAP_GEO || {})[f] ? [["digital", "Digital map"], ["photo", "Board photo"]] : []).map(([k, l]) => "<button class='chip' data-act='mapmode' data-k='" + k + "' aria-pressed='" + ((k === "digital") === dig) + "'>" + l + "</button>").join("") + "<button class='chip' data-act='mapzoom' data-d='-1' aria-label='Zoom out'>&minus;</button><button class='chip' data-act='mapzoom' data-d='1' aria-label='Zoom in'>+</button></div>" +
-    "<div class='mapscroll'><div class='mapwrap' style='width:" + (mapOpt.z * 100) + "%'>" + (dig ? vecMap(f, sel ? sel.key : null) : "<img class='mapimg' src='" + mapSrc(f) + "' alt='Floor plan' onerror=\"this.parentNode.classList.add('nomap')\">") + lines + ams +
-    (dig ? [] : pins).map(x => "<button class='pin" + (sel && sel.i === x.i ? " on" : "") + "' style='left:" + pinOf(x)[0] + "%;top:" + pinOf(x)[1] + "%' data-act='mappin' data-i='" + x.i + "' aria-label='" + esc(x.name) + "'><span>" + esc(initials(x.name)) + "</span></button>").join("") +
+    "<div class='chips' style='margin-top:0'>" + (GEO_FLOORS.includes(f) ? [["digital", "Digital map"], ["photo", "Board photo"]] : []).map(([k, l]) => "<button class='chip' data-act='mapmode' data-k='" + k + "' aria-pressed='" + ((k === "digital") === dig) + "'>" + l + "</button>").join("") + "<button class='chip' data-act='mapzoom' data-d='-1' aria-label='Zoom out'>&minus;</button><button class='chip' data-act='mapzoom' data-d='1' aria-label='Zoom in'>+</button></div>" +
+    "<div class='mapscroll'><div class='mapwrap' style='width:" + (mapOpt.z * 100) + "%'>" + (dig ? vecMap(f, sel ? sel.key : null, mapOpt.cat) : "<img class='mapimg' src='" + mapSrc(f) + "' alt='Floor plan' onerror=\"this.parentNode.classList.add('nomap')\">") + lines + ams +
+    ext("herePin", f) + (dig ? [] : pins).map(x => "<button class='pin" + (sel && sel.i === x.i ? " on" : "") + "' style='left:" + pinOf(x)[0] + "%;top:" + pinOf(x)[1] + "%' data-act='mappin' data-i='" + x.i + "' aria-label='" + esc(x.name) + "'><span>" + esc(initials(x.name)) + "</span></button>").join("") +
     "<div class='nomsg'>The floor plan for this floor has not been added yet.</div></div></div>" + (pins.length ? "" : "<div class='muted' style='margin-top:10px'>No stores are pinned on this floor yet.</div>") +
-    (dig ? "<div class='maplegend'>" + Object.keys(CATS).map(c => "<span><i style='background:" + MAP_COL[c] + "'></i>" + CATS[c][0] + "</span>").join("") + "<span><i style='background:" + AEON_COL + "'></i>AEON Store</span><span><i style='background:var(--brand)'></i>Entrance</span></div>" : "") + (si ? "<div class='muted' style='margin-top:10px'>Dotted lines go to the closest lift, stairs or escalator and toilet on this floor.</div>" : "") + mapCard();
+    ext("shapeEditor", f) + (dig ? "<div class='maplegend'>" + Object.keys(CATS).map(c => "<button type='button' class='lgbtn' data-act='mapcat' data-c='" + c + "' aria-pressed='" + (mapOpt.cat === c) + "'><i style='background:" + MAP_COL[c] + "'></i>" + CATS[c][0] + "</button>").join("") + "<span><i style='background:" + AEON_COL + "'></i>AEON Store</span><span><i style='background:var(--brand)'></i>Entrance</span></div><div class='muted' style='margin-top:4px'>Tap a category to highlight it. Pinch or use + and &minus; to zoom.</div>" + (role === "admin" ? "<div class='acts'><button class='btn alt sm' data-act='mapedit'>" + (mapEdit ? "Finish editing shapes" : "Edit which store each shape is") + "</button></div>" : "") : "") + (si ? "<div class='muted' style='margin-top:10px'>Dotted lines go to the closest lift, stairs or escalator and toilet on this floor.</div>" : "") + mapCard();
 }
 function mapView() {
   return "<div style='max-width:900px;margin:0 auto'>" + seg("map") + "<h2 class='serif'>Mall map</h2><div class='muted'>Pick a floor and tap a shop to see the store.</div>" +
@@ -1562,7 +1592,7 @@ const INTENTS = [[/dessert|sweet|ice cream|cake|manis|kue|es krim|pencuci/i, "de
 function listen(id) {
   if (!SR) { toast("Voice search is not available here."); return; }
   const el = $(id), btn = document.querySelector("[data-act=mic][data-t=" + id + "]"), r = new SR(), off = () => { if (btn) btn.classList.remove("on"); };
-  r.lang = LANG === "id" ? "id-ID" : "en-US"; r.interimResults = false; r.maxAlternatives = 1; if (btn) btn.classList.add("on"); toast("Listening...");
+  r.lang = {id: "id-ID", ja: "ja-JP"}[LANG] || "en-US"; r.interimResults = false; r.maxAlternatives = 1; if (btn) btn.classList.add("on"); toast("Listening...");
   r.onresult = ev => {
     const t = ev.results[0][0].transcript.replace(/[.!?]+$/, "").trim(); el.value = t; el.dispatchEvent(new Event("input", {bubbles: true}));
     if (id === "hq" && !STORE_OBJ.some(x => x.name.toLowerCase().includes(t.toLowerCase()))) { const m = INTENTS.find(([re]) => re.test(t)); if (m) quick(m[1]); }
@@ -1617,7 +1647,7 @@ async function send() {
     sentRef.v = data; toast("Report " + data + " sent"); window.scrollTo(0, 0); render();
   } catch (e) { err.textContent = "Could not send: " + (e.message || e); btn.disabled = false; btn.textContent = tr2("Send report"); }
 }
-const tr2 = s => LANG === "id" ? tr(s) : s;
+const tr2 = s => LANG !== "en" ? tr(s) : s;
 function need() { if (!sb || !navigator.onLine) { toast("You are offline. Connect to the internet and try again."); return false; } return true; }
 let recovery = false;
 async function lookup() {
@@ -1706,7 +1736,7 @@ function tcard(t, mine) {
 }
 function tenantView() {
   const pub = D.tickets.filter(t => t.source === "guest"), mine = D.tickets.filter(t => t.reporter_id === user.id), open = pub.filter(t => t.status !== "Resolved" && t.status !== "Completed").length;
-  return topbar(esc(profile.store), esc(user.email), alertsBtn()) + promoPanel() +
+  return topbar(esc(profile.store), esc(user.email), alertsBtn()) + ext("tenantStorePanel") + promoPanel() +
     "<div class='panel' style='margin-bottom:20px'><h2>Reports from the public (" + open + " open)</h2><div class='muted'>Visitor reports about your store that mall staff confirmed. Add a note to tell the reporter what is happening, and mark it done once handled, for example when a lost item is returned.</div>" + (pub.length ? pub.map(t => tcard(t, false)).join("") : "<div class='muted' style='margin-top:10px'>Nothing yet. Confirmed reports about your store appear here.</div>") + "</div>" +
     "<div class='panel'><h2>Your reports to mall staff</h2><div class='muted'>Use the Report tab to send a new one.</div>" + (mine.length ? mine.map(t => tcard(t, true)).join("") : "<div class='muted' style='margin-top:10px'>No reports yet.</div>") + "</div>";
 }
@@ -1881,14 +1911,14 @@ function adminView() {
   const T = D.tickets, q = T.filter(t => t.verification === "pending").sort((a, b) => new Date(a.created_at) - new Date(b.created_at)), fac = T.filter(t => t.kind === "fac" && t.verification === "verified"), lf = T.filter(t => t.kind === "lost" && t.verification === "verified"), rej = T.filter(t => t.verification === "rejected");
   const act = fac.filter(t => t.status !== "Completed").sort((a, b) => (!!overdue(b) - !!overdue(a)) || rank[a.urgency] - rank[b.urgency] || new Date(a.created_at) - new Date(b.created_at));
   const late = T.filter(t => overdue(t) > 0).length, tab = AD_TABS.some(t => t[0] === adTab) ? adTab : (q.length ? "ad-review" : "ad-jobs");
-  const body = {
+  const body = ({
     "ad-review": () => panel("Reports to review (" + q.length + ")", "Confirm real reports to raise their priority, or reject trolls and fake reports. Reviews are overdue after " + REVIEW_SLA + " h.", q),
     "ad-jobs": () => panel("Open facility jobs", "Overdue limits: Urgent " + SLA.Urgent + " h, High " + SLA.High + " h, Normal " + SLA.Normal + " h. Overdue jobs show first.", act),
     "ad-lf": () => panel("Lost and found log", "Confirmed lost and found reports, with suggested matches.", lf),
     "ad-rej": () => panel("Rejected reports", "Kept for your records. Delete to remove.", rej),
     "ad-insights": insights, "ad-parking": () => parkEditor() + sensorPanel() + feedPanel(), "ad-tech": techPanel, "ad-notices": noticeAdmin,
     "ad-stores": () => "<div class='adpair'>" + storeInfoPanel() + pinPanel() + "</div>" + storeManagePanel() + pointsPanel(), "ad-accounts": tenantAccounts, "ad-activity": activityPanel
-  }[tab]();
+  }[tab] || (() => ext("extTab", tab)))();
   return adminBar(q, act, late, lf, rej, tab) + "<div class='adbody'>" + body + "</div>";
 }
 async function addNotice() {
@@ -1920,6 +1950,8 @@ async function render() {
   if (view === "account") $("app").innerHTML = recovery ? resetView() : !user ? loginView() : role === "admin" ? adminView() : role === "tenant" ? "<div style='max-width:860px;margin:0 auto'>" + tenantView() + "</div>" : role === "tech" ? "<div style='max-width:860px;margin:0 auto'>" + techView() + "</div>" : pendingView();
   else $("app").innerHTML = await ({home: homeView, parking: parkingView, report: () => reportView("fac"), lost: () => reportView("lost"), stores: async () => storesView(), plan: async () => planView(), map: async () => mapView(), saved: async () => savedView(), getting: async () => gettingView()}[view] || homeView)();
   showInstall();
+  document.body.classList.add("rdy");
+  ext("afterRender");
   applyLang();
   if (changed) { const ap = $("app"); ap.classList.remove("enter"); void ap.offsetWidth; ap.classList.add("enter"); lastView = view; }
   initUI();
@@ -2017,7 +2049,7 @@ function initAdminNav() {
   }), {rootMargin: "-140px 0px -65% 0px"});
   document.querySelectorAll(".adsec").forEach(x => window.__spy.observe(x));
 }
-setInterval(() => { const e = $("abupd"); if (e) { const t = ago2(lastLoad); e.textContent = (LANG === "id" ? "Diperbarui " + tr(t) : "Updated " + t); } }, 5000);
+setInterval(() => { const e = $("abupd"); if (e) { const t = ago2(lastLoad); e.textContent = LANG !== "en" ? tr("Updated " + t) : "Updated " + t; } }, 5000);
 document.addEventListener("click", e => { document.querySelectorAll("details.menu[open]").forEach(d => { if (!d.contains(e.target) || e.target.closest("[data-act]")) d.open = false; }); });
 /* ---------- Store dropdown (replaces the plain browser list) ---------- */
 let sdd = null, sdIn = null, sdSel = -1;
@@ -2266,7 +2298,9 @@ async function doInstall() {
 let chatMounted = false;
 function openChat() {
   const p = $("chatpanel"); p.classList.remove("hidden"); document.body.classList.add("chat-open"); setTimeout(() => { const c = p.querySelector("[data-act=chatclose]"); if (c) c.focus(); }, 0);
-  if (!chatMounted) { const zs = document.createElement("script"); zs.type = "module"; zs.async = true; zs.src = "https://interfaces.zapier.com/assets/web-components/zapier-interfaces/zapier-interfaces.esm.js"; document.head.appendChild(zs); const b = $("chatbody"), el = document.createElement("zapier-interfaces-chatbot-embed"); el.setAttribute("is-popup", "false"); el.setAttribute("chatbot-id", "cmwkea2l0001efp3laedziidg"); el.setAttribute("height", b.clientHeight + "px"); el.setAttribute("width", b.clientWidth + "px"); b.appendChild(el); chatMounted = true; }
+  let chatOK = false; try { chatOK = localStorage.getItem("aeon_chat_ok") === "1"; } catch (e) {}
+  if (!chatMounted && !chatOK) { $("chatbody").innerHTML = "<div class='chatconsent'><p><b>Before you chat</b></p><p>The assistant is run by Zapier, an outside service. What you type is sent to Zapier and stored by them. Please do not share passwords, ID numbers or payment details.</p><p><a href='privacy.html'>Privacy policy</a></p><button class='btn' data-act='chatok'>I understand, start chat</button></div>"; applyLang(); return; }
+  if (!chatMounted) { $("chatbody").innerHTML = ""; const zs = document.createElement("script"); zs.type = "module"; zs.async = true; zs.src = "https://interfaces.zapier.com/assets/web-components/zapier-interfaces/zapier-interfaces.esm.js"; document.head.appendChild(zs); const b = $("chatbody"), el = document.createElement("zapier-interfaces-chatbot-embed"); el.setAttribute("is-popup", "false"); el.setAttribute("chatbot-id", "cmwkea2l0001efp3laedziidg"); el.setAttribute("height", b.clientHeight + "px"); el.setAttribute("width", b.clientWidth + "px"); b.appendChild(el); chatMounted = true; }
 }
 function closeChat() { const was = !$("chatpanel").classList.contains("hidden"); $("chatpanel").classList.add("hidden"); document.body.classList.remove("chat-open"); if (was) $("chatfab").focus(); }
 function toggleChat() { $("chatpanel").classList.contains("hidden") ? openChat() : closeChat(); }
@@ -2285,14 +2319,16 @@ addEventListener("online", async () => { net(); await loadInfo(); try { await lo
 document.addEventListener("click", async e => {
   const b = e.target.closest("[data-act]"); if (!b) return; const a = b.dataset.act;
   if (a === "theme") { try { localStorage.setItem("aeon_theme", isDark() ? "light" : "dark"); } catch (x) {} applyTheme(); }
-  else if (a === "lang") { LANG = LANG === "id" ? "en" : "id"; try { localStorage.setItem("aeon_lang", LANG); } catch (x) {} render(); }
+  else if (a === "lang") { LANG = {en: "id", id: "ja", ja: "en"}[LANG] || "en"; try { localStorage.setItem("aeon_lang", LANG); } catch (x) {} if (LANG === "ja") loadJA(() => render()); else render(); }
   else if (a === "install") {
     await doInstall();
   } else if (a === "closesheet") $("sheet").classList.add("hidden"); else if (a === "chat") toggleChat(); else if (a === "chatclose") closeChat();
+  else if (a === "chatok") { try { localStorage.setItem("aeon_chat_ok", "1"); } catch (x) {} openChat(); }
 });
-if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+if ("serviceWorker" in navigator) addEventListener("load", () => { const had = !!navigator.serviceWorker.controller; navigator.serviceWorker.register("sw.js").catch(() => {}); navigator.serviceWorker.addEventListener("controllerchange", () => { if (had) ext("showUpdateBanner"); }); });
 
 </script>
+<script src="js/extras.js" defer></script>
 <button id="chatfab" class="chatfab" data-act="chat" aria-label="Chat with us"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.7 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h7M8.5 14h4"/></svg></button>
 <div id="chatpanel" class="chatpanel hidden" role="dialog" aria-modal="true" aria-label="Assistant"><div class="chathead"><b>Assistant</b><button class="hbtn" data-act="chatclose" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="chatbody" class="chatbody"></div></div>
 </body>
