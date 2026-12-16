@@ -1086,6 +1086,15 @@ img{transition:opacity var(--dur-slow) var(--ease-out)}
 /* touch targets: at least 44px wherever touch is likely */
 @media(max-width:899px),(pointer:coarse){.btn.sm,.chip,.chip.big,.abnav button,.segx button,.hbtn,.hchips button,.lgbtn,.tfloor,.tfloor.mez,.lnk,.linkbtn{min-height:var(--tap)}.lnk,.linkbtn{display:inline-flex;align-items:center}.hbtn,.heart,.mic,.carr,.sdots button{min-width:var(--tap);min-height:var(--tap)}.crumbs button{min-height:var(--tap)}.chip{min-width:var(--tap)}.sitefoot a,.sitefoot button{display:inline-flex;align-items:center;min-height:var(--tap)}}
 iframe:focus{outline:var(--focus-ring);outline-offset:var(--focus-offset)}
+/* route on the map: white casing, brand line that draws itself from start to shop, small pins that leave shop names readable */
+.amlines.route{overflow:visible}
+.routecase{stroke:var(--map-bg);stroke-width:8;stroke-linecap:round;stroke-linejoin:round;fill:none;opacity:.9}
+.routeline{stroke:var(--brand-fill);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;fill:none}
+@media(prefers-reduced-motion:no-preference){.routeline.draw{stroke-dasharray:var(--len) var(--len);stroke-dashoffset:var(--len);animation:routedraw 1.4s var(--ease-out) .25s forwards}.routecase{opacity:0;animation:casein .4s var(--ease-out) .2s forwards}}
+@keyframes routedraw{to{stroke-dashoffset:0}}@keyframes casein{to{opacity:.9}}
+.routepin{width:14px;height:14px;background:var(--map-bg);border:3px solid var(--ink);box-shadow:none}
+.youpin{width:18px;height:18px;border-width:3px}
+.youpin::after{inset:-7px;border-width:2px}
 </style>
 </head>
 <body>
@@ -1949,7 +1958,39 @@ function loadGrid(f) {
     img.onerror = () => res(null); img.src = mapSrc(f);
   });
 }
+/* Walkable grid from the vector plan: inside the floor outline and outside every shop, except the shops the route starts or ends in.
+   Cells next to a wall cost more, so the line keeps to the middle of corridors. */
+const VW = 520;
+function vecGrid(f, a, b) {
+  const G = (window.MAP_GEO || {})[f]; if (!G || typeof Path2D === "undefined") return null;
+  const w = VW, hh = Math.max(1, Math.round(VW * G.h / G.w)), c = document.createElement("canvas"); c.width = w; c.height = hh;
+  const x = c.getContext("2d", {willReadFrequently: true}), k = w / G.w; x.setTransform(k, 0, 0, hh / G.h, 0, 0);
+  const foot = G.foot.map(d => new Path2D(d)), shops = G.shops.map(s0 => new Path2D(s0.d));
+  const inside = q => shops.findIndex(P => x.isPointInPath(P, q[0] / 100 * w, q[1] / 100 * hh)); /* canvas pixels: the transform applies to the path */
+  const open = [inside(a), inside(b)].concat(G.shops.map((s0, i) => /^AEON BSD CITY/.test(s0.k || "") ? i : -1)); /* the AEON department store is walkable */
+  x.fillStyle = "#000"; x.fillRect(0, 0, G.w, G.h); x.fillStyle = "#fff"; foot.forEach(P => x.fill(P));
+  x.fillStyle = "#000"; x.strokeStyle = "#000"; x.lineWidth = 2 / k; shops.forEach((P, i) => { if (!open.includes(i)) { x.fill(P); x.stroke(P); } });
+  x.fillStyle = "#fff"; open.forEach(i => { if (i >= 0) x.fill(shops[i]); });
+  const d = x.getImageData(0, 0, w, hh).data, g = new Uint8Array(w * hh);
+  for (let i = 0; i < w * hh; i++) g[i] = d[i * 4] > 140 ? 1 : 0;
+  const near = new Uint8Array(w * hh), R = 3; /* mark cells within R of a wall as costly */
+  for (let y = 0; y < hh; y++) for (let xx = 0; xx < w; xx++) { const i = y * w + xx; if (!g[i]) continue;
+    for (let dy = -R; dy <= R && !near[i]; dy++) for (let dx = -R; dx <= R; dx++) { const nx = xx + dx, ny = y + dy; if (nx < 0 || ny < 0 || nx >= w || ny >= hh || !g[ny * w + nx]) { near[i] = 1; break; } } }
+  for (let i = 0; i < w * hh; i++) if (g[i] && near[i]) g[i] = 2;
+  return {g, w, h: hh};
+}
+const chaikin = (p, n) => { for (let r = 0; r < n; r++) { const o = [p[0]]; for (let i = 0; i < p.length - 1; i++) { const A = p[i], B = p[i + 1]; o.push([A[0] * .75 + B[0] * .25, A[1] * .75 + B[1] * .25], [A[0] * .25 + B[0] * .75, A[1] * .25 + B[1] * .75]); } o.push(p[p.length - 1]); p = o; } return p; };
 async function routePath(f, a, b) {
+  if (!window.MAP_GEO && GEO_FLOORS.includes(f)) { loadGeo(); await new Promise(r => { let n = 0; const t = setInterval(() => { if (window.MAP_GEO || ++n > 50) { clearInterval(t); r(); } }, 100); }); }
+  const V = vecGrid(f, a, b);
+  if (V) {
+    const {g, w, h: hh} = V, cx = q => Math.min(w - 1, Math.max(0, Math.round(q[0] / 100 * (w - 1)))), cy = q => Math.min(hh - 1, Math.max(0, Math.round(q[1] / 100 * (hh - 1))));
+    /* a point plotted just off the walkable area (an entrance on the outer wall) snaps to the nearest corridor cell */
+    const snap = (px, py) => { if (g[py * w + px]) return [px, py]; for (let r = 1; r < 80; r++) for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) { if (Math.max(Math.abs(dx), Math.abs(dy)) !== r) continue; const nx = px + dx, ny = py + dy; if (nx >= 0 && ny >= 0 && nx < w && ny < hh && g[ny * w + nx] === 1) return [nx, ny]; } return [px, py]; };
+    const A = snap(cx(a), cy(a)), B = snap(cx(b), cy(b));
+    const path = astar(g, w, hh, A[0], A[1], B[0], B[1]);
+    if (path) { const P = chaikin(simplify(path, 1.6), 2).map(q => [q[0] / (w - 1) * 100, q[1] / (hh - 1) * 100]); return {pts: [a].concat(P, [b]), approx: false}; }
+  }
   const G = await loadGrid(f); if (!G) return {pts: [a, b], approx: true};
   const g = G.g.slice(), w = G.w, hh = G.h, cx = q => Math.min(w - 1, Math.max(0, Math.round(q[0] / 100 * (w - 1)))), cy = q => Math.min(hh - 1, Math.max(0, Math.round(q[1] / 100 * (hh - 1))));
   carve(g, w, hh, cx(a), cy(a), 6); carve(g, w, hh, cx(b), cy(b), 6);
@@ -1978,7 +2019,7 @@ async function buildRoute(x) {
 function routeHtml() {
   const S = route.steps; if (!S || !S.length) return ""; const st = S[Math.min(route.step, S.length - 1)];
   const tabs = S.length > 1 ? "<div class='chips'>" + S.map((q, k) => "<button class='chip' data-act='dstep' data-n='" + k + "' aria-pressed='" + (k === route.step) + "'>" + (k + 1) + ". " + q.floor + "</button>").join("") + "</div>" : "";
-  const line = st.pts && st.pts.length > 1 ? "<svg class='amlines' viewBox='0 0 100 100' preserveAspectRatio='none'><polyline class='routeline' points='" + st.pts.map(q => q[0].toFixed(2) + "," + q[1].toFixed(2)).join(" ") + "' vector-effect='non-scaling-stroke'/></svg>" : "";
+  const line = st.pts && st.pts.length > 1 ? (pts => "<svg class='amlines route' viewBox='0 0 100 100' preserveAspectRatio='none' aria-hidden='true'><polyline class='routecase' points='" + pts + "' vector-effect='non-scaling-stroke'/><polyline class='routeline' points='" + pts + "' vector-effect='non-scaling-stroke'/></svg>")(st.pts.map(q => q[0].toFixed(2) + "," + q[1].toFixed(2)).join(" ")) : "";
   return tabs + "<ol class='gl'>" + S.map(q => "<li>" + esc(q.text) + "</li>").join("") + "</ol>" + (S.some(q => q.approx) ? "<div class='muted'>The line is approximate where the plan could not be followed.</div>" : "") +
     (st.missing ? "" : "<div class='mapwrap mt-2'>" + mapArt(st.floor, route.key, "") + line + "<span class='routepin at-xy' style='--x:" + st.from[0] + "%;--y:" + st.from[1] + "%'></span><span class='youpin at-xy' style='--x:" + st.to[0] + "%;--y:" + st.to[1] + "%'></span></div>");
 }

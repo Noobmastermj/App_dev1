@@ -73,9 +73,17 @@
   document.addEventListener("load", e => { if (e.target && e.target.tagName === "IMG") e.target.classList.add("ld"); }, true);
   document.addEventListener("error", e => { if (e.target && e.target.tagName === "IMG") e.target.classList.add("ld"); }, true);
 
+  /* ---------- Route line draws itself on: CSS reads --len (on-screen length in px) ---------- */
+  const drawRoutes = () => document.querySelectorAll(".routeline:not(.draw)").forEach(l => {
+    const r = l.ownerSVGElement && l.ownerSVGElement.getBoundingClientRect(); if (!r || !r.width) return;
+    const q = (l.getAttribute("points") || "").trim().split(/\s+/).map(v => v.split(",").map(Number));
+    let len = 0; for (let i = 1; i < q.length; i++) len += Math.hypot((q[i][0] - q[i - 1][0]) * r.width / 100, (q[i][1] - q[i - 1][1]) * r.height / 100);
+    l.style.setProperty("--len", Math.ceil(len + 8) + "px"); l.classList.add("draw");
+  });
+
   /* ---------- Run after every redraw of the page ---------- */
   let queued = false;
-  const afterRender = () => { queued = false; syncSeg(); watchParking(); popHeart(); markImgs(app); };
+  const afterRender = () => { queued = false; syncSeg(); watchParking(); popHeart(); markImgs(app); drawRoutes(); };
   new MutationObserver(() => { if (!queued) { queued = true; requestAnimationFrame(afterRender); } }).observe(app, {childList: true, subtree: true});
   syncTabs(true); afterRender();
 
