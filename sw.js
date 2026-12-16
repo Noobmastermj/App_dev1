@@ -1,8 +1,9 @@
 /* AEON Mall BSD City: offline support and push notifications */
-const VERSION = "aeon-v15";
-const SHELL = ["./", "index.html", "manifest.webmanifest", "vendor/supabase.js", "js/data.js", "js/i18n-id.js",
+const VERSION = "aeon-v16";
+const SHELL = ["./", "index.html", "manifest.webmanifest", "vendor/supabase.js", "js/data.js", "js/map-pins.js", "js/i18n-id.js",
   "icon-180.png", "icon-192.png", "icon-512.png", "icon-512-maskable.png",
-  "images/aerial.webp", "images/atrium.webp", "images/evening.webp", "images/food-culture.webp", "images/mall-front.webp"];
+  "images/aerial.webp", "images/atrium.webp", "images/evening.webp", "images/food-culture.webp", "images/mall-front.webp",
+  "images/map-GF.webp", "images/map-1F.webp", "images/map-2F.webp", "images/map-3F.webp"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(VERSION).then((c) => Promise.all(SHELL.map((u) => c.add(u).catch(() => {})))).then(() => self.skipWaiting()));

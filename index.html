@@ -642,6 +642,7 @@ a.ncard{text-decoration:none;color:#fff}a.ncard.event{color:#2a1a00}
 </nav>
 <script src="vendor/supabase.js"></script>
 <script src="js/data.js"></script>
+<script src="js/map-pins.js"></script>
 <script src="js/i18n-id.js"></script>
 <script>
 const SB_URL = "https://smgxmflhgdrubmyufxft.supabase.co";
@@ -1188,6 +1189,7 @@ async function loadPoints() {
   if (!rows) { try { rows = JSON.parse(localStorage.getItem("aeon_points") || "[]"); } catch (e) { rows = []; } }
   POINTS = rows; Object.keys(AMEN).forEach(k => delete AMEN[k]);
   rows.forEach(r => { const A = AMEN[r.floor] || (AMEN[r.floor] = {}); (A[r.kind] || (A[r.kind] = [])).push([+r.x, +r.y]); });
+  addDefaultAmen();
 }
 function compressPng(file) {
   return new Promise((res, rej) => {
@@ -1294,8 +1296,13 @@ function shareText(src) {
 /* floor map */
 /* Lifts, stairs or escalators and toilets: add positions here as percentages of each floor plan image, for example GF: {lift: [[30,45]], steps: [], toilet: []}. Empty until the official plans are added. */
 const AMEN = {};
-const AR = {GF: 1200 / 896, "1F": 1290 / 1010, "2F": 1200 / 896, "3F": 1200 / 896};
-const mapSrc = f => "images/map-" + f + ".jpg";
+const AR = {GF: 1360 / 860, "1F": 1290 / 1010, "2F": 1110 / 760, "3F": 1125 / 770};
+const mapSrc = f => "images/map-" + f + ".webp";
+/* Lifts, escalators and accessible toilets read from the directory boards fill in any type the admin has not marked. */
+function addDefaultAmen() { const D = window.MAP_AMEN || {}; for (const f in D) for (const t in D[f]) { const A = AMEN[f] || (AMEN[f] = {}); if (!A[t] || !A[t].length) A[t] = D[f][t].map(q => q.slice()); } }
+addDefaultAmen();
+/* A pin set by an admin wins; otherwise use the unit position from the directory board, unless the store was moved to another floor. */
+const pinOf = x => { const i = INFO[x.key]; if (i && i.map_x != null) return [+i.map_x, +i.map_y]; if (x.floor !== x.base) return null; return (window.MAP_PINS || {})[x.key] || null; };
 const AM_LABEL = {lift: "Lift", steps: "Stairs or escalator", toilet: "Toilet"};
 const AM_ICON = {
   lift: "<svg viewBox='0 0 24 24'><path d='M8 4L4.5 9h7zM16 20l-3.5-5h7z' fill='currentColor' stroke='none'/><path d='M8 10v10M16 4v10'/></svg>",
@@ -1313,12 +1320,12 @@ function nearestAm(f, px, py) {
   return out;
 }
 function miniMap(x) {
-  const f = x.floor, i = INFO[x.key], pin = !!(i && i.map_x != null);
+  const f = x.floor, P = pinOf(x), pin = !!P;
   if (f === "n/a") return "";
-  const near = pin ? nearestAm(f, +i.map_x, +i.map_y) : {};
+  const near = pin ? nearestAm(f, P[0], P[1]) : {};
   const ams = Object.keys(near).map(t => "<span class='am am-" + t + " near' style='left:" + near[t][0] + "%;top:" + near[t][1] + "%'>" + AM_ICON[t] + "</span>").join("");
-  const lines = pin ? "<svg class='amlines' viewBox='0 0 100 100' preserveAspectRatio='none'>" + Object.values(near).map(q => "<line x1='" + i.map_x + "' y1='" + i.map_y + "' x2='" + q[0] + "' y2='" + q[1] + "' vector-effect='non-scaling-stroke'/>").join("") + "</svg>" : "";
-  return "<div class='minimap'><div class='mapwrap'><img class='mapimg' src='" + mapSrc(f) + "' alt='Floor plan' onerror=\"var m=this.closest('.minimap');if(m)m.remove()\">" + lines + ams + (pin ? "<span class='youpin' style='left:" + i.map_x + "%;top:" + i.map_y + "%'></span>" : "") + "<div class='nomsg'>The floor plan for this floor has not been added yet.</div></div>" +
+  const lines = pin ? "<svg class='amlines' viewBox='0 0 100 100' preserveAspectRatio='none'>" + Object.values(near).map(q => "<line x1='" + P[0] + "' y1='" + P[1] + "' x2='" + q[0] + "' y2='" + q[1] + "' vector-effect='non-scaling-stroke'/>").join("") + "</svg>" : "";
+  return "<div class='minimap'><div class='mapwrap'><img class='mapimg' src='" + mapSrc(f) + "' alt='Floor plan' onerror=\"var m=this.closest('.minimap');if(m)m.remove()\">" + lines + ams + (pin ? "<span class='youpin' style='left:" + P[0] + "%;top:" + P[1] + "%'></span>" : "") + "<div class='nomsg'>The floor plan for this floor has not been added yet.</div></div>" +
     "<div class='muted' style='margin-top:8px'>" + (pin ? "The red pin shows where this store is. Dotted lines go to the closest lift, stairs or escalator and toilet." : "This store is not pinned on the map yet. Ask at the information desk.") + "</div>" +
     "<div class='acts'><button class='btn sm' data-act='showmap' data-i='" + x.i + "'>Open full map</button></div></div>";
 }
@@ -1398,7 +1405,7 @@ const route = {key: "", start: "", kind: "lift", step: 0, steps: null};
 const entrancePts = () => POINTS.filter(p => p.kind === "entrance");
 const startLabel = p => p.label || ((FLOOR_NAME[p.floor] || p.floor) + " entrance");
 async function buildRoute(x) {
-  const pin = INFO[x.key], dest = [+pin.map_x, +pin.map_y], s = POINTS.find(p => String(p.id) === route.start); if (!s) return null;
+  const dest = pinOf(x), s = POINTS.find(p => String(p.id) === route.start); if (!s) return null;
   const start = [+s.x, +s.y], steps = [], near = (list, q) => list.reduce((bst, r) => !bst || Math.hypot(r[0] - q[0], r[1] - q[1]) < Math.hypot(bst[0] - q[0], bst[1] - q[1]) ? r : bst, null);
   if (s.floor === x.floor) steps.push({floor: s.floor, from: start, to: dest, text: "Walk from " + startLabel(s) + " to " + x.name + "."});
   else {
@@ -1419,8 +1426,8 @@ function routeHtml() {
     (st.missing ? "" : "<div class='mapwrap' style='margin-top:10px'><img class='mapimg' src='" + mapSrc(st.floor) + "' alt='Route on the floor plan'>" + line + "<span class='routepin' style='left:" + st.from[0] + "%;top:" + st.from[1] + "%'></span><span class='youpin' style='left:" + st.to[0] + "%;top:" + st.to[1] + "%'></span></div>");
 }
 function directionsBlock(x) {
-  const i = INFO[x.key], E = entrancePts();
-  if (!(i && i.map_x != null) || !E.length || x.floor === "n/a") return "";
+  const E = entrancePts();
+  if (!pinOf(x) || !E.length || x.floor === "n/a") return "";
   if (route.key !== x.key) { route.key = x.key; route.steps = null; route.step = 0; }
   if (!E.some(p => String(p.id) === route.start)) route.start = String(E[0].id);
   const s = E.find(p => String(p.id) === route.start), multi = s && s.floor !== x.floor;
@@ -1446,19 +1453,19 @@ document.addEventListener("click", async e => {
 document.addEventListener("input", e => { if (e.target.id === "ptl") ptEd.label = e.target.value; });
 const mapSel = {f: "GF", i: null};
 function mapCard() {
-  if (mapSel.i === null) return ""; const x = STORE_OBJ[mapSel.i], has = INFO[x.key] && INFO[x.key].map_x != null;
+  if (mapSel.i === null) return ""; const x = STORE_OBJ[mapSel.i], has = !!pinOf(x);
   return "<div class='panel' style='margin-top:14px'><div class='row' style='align-items:center;justify-content:flex-start;gap:14px;flex-wrap:nowrap'>" + av(x) + "<div style='flex:1'><b>" + esc(x.name) + "</b><br><span class='muted'>" + FLOOR_NAME[x.floor] + "</span></div>" + heart(x) + "</div><p class='sdesc'>" + esc(desc(x)) + "</p>" + (has ? "" : "<div class='muted'>This store is not pinned on the map yet.</div>") + "<div class='acts'><button class='btn sm' data-act='planstore' data-i='" + x.i + "'>Open store page</button></div></div>";
 }
 function mapBody() {
-  const f = mapSel.f, sel = mapSel.i !== null ? STORE_OBJ[mapSel.i] : null, pins = STORE_OBJ.filter(x => x.floor === f && INFO[x.key] && INFO[x.key].map_x != null);
-  const dig = mapOpt.mode === "digital" || role !== "admin", si = sel && sel.floor === f && INFO[sel.key] && INFO[sel.key].map_x != null ? INFO[sel.key] : null, near = si ? nearestAm(f, +si.map_x, +si.map_y) : {}, A = AMEN[f] || {};
+  const f = mapSel.f, sel = mapSel.i !== null ? STORE_OBJ[mapSel.i] : null, pins = STORE_OBJ.filter(x => x.floor === f && pinOf(x));
+  const dig = mapOpt.mode === "digital" || role !== "admin", si = sel && sel.floor === f ? pinOf(sel) : null, near = si ? nearestAm(f, si[0], si[1]) : {}, A = AMEN[f] || {};
   const ams = Object.keys(AM_LABEL).map(t => (mapAm[t] ? (A[t] || []) : (near[t] ? [near[t]] : [])).map(q => "<span class='am am-" + t + (near[t] === q ? " near" : "") + "' style='left:" + q[0] + "%;top:" + q[1] + "%'>" + AM_ICON[t] + "</span>").join("")).join("");
-  const lines = si ? "<svg class='amlines' viewBox='0 0 100 100' preserveAspectRatio='none'>" + Object.values(near).map(q => "<line x1='" + si.map_x + "' y1='" + si.map_y + "' x2='" + q[0] + "' y2='" + q[1] + "' vector-effect='non-scaling-stroke'/>").join("") + "</svg>" : "";
+  const lines = si ? "<svg class='amlines' viewBox='0 0 100 100' preserveAspectRatio='none'>" + Object.values(near).map(q => "<line x1='" + si[0] + "' y1='" + si[1] + "' x2='" + q[0] + "' y2='" + q[1] + "' vector-effect='non-scaling-stroke'/>").join("") + "</svg>" : "";
   return "<div class='chips'>" + FLOORS.map(g => "<button class='chip f-" + fcls(g) + "' data-act='mapfloor' data-f='" + g + "' aria-pressed='" + (g === f) + "'>" + g + "</button>").join("") + "</div>" +
     (Object.keys(A).length ? "<div class='chips' style='margin-top:0'>" + Object.keys(AM_LABEL).filter(t => A[t]).map(t => "<button class='chip' data-act='mapam' data-k='" + t + "' aria-pressed='" + mapAm[t] + "'>" + AM_LABEL[t] + "</button>").join("") + "</div>" : "") +
     "<div class='chips' style='margin-top:0'>" + [].map(([k, l]) => "<button class='chip' data-act='mapmode' data-k='" + k + "' aria-pressed='" + ((k === "digital") === dig) + "'>" + l + "</button>").join("") + "<button class='chip' data-act='mapzoom' data-d='-1' aria-label='Zoom out'>&minus;</button><button class='chip' data-act='mapzoom' data-d='1' aria-label='Zoom in'>+</button></div>" +
     "<div class='mapscroll'><div class='mapwrap' style='width:" + (mapOpt.z * 100) + "%'><img class='mapimg' src='" + mapSrc(f) + "' alt='Floor plan' onerror=\"this.parentNode.classList.add('nomap')\">" + lines + ams +
-    pins.map(x => "<button class='pin" + (sel && sel.i === x.i ? " on" : "") + "' style='left:" + INFO[x.key].map_x + "%;top:" + INFO[x.key].map_y + "%' data-act='mappin' data-i='" + x.i + "' aria-label='" + esc(x.name) + "'><span>" + esc(initials(x.name)) + "</span></button>").join("") +
+    pins.map(x => "<button class='pin" + (sel && sel.i === x.i ? " on" : "") + "' style='left:" + pinOf(x)[0] + "%;top:" + pinOf(x)[1] + "%' data-act='mappin' data-i='" + x.i + "' aria-label='" + esc(x.name) + "'><span>" + esc(initials(x.name)) + "</span></button>").join("") +
     "<div class='nomsg'>The floor plan for this floor has not been added yet.</div></div></div>" + (pins.length ? "" : "<div class='muted' style='margin-top:10px'>No stores are pinned on this floor yet.</div>") +
     (dig ? "<div class='maplegend'>" + Object.keys(CATS).map(c => "<span><i style='background:" + MAP_COL[c] + "'></i>" + CATS[c][0] + "</span>").join("") + "</div>" : "") + (si ? "<div class='muted' style='margin-top:10px'>Dotted lines go to the closest lift, stairs or escalator and toilet on this floor.</div>" : "") + mapCard();
 }
@@ -1502,7 +1509,7 @@ document.addEventListener("click", e => {
 });
 document.addEventListener("change", e => {
   if (e.target.id === "mq") { const x = STORE_OBJ.find(o => o.key === e.target.value); if (x) { if (x.floor !== "n/a") mapSel.f = x.floor; mapSel.i = x.i; drawMap(); } }
-  else if (e.target.id === "pst") { pinEd.key = e.target.value; const i = INFO[pinEd.key]; pinEd.x = i && i.map_x != null ? +i.map_x : null; pinEd.y = i && i.map_y != null ? +i.map_y : null; drawPin(); }
+  else if (e.target.id === "pst") { pinEd.key = e.target.value; const o = STORE_OBJ.find(q => q.key === pinEd.key), P = o ? pinOf(o) : null; pinEd.x = P ? P[0] : null; pinEd.y = P ? P[1] : null; drawPin(); }
 });
 document.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.classList && e.target.classList.contains("heart")) { e.preventDefault(); e.target.click(); } });
 /* voice search */
