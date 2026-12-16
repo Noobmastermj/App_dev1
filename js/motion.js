@@ -81,9 +81,34 @@
     l.style.setProperty("--len", Math.ceil(len + 8) + "px"); l.classList.add("draw");
   });
 
+  /* ---------- Header slides away while scrolling down, comes back on scroll up ---------- */
+  const hdr = document.querySelector("header");
+  if (hdr) {
+    let lastY = scrollY, tick = false;
+    const onScroll = () => {
+      tick = false; const y = scrollY, d = y - lastY;
+      if (y < 120 || d < -6 || hdr.contains(document.activeElement)) hdr.classList.remove("hdr-hide");
+      else if (d > 6) hdr.classList.add("hdr-hide");
+      if (Math.abs(d) > 6 || y < 120) lastY = y;
+    };
+    addEventListener("scroll", () => { if (!tick) { tick = true; requestAnimationFrame(onScroll); } }, {passive: true});
+    hdr.addEventListener("focusin", () => hdr.classList.remove("hdr-hide"));
+  }
+
+  /* ---------- Carousel progress line: CSS reads --cw (visible share) and --cx (position) ---------- */
+  const prog = w => {
+    const h = w.querySelector(".hscroll"); if (!h) return;
+    const max = h.scrollWidth - h.clientWidth;
+    w.classList.toggle("cw-none", max < 4);
+    w.style.setProperty("--cw", (h.clientWidth / Math.max(1, h.scrollWidth) * 100).toFixed(2) + "%");
+    w.style.setProperty("--cx", (max > 0 ? h.scrollLeft / max * 100 : 0).toFixed(2) + "%");
+  };
+  document.addEventListener("scroll", e => { const w = e.target.closest && e.target.closest(".cwrap"); if (w) prog(w); }, {capture: true, passive: true});
+  addEventListener("resize", () => document.querySelectorAll(".cwrap").forEach(prog), {passive: true});
+
   /* ---------- Run after every redraw of the page ---------- */
   let queued = false;
-  const afterRender = () => { queued = false; syncSeg(); watchParking(); popHeart(); markImgs(app); drawRoutes(); };
+  const afterRender = () => { queued = false; syncSeg(); watchParking(); popHeart(); markImgs(app); drawRoutes(); document.querySelectorAll(".cwrap").forEach(prog); };
   new MutationObserver(() => { if (!queued) { queued = true; requestAnimationFrame(afterRender); } }).observe(app, {childList: true, subtree: true});
   syncTabs(true); afterRender();
 

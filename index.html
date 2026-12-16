@@ -1087,6 +1087,26 @@ img{transition:opacity var(--dur-slow) var(--ease-out)}
 @media(max-width:899px),(pointer:coarse){.btn.sm,.chip,.chip.big,.abnav button,.segx button,.hbtn,.hchips button,.lgbtn,.tfloor,.tfloor.mez,.lnk,.linkbtn{min-height:var(--tap)}.lnk,.linkbtn{display:inline-flex;align-items:center}.hbtn,.heart,.mic,.carr,.sdots button{min-width:var(--tap);min-height:var(--tap)}.crumbs button{min-height:var(--tap)}.chip{min-width:var(--tap)}.sitefoot a,.sitefoot button{display:inline-flex;align-items:center;min-height:var(--tap)}}
 iframe:focus{outline:var(--focus-ring);outline-offset:var(--focus-offset)}
 /* route on the map: white casing, brand line that draws itself from start to shop, small pins that leave shop names readable */
+/* ---------- Premium mall motion: image wipes, masked headings, auto-hiding header, carousel progress ---------- */
+header{transition:transform var(--dur-slow) var(--ease-out),box-shadow .3s}
+header.hdr-hide{transform:translateY(-100%)}
+.cwrap::after{content:"";display:block;height:2px;margin:2px 0 0;background:linear-gradient(var(--ink),var(--ink)) var(--cx,0%) 0/var(--cw,0%) 100% no-repeat,var(--line);transition:background-size var(--dur) var(--ease-out)}
+.cwrap.cw-none::after{visibility:hidden}
+.bt-c{--d:140ms}.bt-d{--d:280ms}
+@media(prefers-reduced-motion:no-preference){
+.rvl .bt:not(.bt-b){clip-path:inset(100% 0 0 0);transition:clip-path 1.1s cubic-bezier(.77,0,.18,1) var(--d,0ms)}
+.rvl.in .bt:not(.bt-b){clip-path:inset(0)}
+.rvl .bt:not(.bt-b)::before{scale:1.2;transition:transform .8s var(--ease-out),scale 1.8s cubic-bezier(.16,1,.3,1) var(--d,0ms)}
+.rvl.in .bt:not(.bt-b)::before{scale:1}
+.rvl .bt>*{opacity:0;translate:0 18px;transition:opacity .6s var(--ease-out) calc(var(--d,0ms) + .55s),translate .8s cubic-bezier(.16,1,.3,1) calc(var(--d,0ms) + .55s)}
+.rvl.in .bt>*{opacity:1;translate:0 0}
+.rvl .sech{clip-path:inset(0 0 100% 0);translate:0 .45em;transition:clip-path .9s cubic-bezier(.77,0,.18,1) .08s,translate .9s cubic-bezier(.77,0,.18,1) .08s}
+.rvl.in .sech{clip-path:inset(-.1em -.1em -.25em -.1em);translate:0 0}
+.rvl .eyebrow{opacity:0;transition:opacity .6s var(--ease-out)}.rvl.in .eyebrow{opacity:1}
+.ehero-main>.ehero-t{animation:maskup 1.1s cubic-bezier(.77,0,.18,1) .1s both}
+@keyframes maskup{from{clip-path:inset(0 0 100% 0);translate:0 .35em}to{clip-path:inset(-.1em -.1em -.2em -.1em);translate:0 0}}
+}
+@media(prefers-reduced-motion:reduce){header{transition:none}}
 .amlines.route{overflow:visible}
 .routecase{stroke:var(--map-bg);stroke-width:8;stroke-linecap:round;stroke-linejoin:round;fill:none;opacity:.9}
 .routeline{stroke:var(--brand-fill);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;fill:none}
