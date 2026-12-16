@@ -642,7 +642,7 @@ a.ncard{text-decoration:none;color:#fff}a.ncard.event{color:#2a1a00}
 @font-face{font-family:"DM Sans";src:url(fonts/dm-sans.woff2) format("woff2");font-weight:100 1000;font-display:swap}
 @font-face{font-family:"Aeon Serif JP";src:url(fonts/noto-serif-jp-sub.woff2) format("woff2");font-weight:500;font-display:swap}
 :root{--bg:#FAF8F5;--surface:#FFFEFC;--stone:#F2EFE9;--sumi:#181619;--ink:#1C1A1D;--muted:#68636B;--line:rgba(28,26,29,.10);--line2:rgba(28,26,29,.18);--field:#F2EFE9;--brand:#A3195B;--brand-dark:#7E1146;--soft:#F7E9EF;--sakura:#E8C4D4;--gold:#E8C4D4;--gold-d:#A3195B;--hdr1:#FAF8F5;--hdr2:#FAF8F5;
-  --ease:cubic-bezier(.22,1,.36,1);--f-display:"Plus Jakarta Sans","DM Sans",system-ui,sans-serif;--f-body:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--f-jp:"Aeon Serif JP","Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;--sec:96px}
+  --ease:cubic-bezier(.22,1,.36,1);--jp-sans:"Hiragino Sans","Hiragino Kaku Gothic ProN","BIZ UDPGothic",Meiryo,"Yu Gothic Medium","Noto Sans JP","Noto Sans CJK JP";--f-display:"Plus Jakarta Sans","DM Sans",var(--jp-sans),system-ui,sans-serif;--f-body:"DM Sans",var(--jp-sans),system-ui,-apple-system,"Segoe UI",sans-serif;--f-jp:"Aeon Serif JP","Hiragino Mincho ProN","Yu Mincho","BIZ UDPMincho","Noto Serif JP","Noto Serif CJK JP",serif;--sec:96px}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#181619;--surface:#201D21;--stone:#26222A;--ink:#F2EFE9;--muted:#ABA5AE;--line:rgba(242,239,233,.12);--line2:rgba(242,239,233,.22);--field:#26222A;--brand:#E27BA9;--brand-dark:#F09CC1;--soft:#3A2230;--sakura:#5A2F44;--gold:#E8C4D4;--gold-d:#E27BA9;--hdr1:#181619;--hdr2:#181619}}
 :root[data-theme=dark]{--bg:#181619;--surface:#201D21;--stone:#26222A;--ink:#F2EFE9;--muted:#ABA5AE;--line:rgba(242,239,233,.12);--line2:rgba(242,239,233,.22);--field:#26222A;--brand:#E27BA9;--brand-dark:#F09CC1;--soft:#3A2230;--sakura:#5A2F44;--gold:#E8C4D4;--gold-d:#E27BA9;--hdr1:#181619;--hdr2:#181619}
 @media(max-width:760px){:root{--sec:56px}}
@@ -818,6 +818,31 @@ main:has(.vband)+.sitefoot{margin-top:0}
 .notice{border-left:3px solid var(--brand)}
 .hidden{display:none!important}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+
+/* ===== Japanese typography (applies to the whole page in Japanese, and to every lang="ja" accent) ===== */
+:lang(ja){line-break:strict;word-break:normal}
+html:lang(ja) p,html:lang(ja) li,html:lang(ja) .nb,html:lang(ja) .vbody,html:lang(ja) .spot-b,html:lang(ja) .muted{overflow-wrap:anywhere}
+html:lang(ja) button,html:lang(ja) .badge,html:lang(ja) .hbtn{overflow-wrap:normal;word-break:keep-all}
+html:lang(ja) body{font-size:16px;line-height:1.75}
+html:lang(ja) p,html:lang(ja) .muted,html:lang(ja) .vbody,html:lang(ja) .spot-b,html:lang(ja) .nb,html:lang(ja) li{font-feature-settings:"palt" 1;line-height:1.75}
+html:lang(ja) .muted,html:lang(ja) .erow .et span,html:lang(ja) .ec{font-size:14px}
+html:lang(ja) .ndate small,html:lang(ja) .badge,html:lang(ja) .eyebrow,html:lang(ja) .glance span{font-size:12px}
+html:lang(ja) label{font-size:14px}
+html:lang(ja) h1,html:lang(ja) h2,html:lang(ja) h3,html:lang(ja) h4,html:lang(ja) .sech,html:lang(ja) .erow b,html:lang(ja) .bt b{letter-spacing:.02em;line-height:1.35}
+html:lang(ja) .eyebrow{letter-spacing:.08em}
+html:lang(ja) [lang=en]{letter-spacing:-.03em}
+html:lang(ja) .ehero-t{line-height:.95}
+@supports (word-break:auto-phrase){html:lang(ja) h1,html:lang(ja) h2,html:lang(ja) h3,html:lang(ja) h4,html:lang(ja) .sech{word-break:auto-phrase;text-wrap:balance}}
+@supports (text-autospace:normal){:lang(ja){text-autospace:normal}}
+@supports (text-spacing-trim:normal){:lang(ja){text-spacing-trim:normal}}
+:lang(ja) em{font-style:normal;text-emphasis:filled sesame;text-emphasis-position:over right}
+html:lang(ja) i,html:lang(ja) em{font-style:normal}
+/* in Japanese the small Japanese captions would just repeat the label */
+html:lang(ja) .tabs button span::after,html:lang(ja) .eyebrow .jp,html:lang(ja) .bt .jp{display:none}
+.tabs button span::after{font-size:11px}
+/* 四季 seasonal accent */
+.ehero{--season:#D9DCE3}.ehero.season-spring{--season:#E8C4D4}.ehero.season-summer{--season:#A9BEDF}.ehero.season-autumn{--season:#E3A983}.ehero.season-winter{--season:#D9DCE3}
+.ehero .season{display:inline-block;margin-left:.9em;padding-left:.9em;border-left:1px solid rgba(250,248,245,.35);color:var(--season);letter-spacing:0}
 </style>
 </head>
 <body>
@@ -973,18 +998,22 @@ const KIND = {info:"Notice", closure:"Closure", event:"Event", promo:"Promotion"
 const safeUrl = u => /^https?:\/\//i.test(u || "") ? u : "";
 const safeImg = u => typeof u === "string" && u.startsWith(SB_URL + "/storage/v1/object/public/") ? u : "";
 const cssUrl = u => encodeURI(u).replace(/['()]/g, c => "%" + c.charCodeAt(0).toString(16));
+const DLOC = () => ({id: "id-ID", ja: "ja-JP"})[LANG] || "en-GB";
+/* dates in mall time (WIB), in the reader's language: 31 Dec 2026, 31 Des 2026, 2026年12月31日 */
+const fmtDate = v => { const d = new Date(v); return isNaN(d) ? "" : new Intl.DateTimeFormat(DLOC(), {timeZone: "Asia/Jakarta", day: "numeric", month: LANG === "ja" ? "long" : "short", year: "numeric"}).format(d); };
 const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 function ndate(n) {
   const until = !!n.expires_at, d = new Date(until ? n.expires_at : n.created_at); if (isNaN(d)) return "";
   const p = Object.fromEntries(new Intl.DateTimeFormat("en-GB", {timeZone: "Asia/Jakarta", day: "numeric", month: "numeric"}).formatToParts(d).map(x => [x.type, x.value]));
+  if (LANG === "ja") return "<span class='ndate'><small>" + p.month + "月</small><b class='tnum'>" + p.day + "</b><small>" + (until ? "Until" : "Posted") + "</small></span>";
   return "<span class='ndate'><small>" + (until ? "Until" : "Posted") + "</small><b class='tnum'>" + p.day + "</b><small>" + MON[+p.month - 1] + "</small></span>";
 }
 function ncardHtml(n) {
   const link = safeUrl(n.link_url), img = safeImg(n.image_url), tag = link ? "a" : "div";
   return "<" + tag + " class='ncard " + esc(n.kind) + (img ? " hasimg" : "") + "'" + (link ? " href='" + esc(link) + "' target='_blank' rel='noopener'" : "") + (img ? " style=\"--nimg:url(" + cssUrl(img) + ")\"" : "") + ">" + ndate(n) + "<span class='kind'>" + KIND[n.kind] + "</span><h4 class='serif'>" + esc(n.title) + "</h4>" + (n.body ? "<div class='nb'>" + esc(n.body) + "</div>" : "") +
-    "<div class='nd'>" + (n.expires_at ? "Until " + new Date(n.expires_at).toLocaleDateString() : "Posted " + ago(n.created_at)) + (link ? " <span class='ngo'>Learn more &rsaquo;</span>" : "") + "</div></" + tag + ">";
+    "<div class='nd'>" + (n.expires_at ? "Until " + fmtDate(n.expires_at) : "Posted " + ago(n.created_at)) + (link ? " <span class='ngo'>Learn more &rsaquo;</span>" : "") + "</div></" + tag + ">";
 }
-const noticesBox = N => N.length ? "<div class='sec rvl' id='whatson'><div class='eyebrow'>What's on<span class='jp'>お知らせ</span></div><h3 class='serif sech'>Notices and events</h3>" + carousel(N.map(ncardHtml).join("")) + ext("promoAlertBtn") + "</div>" : "";
+const noticesBox = N => N.length ? "<div class='sec rvl' id='whatson'><div class='eyebrow'>What's on<span class='jp' lang='ja'>お知らせ</span></div><h3 class='serif sech'>Notices and events</h3>" + carousel(N.map(ncardHtml).join("")) + ext("promoAlertBtn") + "</div>" : "";
 const photoHtml = t => t.photo_url ? "<a href='" + esc(t.photo_url) + "' target='_blank' rel='noopener'><img class='ph' loading='lazy' alt='Attached photo' src='" + esc(t.photo_url) + "'></a>" : "";
 function notesBlock(t, extra) {
   extra = extra || "";
@@ -1263,7 +1292,7 @@ function parkSummary(P) {
 const FEATURED = ["UNIQLO", "H&M", "Nike", "Starbucks Coffee", "Cinema XXI", "Sephora", "Haagen-Dazs", "Samsung", "Krispy Kreme", "AEON BSD CITY Supermarket GF", "Gramedia", "Miniso"];
 const carousel = inner => "<div class='cwrap'><button class='carr l' data-act='carr' data-d='-1' aria-label='Previous'>&#8249;</button><div class='hscroll'>" + inner + "</div><button class='carr r' data-act='carr' data-d='1' aria-label='Next'>&#8250;</button></div>";
 const JP = {"Top picks": "おすすめ", "Explore": "カテゴリー", "Find your way": "フロアガイド", "Visit info": "ご案内", "Shop, eat, play": "ショップ・グルメ・エンタメ"};
-const sec = (eyebrow, title, inner) => "<div class='sec rvl'><div class='eyebrow'>" + eyebrow + (JP[eyebrow] ? "<span class='jp'>" + JP[eyebrow] + "</span>" : "") + "</div><h3 class='serif sech'>" + title + "</h3>" + inner + "</div>";
+const sec = (eyebrow, title, inner) => "<div class='sec rvl'><div class='eyebrow'>" + eyebrow + (JP[eyebrow] ? "<span class='jp' lang='ja'>" + JP[eyebrow] + "</span>" : "") + "</div><h3 class='serif sech'>" + title + "</h3>" + inner + "</div>";
 let towerSel = "GF";
 function towerPanel(f) {
   const L = STORE_OBJ.filter(x => x.floor === f), cnt = {}; L.forEach(x => { cnt[x.cat] = (cnt[x.cat] || 0) + 1; });
@@ -1276,6 +1305,11 @@ const MALL_HOURS = "10:00-22:00"; /* mall opening hours, WIB (same format as sto
 function statusPill() {
   const n = hoursNow(MALL_HOURS), r = MALL_HOURS.replace(/-/g, " – ").replace(/;\s*/g, " · ");
   return "<div class='spill" + (n && n.open ? " on" : "") + "'><i aria-hidden='true'></i><b>" + (n && n.open ? "Open today" : "Closed now") + "</b><span class='tnum'>" + esc(r) + " WIB</span></div>";
+}
+/* 四季: a small seasonal accent (kanji and colour) on the welcome line, by the month in WIB */
+function season() {
+  const m = +new Intl.DateTimeFormat("en-GB", {timeZone: "Asia/Jakarta", month: "numeric"}).format(new Date());
+  return m >= 3 && m <= 5 ? {k: "春", c: "spring"} : m >= 6 && m <= 8 ? {k: "夏", c: "summer"} : m >= 9 && m <= 11 ? {k: "秋", c: "autumn"} : {k: "冬", c: "winter"};
 }
 const FOOD_SUBS = ["Japanese and Korean", "Cafes and drinks", "Desserts, bakery and snacks", "Indonesian", "Western and fast food"];
 function heroSpot(d, free, cap) {
@@ -1290,8 +1324,8 @@ async function homeView() {
   const d = await pubData(), who = role === "tenant" && profile ? profile.store : (user ? user.email : "");
   const cars = d.P.filter(l => l.vehicle === "car"), free = cars.reduce((n, l) => n + l.free, 0), cap = cars.reduce((n, l) => n + l.capacity, 0);
   const chips = [["dessert", "Dessert"], ["savoury", "Savoury"], ["salty", "Salty snack"], ["drinks", "Drinks"], ["fashion", "Fashion"], ["movies", "Movies"]].map(([k, l]) => "<button data-act='quickplan' data-k='" + k + "'>" + l + "</button>").join("");
-  const hero = "<section class='ehero' aria-label='Welcome'><div class='ehero-bg' aria-hidden='true'></div><div class='ehero-in'><div class='ehero-main'>" + statusPill() +
-    "<div class='ehero-jp' lang='ja' aria-hidden='true'>いらっしゃいませ</div><h2 class='ehero-t'>AEON Mall <span>BSD City</span></h2><p class='ehero-s'><span>" + greet() + "</span>. <span>What would you like to do today?</span></p>" + (who ? "<div class='who'>Welcome back, <b>" + esc(who) + "</b></div>" : "") +
+  const hero = "<section class='ehero season-" + season().c + "' aria-label='Welcome'><div class='ehero-bg' aria-hidden='true'></div><div class='ehero-in'><div class='ehero-main'>" + statusPill() +
+    "<div class='ehero-jp' lang='ja' aria-hidden='true'>いらっしゃいませ<span class='season'>" + season().k + "</span></div><h2 class='ehero-t' lang='en'>AEON Mall <span>BSD City</span></h2><p class='ehero-s'><span>" + greet() + "</span>" + (LANG === "ja" ? "。" : ". ") + "<span>What would you like to do today?</span></p>" + (who ? "<div class='who'>Welcome back, <b>" + esc(who) + "</b></div>" : "") +
     "<div class='hsearch'><input type='text' id='hq' placeholder='Search a store name' autocomplete='off' aria-label='Search a store name'>" + micBtn("hq") + "<button data-act='hsearch' aria-label='Search'>" + ICON.lost + "</button></div><div id='hsug'></div><div class='hchips' id='hchips'>" + chips + "</div></div>" +
     heroSpot(d, free, cap) + "</div></section>";
   const floors = STORE_OBJ.filter(x => x.floor !== "n/a").length;
@@ -1299,10 +1333,10 @@ async function homeView() {
     (cap ? "<div><b class='cnt tnum' data-n='" + cap + "'>0</b><span>car spaces</span></div>" : "") + "<div><b class='tnum'>" + MALL_HOURS.split(";")[0].replace("-", "–") + "</b><span>opening hours</span></div></div>";
   const food = STORE_OBJ.filter(x => x.cat === "FOOD"), cnt = c => STORE_OBJ.filter(x => x.cat === c).length;
   const bento = "<div class='bento'>" +
-    "<button class='bt bt-a' data-act='homecat' data-c='FOOD' style='--img:url(images/food-culture.webp)'><span class='jp'>美食</span><b>Eat and drink</b><span>" + food.length + " restaurants, cafes and sweet shops</span><span class='go'>Find food</span></button>" +
+    "<button class='bt bt-a' data-act='homecat' data-c='FOOD' style='--img:url(images/food-culture.webp)'><span class='jp' lang='ja'>美食</span><b>Eat and drink</b><span>" + food.length + " restaurants, cafes and sweet shops</span><span class='go'>Find food</span></button>" +
     "<div class='bt bt-b'><div class='eyebrow'>Popular cravings</div>" + FOOD_SUBS.map(s => { const n = food.filter(x => x.sub === s).length; return n ? "<button class='brow' data-act='homesub' data-c='FOOD' data-s='" + esc(s) + "'><span>" + s + "</span><span class='tnum'>" + n + "</span></button>" : ""; }).join("") + "</div>" +
-    "<button class='bt bt-c' data-act='homecat' data-c='FASHION' style='--img:url(images/atrium.webp)'><span class='jp'>ショッピング</span><b>Shop</b><span>Fashion, beauty, books and gifts</span></button>" +
-    "<button class='bt bt-d' data-act='homecat' data-c='ENTERTAINMENT' style='--img:url(images/evening.webp)'><span class='jp'>エンタメ</span><b>Cinema and play</b><span>Cinema, games and play</span></button></div>";
+    "<button class='bt bt-c' data-act='homecat' data-c='FASHION' style='--img:url(images/atrium.webp)'><span class='jp' lang='ja'>ショッピング</span><b>Shop</b><span>Fashion, beauty, books and gifts</span></button>" +
+    "<button class='bt bt-d' data-act='homecat' data-c='ENTERTAINMENT' style='--img:url(images/evening.webp)'><span class='jp' lang='ja'>エンタメ</span><b>Cinema and play</b><span>Cinema, games and play</span></button></div>";
   const dine = sec("Shop, eat, play", "Everything under one roof", bento);
   const top = FEATURED.map(n => STORE_OBJ.find(x => x.name === n)).filter(Boolean);
   const topSec = sec("Top picks", "Well-known stores", carousel(top.map(x => "<button class='pcard' data-act='planstore' data-i='" + x.i + "'>" + av(x) + "<span class='badge floor f-" + fcls(x.floor) + "'>" + floorTag(x.floor) + "</span><b>" + esc(x.name) + "</b><span class='muted'>" + x.sub + "</span></button>").join("")));
@@ -1312,7 +1346,7 @@ async function homeView() {
   const flSec = sec("Find your way", "Browse by floor", tower);
   const vcol = (t, body, act) => "<div class='vcol'><h4>" + t + "</h4><div class='vbody'>" + body + "</div>" + act + "</div>";
   const vbtn = (v, t) => "<button class='lnk' data-act='view' data-v='" + v + "'>" + t + "</button>";
-  const visit = "<section class='vband rvl'><div class='vband-in'><div class='eyebrow'>Visit info<span class='jp'>ご案内</span></div><h3 class='sech'>Help and visit info</h3><div class='vgrid'>" +
+  const visit = "<section class='vband rvl'><div class='vband-in'><div class='eyebrow'>Visit info<span class='jp' lang='ja'>ご案内</span></div><h3 class='sech'>Help and visit info</h3><div class='vgrid'>" +
     vcol("Getting here", "<span>" + esc(MALL.addr) + "</span>", vbtn("getting", "Directions, toll, train and shuttle")) +
     vcol("Parking", "<span id='parksum'>" + parkSummary(d.P) + "</span>", vbtn("parking", "See free parking spaces")) +
     vcol("BSD Link shuttle bus (free)", "<span>A free shuttle run by Sinarmas Land. The shelter is across from Lobby Natsu, near the North parking.</span>", vbtn("getting", "How to get here")) +
@@ -1361,7 +1395,7 @@ function planBody0() {
   return h + summary + blocks.join("") + "<div class='muted' style='margin:6px 2px 0'>Well-known places are listed first. The mall website has no ratings, prices or opening hours, so suggestions are based on the type of store only.</div>";
 }
 function planView() {
-  return "<div style='max-width:820px;margin:0 auto'><div class='plhero'><span class='jp'>プラン</span><h2>Plan your day</h2><div class='sub'>Pick an occasion and get a ready-made route, grouped by floor.</div><button class='btn gold sm' data-act='view' data-v='saved'>My saved stores" + (FAV.length ? " (" + FAV.length + ")" : "") + "</button></div><div id='planbody' style='margin-top:16px'>" + planBody() + "</div></div>";
+  return "<div style='max-width:820px;margin:0 auto'><div class='plhero'><span class='jp' lang='ja'>プラン</span><h2>Plan your day</h2><div class='sub'>Pick an occasion and get a ready-made route, grouped by floor.</div><button class='btn gold sm' data-act='view' data-v='saved'>My saved stores" + (FAV.length ? " (" + FAV.length + ")" : "") + "</button></div><div id='planbody' style='margin-top:16px'>" + planBody() + "</div></div>";
 }
 function drawPlan() { const el = $("planbody"); if (el) { el.innerHTML = planBody(); applyLang(); } }
 function quick(k) {
@@ -2055,7 +2089,7 @@ const tenantAccounts = () => "<div class='panel' style='margin-bottom:20px'><h2>
 function promoPanel() {
   const L = D.myPromos || [], st = n => n.status === "approved" ? ["Live", "s-ok"] : n.status === "rejected" ? ["Not approved", "s-bad"] : ["Waiting for approval", "s-mute"];
   return "<div class='panel' style='margin-bottom:20px'><h2>Promotions</h2><div class='muted'>Post an offer or event for your store. Mall staff approve it before it shows on the home page.</div>" +
-    L.map(n => { const s = st(n); return "<div class='row note' style='align-items:center'><span><span class='badge " + s[1] + "'>" + s[0] + "</span> <b>" + esc(n.title) + "</b>" + (n.expires_at ? " <span class='muted'>until " + new Date(n.expires_at).toLocaleDateString() + "</span>" : "") + "</span>" + (n.status === "pending" ? "<button class='btn alt sm' data-act='delpromo' data-id='" + n.id + "'>Withdraw</button>" : "") + "</div>"; }).join("") +
+    L.map(n => { const s = st(n); return "<div class='row note' style='align-items:center'><span><span class='badge " + s[1] + "'>" + s[0] + "</span> <b>" + esc(n.title) + "</b>" + (n.expires_at ? " <span class='muted'>until " + fmtDate(n.expires_at) + "</span>" : "") + "</span>" + (n.status === "pending" ? "<button class='btn alt sm' data-act='delpromo' data-id='" + n.id + "'>Withdraw</button>" : "") + "</div>"; }).join("") +
     "<label for='pt'>Title</label><input type='text' id='pt' maxlength='80' placeholder='For example: 20% off all shoes this weekend'><label for='pm'>Message (optional)</label><textarea id='pm' maxlength='300' style='min-height:70px'></textarea><label for='pn'>Show for how many days? (1 to 60)</label><input type='number' id='pn' min='1' max='60' placeholder='14'><label for='pk'>Link (optional)</label><input type='text' id='pk' placeholder='https://...' inputmode='url'><label for='pg'>Image (optional)</label><input type='file' id='pg' accept='image/*'><div class='err' id='perr' role='alert'></div><button class='btn sm' style='margin-top:12px' data-act='addpromo'>Send for approval</button></div>";
 }
 async function addPromo() {
@@ -2073,11 +2107,11 @@ async function addPromo() {
 function promoQueue() {
   const P = D.notices.filter(n => n.status === "pending");
   return "<div class='panel' style='margin-bottom:20px'><h2>Promotions waiting for approval (" + P.length + ")</h2><div class='muted'>Tenants post these. Approve to show them on the home page.</div>" +
-    (P.length ? P.map(n => "<div class='note'><div class='row'><span><b>" + esc(n.title) + "</b> <span class='muted'>" + esc(n.store || "") + "</span></span><span class='muted'>" + ago(n.created_at) + "</span></div>" + (n.body ? "<div>" + esc(n.body) + "</div>" : "") + (safeImg(n.image_url) ? "<a href='" + esc(n.image_url) + "' target='_blank' rel='noopener'><img class='ph' loading='lazy' alt='Promotion image' src='" + esc(n.image_url) + "'></a>" : "") + (safeUrl(n.link_url) ? "<div class='muted'>Link: " + esc(n.link_url) + "</div>" : "") + (n.expires_at ? "<div class='muted'>Until " + new Date(n.expires_at).toLocaleDateString() + "</div>" : "") +
+    (P.length ? P.map(n => "<div class='note'><div class='row'><span><b>" + esc(n.title) + "</b> <span class='muted'>" + esc(n.store || "") + "</span></span><span class='muted'>" + ago(n.created_at) + "</span></div>" + (n.body ? "<div>" + esc(n.body) + "</div>" : "") + (safeImg(n.image_url) ? "<a href='" + esc(n.image_url) + "' target='_blank' rel='noopener'><img class='ph' loading='lazy' alt='Promotion image' src='" + esc(n.image_url) + "'></a>" : "") + (safeUrl(n.link_url) ? "<div class='muted'>Link: " + esc(n.link_url) + "</div>" : "") + (n.expires_at ? "<div class='muted'>Until " + fmtDate(n.expires_at) + "</div>" : "") +
       "<div class='acts'><button class='btn sm' data-act='promoapprove' data-id='" + n.id + "'>Approve</button><button class='btn alt sm' data-act='promoreject' data-id='" + n.id + "'>Reject</button></div></div>").join("") : "<div class='muted' style='margin-top:10px'>Nothing waiting.</div>") + "</div>";
 }
 const noticeAdmin = () => promoQueue() + "<div class='panel' style='margin-bottom:20px'><h2>Notice board</h2><div class='muted'>Notices show at the top of the Report tab for every visitor.</div>" + ext("pushCountLine") +
-  (D.notices.filter(n => n.status !== "pending").length ? D.notices.filter(n => n.status !== "pending").map(n => "<div class='row note' style='align-items:center'><span><span class='badge'>" + KIND[n.kind] + "</span> <b>" + esc(n.title) + "</b>" + (n.image_url ? " <span class='badge'>Image</span>" : "") + (n.link_url ? " <span class='badge'>Link</span>" : "") + (n.expires_at ? " <span class='muted'>until " + new Date(n.expires_at).toLocaleDateString() + "</span>" : "") + "</span>" + ext("pushNoticeBtn", n) + "<button class='btn alt sm' data-act='delnotice' data-id='" + n.id + "'>Delete</button></div>").join("") : "<div class='muted' style='margin-top:10px'>No notices yet.</div>") +
+  (D.notices.filter(n => n.status !== "pending").length ? D.notices.filter(n => n.status !== "pending").map(n => "<div class='row note' style='align-items:center'><span><span class='badge'>" + KIND[n.kind] + "</span> <b>" + esc(n.title) + "</b>" + (n.image_url ? " <span class='badge'>Image</span>" : "") + (n.link_url ? " <span class='badge'>Link</span>" : "") + (n.expires_at ? " <span class='muted'>until " + fmtDate(n.expires_at) + "</span>" : "") + "</span>" + ext("pushNoticeBtn", n) + "<button class='btn alt sm' data-act='delnotice' data-id='" + n.id + "'>Delete</button></div>").join("") : "<div class='muted' style='margin-top:10px'>No notices yet.</div>") +
   "<label for='nt'>Title</label><input type='text' id='nt' maxlength='80' placeholder='For example: Parking P3 closed on Saturday'><label for='nb'>Message (optional)</label><textarea id='nb' maxlength='300' style='min-height:70px'></textarea><label for='nk'>Type</label><select id='nk'><option value='info'>Notice</option><option value='closure'>Closure</option><option value='event'>Event</option></select><label for='nd'>Show for how many days? (empty = until you delete it)</label><input type='number' id='nd' min='1' placeholder='7'><label for='nl'>Link (optional)</label><input type='text' id='nl' placeholder='https://...' inputmode='url'><label for='ni'>Event image (optional)</label><input type='file' id='ni' accept='image/*'><div class='err' id='nerr' role='alert'></div><button class='btn sm' style='margin-top:12px' data-act='addnotice'>Post notice</button></div>";
 const activityPanel = () => "<div class='panel' style='margin-bottom:20px'><h2>Activity log</h2><div class='muted'>Who did what to each report. Written by the database, so it cannot be edited here.</div>" +
   (D.activity.length ? D.activity.slice(0, 40).map(a => "<div class='row note'><span><b>" + esc(a.actor_email || "system") + "</b> " + esc(a.action) + " <b>" + esc(a.ticket_code) + "</b>" + (a.detail ? " <span class='muted'>(" + esc(a.detail) + ")</span>" : "") + "</span><span class='muted'>" + ago(a.created_at) + "</span></div>").join("") : "<div class='muted' style='margin-top:10px'>No activity yet.</div>") + "</div>";

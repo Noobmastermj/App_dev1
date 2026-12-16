@@ -132,7 +132,7 @@ window.JA = {
 window.RXJA = [
  [/^(\d+) free$/, m => m[1] + " 台空き"], [/^\((\d+) free\)$/, m => "（" + m[1] + " 台空き）"], [/^Most space: (.+)$/, m => "いちばん空いている：" + m[1]], [/^car spaces free of (.+)$/, m => "台空き／全 " + m[1]],
  [/^(\d+) h ago$/, m => m[1] + "時間前"], [/^(\d+) d ago$/, m => m[1] + "日前"], [/^(\d+) s ago$/, m => m[1] + "秒前"], [/^(\d+) min ago$/, m => m[1] + "分前"], [/^Updated (.+)$/, m => "更新：" + m[1]],
- [/^Technician: (.+)$/, m => "技術者：" + m[1]], [/^Report (MR-[\w-]+) sent$/, m => "報告 " + m[1] + " を送信しました"], [/^until (.+)$/, m => m[1] + " まで"], [/^Failed: (.+)$/, m => "失敗しました：" + m[1]],
+ [/^Technician: (.+)$/, m => "技術者：" + m[1]], [/^Report (MR-[\w-]+) sent$/, m => "報告 " + m[1] + " を送信しました"], [/^until (.+)$/, m => m[1] + " まで"], [/^Failed: (.+)$/, m => "申し訳ございません。失敗しました：" + m[1]],
  [/^Unit (.+)$/, m => "区画 " + m[1]], [/^Step (\d+) of (\d+)$/, m => "ステップ " + m[1] + " / " + m[2]], [/^Usually busy on (\w+)s$/, m => ({Sunday: "日曜日", Monday: "月曜日", Tuesday: "火曜日", Wednesday: "水曜日", Thursday: "木曜日", Friday: "金曜日", Saturday: "土曜日"}[m[1]] || m[1]) + "の混雑状況"],
  [/^How full the car park usually is, from the last 8 weeks\.(?: Busiest around (\d+):00\.)?$/, m => "過去8週間の駐車場の混み具合です。" + (m[1] ? "いちばん混むのは" + m[1] + "時ごろです。" : "")],
  [/^You are here \((.+)\)$/, m => "現在地（" + m[1] + "）"], [/^Walk from (.+) to (.+)\.$/, m => m[1] + " から " + m[2] + " まで歩きます。"],
@@ -143,3 +143,7 @@ Object.assign(window.JA, {"Get offer alerts": "お得情報の通知を受け取
 window.RXJA.push([/^Alert sent to (\d+)$/, m => m[1] + "人に通知を送信済み"], [/^Sent to (\d+) of (\d+)$/, m => m[2] + "人中" + m[1] + "人に送信しました"], [/^(\d+) visitors have offer alerts on \((\d+) only for stores they saved\)\.$/, m => m[1] + "人が通知をオンにしています（うち" + m[2] + "人は保存した店舗のみ）。"], [/^Could not turn on alerts: (.*)$/, m => "通知をオンにできませんでした：" + m[1]], [/^Could not send: (.*)$/, m => "送信できませんでした：" + m[1]]);
 Object.assign(window.JA, {"Open today": "本日営業", "Closed now": "営業時間外", "four floors": "4フロア", "opening hours": "営業時間", "Popular cravings": "人気のジャンル", "Eat and drink": "グルメ", "Cinema and play": "映画とエンタメ", "Facilities": "施設", "Toilets, prayer rooms, lifts and ATMs are marked on the mall map.": "トイレ・礼拝室・エレベーター・ATMはモールマップに表示しています。", "Until": "まで", "Jan": "1月", "Feb": "2月", "Mar": "3月", "Apr": "4月", "May": "5月", "Jun": "6月", "Jul": "7月", "Aug": "8月", "Sep": "9月", "Oct": "10月", "Nov": "11月", "Dec": "12月"});
 window.RXJA.push([/^(\d+) restaurants, cafes and sweet shops$/, m => "レストラン・カフェ・スイーツ " + m[1] + "店"]);
+/* Dates read "2026年12月31日まで"; errors open with an apology, as Japanese UI copy expects */
+Object.assign(window.JA, {"Could not turn off alerts.": "申し訳ございません。通知をオフにできませんでした。", "Could not be confirmed": "申し訳ございません。確認できませんでした"});
+window.RXJA.unshift([/^Until (.+)$/, m => m[1] + "まで"], [/^Could not turn on alerts: (.*)$/, m => "申し訳ございません。通知をオンにできませんでした：" + m[1]], [/^Could not send: (.*)$/, m => "申し訳ございません。送信できませんでした：" + m[1]]);
+window.RXJA.push([/^Posted (.+)$/, m => { const x = m[1].trim(); let o = window.JA[x]; if (!o) for (const [re, f] of window.RXJA) { const k = x.match(re); if (k) { o = f(k); break; } } return (o || x) + "に掲載"; }]);
