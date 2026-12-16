@@ -29,7 +29,7 @@
     route.start = "here"; route.steps = null; mapSel.f = p.floor; mapSel.i = null; view = "map";
     return true;
   };
-  window.herePin = f => window.HERE && window.HERE.floor === f ? "<span class='herepin' style='left:" + window.HERE.x + "%;top:" + window.HERE.y + "%'><b>You are here</b></span>" : "";
+  window.herePin = f => window.HERE && window.HERE.floor === f ? "<span class='herepin at-xy' style='--x:" + window.HERE.x + "%;--y:" + window.HERE.y + "%'><b>You are here</b></span>" : "";
   window.hereDirBtn = x => window.HERE && pinOf(x) ? "<button class='btn alt sm' data-act='herego' data-i='" + x.i + "'>Directions from here</button>" : "";
 
   /* ---------- Admin: link map shapes to stores ---------- */
@@ -43,9 +43,9 @@
   }
   window.shapeEditor = function (f) {
     if (!mapEdit || role !== "admin") return "";
-    if (!shapeSel || shapeSel.split(":")[0] !== f) return "<div class='panel' style='margin-top:12px'><b>Editing shapes.</b> <span class='muted'>Tap a shape to choose which store it is.</span></div>";
+    if (!shapeSel || shapeSel.split(":")[0] !== f) return "<div class='panel mt-3'><b>Editing shapes.</b> <span class='muted'>Tap a shape to choose which store it is.</span></div>";
     const si = +shapeSel.split(":")[1], G = window.MAP_GEO[f], base = G.shops[si].k, ov = SHAPE_OV[f] || {}, cur = si in ov ? ov[si] : base;
-    return "<div class='panel' style='margin-top:12px'><h3 style='margin-top:0'>Shape " + si + " on " + f + "</h3><div class='muted'>Now: <b>" + esc(cur || "empty") + "</b>" + (si in ov ? " (changed by staff; from the board: " + esc(base || "empty") + ")" : "") + "</div>" +
+    return "<div class='panel mt-3'><h3 class='mt-0'>Shape " + si + " on " + f + "</h3><div class='muted'>Now: <b>" + esc(cur || "empty") + "</b>" + (si in ov ? " (changed by staff; from the board: " + esc(base || "empty") + ")" : "") + "</div>" +
       "<label for='shst'>Store</label><input type='text' id='shst' list='stores6' value='" + esc(cur || "") + "' placeholder='Start typing a store name'>" +
       "<div class='acts'><button class='btn sm' data-act='shapesave'>Save</button><button class='btn alt sm' data-act='shapeempty'>Make empty</button>" + (si in ov ? "<button class='btn alt sm' data-act='shapereset'>Back to the board</button>" : "") + "</div></div>";
   };
@@ -63,7 +63,7 @@
     const w = sc.querySelector(".mapwrap"); if (!w) return;
     nz = Math.max(1, Math.min(4, nz)); const r = sc.getBoundingClientRect(), ow = w.offsetWidth;
     const px = sc.scrollLeft + (cx - r.left), py = sc.scrollTop + (cy - r.top);
-    w.style.width = nz * 100 + "%"; mapOpt.z = nz;
+    w.classList.add("w-value"); w.style.setProperty("--value", nz * 100 + "%"); mapOpt.z = nz;
     const k = w.offsetWidth / ow; sc.scrollLeft = px * k - (cx - r.left); sc.scrollTop = py * k - (cy - r.top);
   }
   let pinch = null;
@@ -86,7 +86,7 @@
   window.tenantStorePanel = function () {
     if (role !== "tenant" || !profile || !profile.store) return "";
     const i = INFO[profile.store] || {}, x = STORE_OBJ.find(o => o.key === profile.store);
-    return "<div class='panel' style='margin-bottom:20px'><h2>Your store page</h2><div class='muted'>Visitors see this on your store page and the map. Leave a box empty to use the mall's default text.</div>" +
+    return "<div class='panel mb-4'><h2>Your store page</h2><div class='muted'>Visitors see this on your store page and the map. Leave a box empty to use the mall's default text.</div>" +
       "<label for='tsd'>Description (English)</label><textarea id='tsd' rows='3' maxlength='600'>" + esc(i.description || "") + "</textarea>" +
       "<label for='tsi'>Description (Bahasa Indonesia)</label><textarea id='tsi' rows='3' maxlength='600'>" + esc(i.description_id || "") + "</textarea>" +
       "<label for='tsh'>Opening hours</label><input type='text' id='tsh' maxlength='120' placeholder='10:00-22:00; Sat-Sun 10:00-23:00' value='" + esc(i.hours || "") + "'>" +
@@ -118,8 +118,8 @@
     const hrs = []; for (let h = 8; h <= 22; h++) hrs.push(h);
     const peak = rows.slice().sort((a, b) => b.full_pct - a.full_pct)[0];
     const day = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"][dow];
-    return "<div class='panel' style='margin-top:18px'><h3>Usually busy on " + day + "s</h3><div class='muted'>How full the car park usually is, from the last 8 weeks." + (peak ? " Busiest around " + peak.hour + ":00." : "") + "</div><div class='chart busy'>" +
-      hrs.map(h => "<div" + (h === hr ? " class='now'" : "") + "><span>" + (by[h] != null ? by[h] + "%" : "") + "</span><i style='height:" + Math.max(2, by[h] || 0) + "%'></i>" + (h % 2 === 0 ? h : "") + "</div>").join("") + "</div></div>";
+    return "<div class='panel mt-3'><h3>Usually busy on " + day + "s</h3><div class='muted'>How full the car park usually is, from the last 8 weeks." + (peak ? " Busiest around " + peak.hour + ":00." : "") + "</div><div class='chart busy'>" +
+      hrs.map(h => "<div" + (h === hr ? " class='now'" : "") + "><span>" + (by[h] != null ? by[h] + "%" : "") + "</span><i class='h-value' style='--value:" + Math.max(2, by[h] || 0) + "%'></i>" + (h % 2 === 0 ? h : "") + "</div>").join("") + "</div></div>";
   };
 
   /* ---------- Feedback ---------- */
@@ -181,14 +181,14 @@
     const perDay = days.map(d => S.filter(r => r.day === d).reduce((s, r) => s + r.n, 0)), pages = {};
     S.forEach(r => pages[r.page] = (pages[r.page] || 0) + r.n);
     const pmax = Math.max(1, ...Object.values(pages)), dmax = Math.max(1, ...perDay), wk = perDay.slice(-7).reduce((a, b) => a + b, 0);
-    return "<div class='panel' style='margin-bottom:20px'><h2>Feedback & stats</h2><div class='stat'><div><b>" + avgR + "</b>Average rating (" + F.length + ")</div><div><b>" + wk + "</b>Page views, last 7 days</div><div><b>" + E.length + "</b>Errors reported</div></div>" +
-      "<h3>Page views per day</h3><div class='chart'>" + perDay.map((v, i) => "<div><span>" + (v || "") + "</span><i style='height:" + Math.max(2, Math.round(v / dmax * 100)) + "%'></i>" + (i % 2 ? "" : days[i].slice(8)) + "</div>").join("") + "</div>" +
-      "<h3 style='margin-top:18px'>Most used pages (30 days)</h3>" + (Object.keys(pages).length ? Object.entries(pages).sort((a, b) => b[1] - a[1]).map(([k, v]) => "<div class='hb'><span>" + esc(k) + "</span><span class='b' style='width:" + Math.round(v / pmax * 100) + "%'></span><b>" + v + "</b></div>").join("") : "<div class='muted'>No visits counted yet.</div>") +
-      "<h3 style='margin-top:18px'>Latest feedback</h3>" + (F.length ? F.slice(0, 30).map(f => "<div class='cm'><span class='stars' style='font-size:15px'>" + "&#9733;".repeat(f.rating) + "</span> <span class='muted'>" + esc(ago(f.created_at)) + " &middot; " + esc(f.page || "") + "</span>" + (f.message ? "<div>" + esc(f.message) + "</div>" : "") + "</div>").join("") : "<div class='muted'>No feedback yet. Visitors can send it from the link at the bottom of every page.</div>") +
-      "<h3 style='margin-top:18px'>Errors visitors hit</h3>" + (E.length ? E.slice(0, 20).map(x => "<div class='cm'><b>" + esc(x.message) + "</b><div class='muted'>" + esc(ago(x.created_at)) + " &middot; " + esc(x.page || "") + " &middot; " + esc(x.source || "") + "</div></div>").join("") + "<div class='acts'><button class='btn alt sm' data-act='errclear'>Clear errors</button></div>" : "<div class='muted'>No errors reported.</div>") +
+    return "<div class='panel mb-4'><h2>Feedback & stats</h2><div class='stat'><div><b>" + avgR + "</b>Average rating (" + F.length + ")</div><div><b>" + wk + "</b>Page views, last 7 days</div><div><b>" + E.length + "</b>Errors reported</div></div>" +
+      "<h3>Page views per day</h3><div class='chart'>" + perDay.map((v, i) => "<div><span>" + (v || "") + "</span><i class='h-value' style='--value:" + Math.max(2, Math.round(v / dmax * 100)) + "%'></i>" + (i % 2 ? "" : days[i].slice(8)) + "</div>").join("") + "</div>" +
+      "<h3 class='mt-3'>Most used pages (30 days)</h3>" + (Object.keys(pages).length ? Object.entries(pages).sort((a, b) => b[1] - a[1]).map(([k, v]) => "<div class='hb'><span>" + esc(k) + "</span><span class='b w-value' style='--value:" + Math.round(v / pmax * 100) + "%'></span><b>" + v + "</b></div>").join("") : "<div class='muted'>No visits counted yet.</div>") +
+      "<h3 class='mt-3'>Latest feedback</h3>" + (F.length ? F.slice(0, 30).map(f => "<div class='cm'><span class='stars fs-md'>" + "&#9733;".repeat(f.rating) + "</span> <span class='muted'>" + esc(ago(f.created_at)) + " &middot; " + esc(f.page || "") + "</span>" + (f.message ? "<div>" + esc(f.message) + "</div>" : "") + "</div>").join("") : "<div class='muted'>No feedback yet. Visitors can send it from the link at the bottom of every page.</div>") +
+      "<h3 class='mt-3'>Errors visitors hit</h3>" + (E.length ? E.slice(0, 20).map(x => "<div class='cm'><b>" + esc(x.message) + "</b><div class='muted'>" + esc(ago(x.created_at)) + " &middot; " + esc(x.page || "") + " &middot; " + esc(x.source || "") + "</div></div>").join("") + "<div class='acts'><button class='btn alt sm' data-act='errclear'>Clear errors</button></div>" : "<div class='muted'>No errors reported.</div>") +
       reportsBox() + "</div>";
   }
-  const reportsBox = () => "<h3 style='margin-top:18px'>Reports and alerts</h3><div class='acts'><button class='btn sm' data-act='monthcsv'>Download monthly report (CSV)</button>" +
+  const reportsBox = () => "<h3 class='mt-3'>Reports and alerts</h3><div class='acts'><button class='btn sm' data-act='monthcsv'>Download monthly report (CSV)</button>" +
     ("Notification" in window && Notification.permission !== "granted" ? "<button class='btn alt sm' data-act='odalert'>Alert me about overdue jobs</button>" : "") + "</div>" +
     ("Notification" in window && Notification.permission === "granted" ? "<div class='muted'>Desktop alerts for overdue jobs are on while the admin panel is open.</div>" : "");
   let qrReady = !!window.qrcode;
@@ -279,7 +279,7 @@
     if (!paCan()) return "";
     const m = paMode(), b = (act, mm, t, alt) => "<button class='btn " + (alt ? "alt " : "") + "sm' data-act='" + act + "'" + (mm ? " data-m='" + mm + "'" : "") + ">" + t + "</button>";
     const txt = m === "saved" ? "On for offers from the stores you saved." : m === "all" ? "On for every offer and event." : "Get a notification when there is a new offer or event. You can turn it off any time.";
-    return "<div class='panel' style='margin-top:18px'><h3 style='margin:0 0 4px'>Offer alerts</h3><div class='muted'>" + txt + "</div><div class='acts'>" +
+    return "<div class='panel mt-3'><h3 class='m-0 mb-1'>Offer alerts</h3><div class='muted'>" + txt + "</div><div class='acts'>" +
       (m !== "all" ? b("promoon", "all", m ? "Switch to every offer" : "Every offer", !!m) : "") +
       (m !== "saved" && hasSaved ? b("promoon", "saved", "Only my saved stores", true) : "") +
       (m ? b("promooff", "", "Turn off", true) : "") + "</div></div>";
@@ -355,17 +355,7 @@
     if (view === "map") { const el = document.getElementById("mapbody"); if (el && mapOpt.z > 1) centerMap(el); }
   };
 
-  /* ---------- Styles for the features above ---------- */
-  const css = document.createElement("style");
-  css.textContent = ".updbar{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:40;display:flex;align-items:center;gap:10px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-left:5px solid var(--brand);border-radius:14px;padding:8px 10px 8px 14px;box-shadow:0 6px 24px rgba(0,0,0,.2);font-weight:700;font-size:14px;max-width:calc(100% - 20px)}" +
-    ".promo{margin-top:8px;padding:8px 12px;border-radius:12px;background:var(--soft);color:var(--ink);font-size:14px}.promo b{color:var(--brand);margin-right:4px}" +
-    ".fbstars{display:flex;gap:6px;margin:12px 0}.fbstars button{font-size:32px;line-height:1;background:none;border:0;color:var(--line);cursor:pointer;padding:2px}.fbstars button.on{color:var(--gold)}" +
-    ".chart.busy>div.now i{background:var(--gold)}.chart.busy>div.now{font-weight:800;color:var(--ink)}" +
-    ".tourcard{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(96px + env(safe-area-inset-bottom,0px));z-index:35;width:min(460px,calc(100% - 24px));background:var(--surface);color:var(--ink);border-radius:18px;padding:14px 16px;box-shadow:0 10px 40px rgba(0,0,0,.3);border-top:5px solid var(--brand)}.tourcard p{margin:6px 0 4px;font-size:15px}" +
-    "@media(min-width:900px){.tourcard{bottom:24px}}" +
-    ".qrgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px;margin-top:14px}.qrcard{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:12px;border:1px solid var(--line);border-radius:14px;background:#fff;color:#221a20}.qrcard svg{width:150px;height:150px}.qrcard span{font-size:12px;color:#6b5f66}" +
-    "@media print{body.printqr>*{display:none!important}body.printqr #app{display:block!important}body.printqr #app>*{display:none!important}body.printqr #app .adbody{display:block!important}body.printqr .adbody>.panel>*:not(#qrsheet){display:none!important}body.printqr .adbody>.panel{box-shadow:none;padding:0}body.printqr .qrgrid{grid-template-columns:repeat(3,1fr)}body.printqr .qrcard{break-inside:avoid}}";
-  document.head.appendChild(css);
+  /* Styles for these features live in index.html with the other component styles. */
 
   loadShapes();
   track();

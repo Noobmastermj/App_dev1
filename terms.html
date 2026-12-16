@@ -6,15 +6,18 @@
 <title>Terms of use | AEON Mall BSD City</title>
 <link rel="icon" href="icon-192.png">
 <style>
-:root{color-scheme:light dark}
-body{margin:0;font:16px/1.6 "Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;background:#f6f2f5;color:#221a20}
-@media(prefers-color-scheme:dark){body{background:#150f14;color:#f4edf1}.card{background:#221a20!important}a{color:#ff7cc3!important}}
-header{background:linear-gradient(120deg,#a3005f,#6e003f);color:#fff;padding:22px 20px}
-header a{color:#fff!important;text-decoration:none;font-weight:800}
-main{max-width:760px;margin:0 auto;padding:20px}
-.card{background:#fff;border-radius:18px;padding:20px 22px;box-shadow:0 2px 14px rgba(60,20,45,.07);margin-bottom:16px}
-h1{margin:6px 0 0;font-size:26px} h2{font-size:18px;margin:18px 0 6px;color:#a3005f}
-a{color:#a3005f} .muted{opacity:.75;font-size:14px}
+:root{color-scheme:light dark;--bg:#FFFFFF;--surface:#FFFFFF;--ink:#141414;--muted:#5C5C5C;--line:#E5E5E5;--brand:#B0007A;--brand-fill:#B0007A;--on-brand:#FFFFFF;--radius:0;--radius-sm:2px;--f-sans:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--fs-sm:.875rem;--fs-md:1rem;--fs-lg:1.25rem;--fs-xl:1.5rem;--space-2:8px;--space-3:16px;--space-4:24px;--space-5:32px}
+@media(prefers-color-scheme:dark){:root{--bg:#111111;--surface:#181818;--ink:#F2F2F2;--muted:#A3A3A3;--line:#2E2E2E;--brand:#E27BA9}}
+@font-face{font-family:"Plus Jakarta Sans";src:url(fonts/plus-jakarta-sans.woff2) format("woff2");font-weight:200 800;font-display:swap}
+body{margin:0;font:400 var(--fs-md)/1.6 var(--f-sans);background:var(--bg);color:var(--ink)}
+a{color:var(--brand)}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+header{background:var(--bg);color:var(--ink);padding:var(--space-4) var(--space-3);border-bottom:1px solid var(--line)}
+header a{color:var(--ink);text-decoration:none;font-weight:700;display:inline-flex;align-items:center;min-height:44px}
+main{max-width:760px;margin:0 auto;padding:var(--space-4) var(--space-3)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:var(--space-4);margin-bottom:var(--space-3)}
+h1{margin:var(--space-2) 0 0;font-size:var(--fs-xl);letter-spacing:-.02em} h2{font-size:var(--fs-lg);margin:var(--space-4) 0 var(--space-2);color:var(--ink);letter-spacing:-.01em}
+.muted{color:var(--muted);font-size:var(--fs-sm)}
 </style>
 </head>
 <body>

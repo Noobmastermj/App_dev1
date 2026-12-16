@@ -7,10 +7,16 @@
 <title>Page not found | AEON Mall BSD City</title>
 <meta http-equiv="refresh" content="4; url=/App_dev1/">
 <style>
-body{margin:0;min-height:100vh;display:grid;place-items:center;font:16px/1.5 Inter,system-ui,sans-serif;background:#faf6ef;color:#2a1a20}
-main{max-width:420px;padding:28px;text-align:center}
-h1{color:#8f1650;font-size:26px;margin:0 0 8px}
-a{display:inline-block;margin-top:14px;background:#8f1650;color:#fff;padding:12px 20px;border-radius:14px;text-decoration:none;font-weight:700}
+:root{color-scheme:light dark;--bg:#FFFFFF;--surface:#FFFFFF;--ink:#141414;--muted:#5C5C5C;--line:#E5E5E5;--brand:#B0007A;--brand-fill:#B0007A;--on-brand:#FFFFFF;--radius:0;--radius-sm:2px;--f-sans:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--fs-sm:.875rem;--fs-md:1rem;--fs-lg:1.25rem;--fs-xl:1.5rem;--space-2:8px;--space-3:16px;--space-4:24px;--space-5:32px}
+@media(prefers-color-scheme:dark){:root{--bg:#111111;--surface:#181818;--ink:#F2F2F2;--muted:#A3A3A3;--line:#2E2E2E;--brand:#E27BA9}}
+@font-face{font-family:"Plus Jakarta Sans";src:url(/App_dev1/fonts/plus-jakarta-sans.woff2) format("woff2");font-weight:200 800;font-display:swap}
+body{margin:0;font:400 var(--fs-md)/1.6 var(--f-sans);background:var(--bg);color:var(--ink)}
+a{color:var(--brand)}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+body{min-height:100vh;display:grid;place-items:center}
+main{max-width:420px;padding:var(--space-5) var(--space-3);text-align:left}
+h1{color:var(--ink);font-size:var(--fs-xl);margin:0 0 var(--space-2);letter-spacing:-.02em}
+a{display:inline-flex;align-items:center;min-height:44px;margin-top:var(--space-3);background:var(--brand-fill);color:var(--on-brand);padding:0 var(--space-4);border-radius:var(--radius-sm);text-decoration:none;font-weight:600}
 </style>
 </head>
 <body>
