@@ -235,6 +235,87 @@
     applyLang(); const n = d.querySelector("[data-act=tournext]"); if (n) n.focus();
   }
 
+  /* ---------- Offer alerts (push): visitors opt in, admins send ---------- */
+  const PA_KEY = "aeon_promo_push", PA_SQL = "Offer alerts need supabase/sql/06_promo_push.sql. Run it in Supabase first.";
+  const paMode = () => lsGet(PA_KEY, "");
+  const paCan = () => typeof canPush === "function" && canPush() && !!sb;
+  async function paSub() {
+    const reg = await navigator.serviceWorker.ready; let sub = await reg.pushManager.getSubscription();
+    if (!sub) {
+      try { sub = await reg.pushManager.subscribe({userVisibleOnly: true, applicationServerKey: b64(VAPID_PUBLIC)}); }
+      catch (e) { const old = await reg.pushManager.getSubscription(); if (!old) throw e; await old.unsubscribe(); sub = await reg.pushManager.subscribe({userVisibleOnly: true, applicationServerKey: b64(VAPID_PUBLIC)}); }
+    }
+    return sub;
+  }
+  async function paSave(mode, quiet) {
+    const j = (await paSub()).toJSON();
+    const {error} = await sb.rpc("save_promo_push", {p_endpoint: j.endpoint, p_p256dh: j.keys.p256dh, p_auth: j.keys.auth, p_mode: mode, p_stores: FAV.slice(0, 300), p_lang: LANG});
+    if (error) throw needSql(error) ? new Error(PA_SQL) : error;
+    lsSet(PA_KEY, mode);
+    if (!quiet) toast(mode === "saved" ? "Alerts are on for your saved stores" : "Offer alerts are on");
+  }
+  async function promoOn(mode) {
+    if (!paCan()) { toast("Alerts are not available on this device."); return; }
+    try {
+      const perm = await Notification.requestPermission();
+      if (perm !== "granted") { toast("Alerts are blocked in your browser settings."); return; }
+      await paSave(mode, false); render();
+    } catch (e) { toast("Could not turn on alerts: " + (e.message || e)); }
+  }
+  async function promoOff() {
+    try {
+      const reg = await navigator.serviceWorker.ready, sub = await reg.pushManager.getSubscription();
+      if (sub) { await sb.rpc("remove_promo_push", {p_endpoint: sub.endpoint}); if (!TICKET_PUSH) await sub.unsubscribe(); }
+      lsSet(PA_KEY, ""); toast("Offer alerts are off"); render();
+    } catch (e) { toast("Could not turn off alerts."); }
+  }
+  let paTimer = null;
+  window.promoSyncFav = () => {
+    if (paMode() !== "saved" || !paCan() || Notification.permission !== "granted") return;
+    clearTimeout(paTimer); paTimer = setTimeout(() => paSave("saved", true).catch(() => {}), 1500);
+  };
+  window.promoAlertBtn = () => paCan() && !paMode() ? "<div class='acts'><button class='btn alt sm' data-act='promoon' data-m='all'>Get offer alerts</button></div>" : "";
+  window.promoAlertPanel = hasSaved => {
+    if (!paCan()) return "";
+    const m = paMode(), b = (act, mm, t, alt) => "<button class='btn " + (alt ? "alt " : "") + "sm' data-act='" + act + "'" + (mm ? " data-m='" + mm + "'" : "") + ">" + t + "</button>";
+    const txt = m === "saved" ? "On for offers from the stores you saved." : m === "all" ? "On for every offer and event." : "Get a notification when there is a new offer or event. You can turn it off any time.";
+    return "<div class='panel' style='margin-top:18px'><h3 style='margin:0 0 4px'>Offer alerts</h3><div class='muted'>" + txt + "</div><div class='acts'>" +
+      (m !== "all" ? b("promoon", "all", m ? "Switch to every offer" : "Every offer", !!m) : "") +
+      (m !== "saved" && hasSaved ? b("promoon", "saved", "Only my saved stores", true) : "") +
+      (m ? b("promooff", "", "Turn off", true) : "") + "</div></div>";
+  };
+  let paCount = null, paCountAt = 0;
+  window.pushCountLine = () => {
+    if (role !== "admin" || !paCan()) return "";
+    if (Date.now() - paCountAt > 60000) {
+      paCountAt = Date.now();
+      sb.rpc("promo_push_count").then(({data, error}) => { paCount = error ? (needSql(error) ? "sql" : null) : data; if (view === "account" && adTab === "ad-notices") render(); });
+    }
+    if (paCount === "sql") return "<div class='muted'>" + PA_SQL + "</div>";
+    return paCount ? "<div class='muted'>" + (paCount.all + paCount.saved) + " visitors have offer alerts on (" + paCount.saved + " only for stores they saved).</div>" : "";
+  };
+  window.pushNoticeBtn = n => {
+    if (role !== "admin" || !paCan() || n.status === "rejected" || (n.expires_at && new Date(n.expires_at) < new Date())) return "";
+    if (n.pushed_at) return "<span class='badge s-ok'>Alert sent" + (n.pushed_count != null ? " to " + n.pushed_count : "") + "</span> ";
+    return "<button class='btn alt sm' data-act='pushnotice' data-id='" + esc(String(n.id)) + "'>Send push alert</button> ";
+  };
+  async function pushNotice(id, btn) {
+    if (!ask("Send this as a push alert to everyone who turned on offer alerts? It can only be sent once.")) return;
+    if (btn) { btn.disabled = true; btn.textContent = "Sending..."; }
+    try {
+      const {data, error} = await sb.functions.invoke("send-push", {body: {notice_id: id, site: siteUrl()}});
+      if (error) {
+        let msg = error.message; try { const j = await error.context.json(); if (j && j.error) msg = j.error; } catch (x) {}
+        if (/promo_push_targets|does not exist|schema cache/i.test(msg)) msg = PA_SQL;
+        else if (/Failed to send|not found|404/i.test(msg)) msg = "The send-push Edge Function is not deployed yet.";
+        throw new Error(msg);
+      }
+      toast(data.total ? "Sent to " + data.sent + " of " + data.total : "Nobody has turned on offer alerts yet. You can send it later.");
+      paCountAt = 0; await reload(); render();
+    } catch (e) { toast("Could not send: " + (e.message || e)); if (btn) { btn.disabled = false; btn.textContent = "Send push alert"; } }
+  }
+  let paHash = location.hash === "#whatson";
+
   /* ---------- Clicks ---------- */
   document.addEventListener("click", async e => {
     const b = e.target.closest && e.target.closest("[data-act]"); if (!b) return; const a = b.dataset.act;
@@ -259,6 +340,9 @@
     else if (a === "monthcsv") monthlyCsv();
     else if (a === "odalert") { try { await Notification.requestPermission(); } catch (x) {} render(); }
     else if (a === "errclear") { const {error} = await sb.from("client_errors").delete().gte("id", 0); if (error) toast("Failed: " + error.message); else { XD.er = []; render(); toast("Errors cleared"); } }
+    else if (a === "promoon") promoOn(b.dataset.m === "saved" ? "saved" : "all");
+    else if (a === "promooff") promoOff();
+    else if (a === "pushnotice") pushNotice(b.dataset.id, b);
     else if (a === "qrprint") { document.body.classList.add("printqr"); window.print(); setTimeout(() => document.body.classList.remove("printqr"), 500); }
   });
   document.addEventListener("keydown", e => { if (e.key === "Escape") { closeSheet(); if (tourStep >= 0) { tourStep = -1; showTour(); } } });
@@ -267,6 +351,7 @@
   window.afterRender = function () {
     track();
     if (view !== "account") { XD.fb = null; }
+    if (paHash && view === "home") { const w = document.getElementById("whatson"); if (w) { paHash = false; setTimeout(() => w.scrollIntoView({behavior: "smooth", block: "start"}), 300); } }
     if (view === "map") { const el = document.getElementById("mapbody"); if (el && mapOpt.z > 1) centerMap(el); }
   };
 

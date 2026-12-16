@@ -661,7 +661,8 @@ a.ncard{text-decoration:none;color:#fff}a.ncard.event{color:#2a1a00}
 const SB_URL = "https://smgxmflhgdrubmyufxft.supabase.co";
 const SB_KEY = "sb_publishable_ADxUBk5XdjwSgicntwWFgg_BJIcNwsh";
 
-const VAPID_PUBLIC = ""; /* paste your VAPID public key here to turn on push alerts, see the README */
+const VAPID_PUBLIC = "BBHgRo8jWWu-lL09qXkEJQlqT5wv51fcyDjL7fETC0FhDITWJG4reE7TAVgV7w5giaKouWtBvT3sslriN74To-A"; /* public half of the VAPID key; the private half is the VAPID_KEYS secret of the send-push Edge Function */
+const TICKET_PUSH = false; /* report-update alerts need a sender that is not set up yet; offer alerts (js/extras.js) work without it */
 const ok = /^https:\/\//.test(SB_URL) && SB_KEY.length > 20;
 const sb = ok && typeof supabase !== "undefined" ? supabase.createClient(SB_URL, SB_KEY) : null;
 const GT_FAC = ["Toilet or cleanliness","Escalator or elevator","Spill or safety","Air conditioning","Electrical","Plumbing","Lighting","Other facility problem"];
@@ -795,7 +796,7 @@ function ncardHtml(n) {
   return "<" + tag + " class='ncard " + esc(n.kind) + (img ? " hasimg" : "") + "'" + (link ? " href='" + esc(link) + "' target='_blank' rel='noopener'" : "") + (img ? " style=\"--nimg:url(" + cssUrl(img) + ")\"" : "") + "><span class='kind'>" + KIND[n.kind] + "</span><h4 class='serif'>" + esc(n.title) + "</h4>" + (n.body ? "<div class='nb'>" + esc(n.body) + "</div>" : "") +
     "<div class='nd'>" + (n.expires_at ? "Until " + new Date(n.expires_at).toLocaleDateString() : "Posted " + ago(n.created_at)) + (link ? " <span class='ngo'>Learn more &rsaquo;</span>" : "") + "</div></" + tag + ">";
 }
-const noticesBox = N => N.length ? "<div class='sec rvl' id='whatson'><div class='eyebrow'>What's on<span class='jp'>お知らせ</span></div><h3 class='serif sech'>Notices and events</h3>" + carousel(N.map(ncardHtml).join("")) + "</div>" : "";
+const noticesBox = N => N.length ? "<div class='sec rvl' id='whatson'><div class='eyebrow'>What's on<span class='jp'>お知らせ</span></div><h3 class='serif sech'>Notices and events</h3>" + carousel(N.map(ncardHtml).join("")) + ext("promoAlertBtn") + "</div>" : "";
 const photoHtml = t => t.photo_url ? "<a href='" + esc(t.photo_url) + "' target='_blank' rel='noopener'><img class='ph' loading='lazy' alt='Attached photo' src='" + esc(t.photo_url) + "'></a>" : "";
 function notesBlock(t, extra) {
   extra = extra || "";
@@ -817,7 +818,8 @@ function myCard0(t, MC) {
     (!pend && !rej && t.kind === "fac" ? "<div class='muted'>Technician: " + (t.technician ? esc(t.technician) : "not assigned yet") + "</div>" : "") + ratingAndAlerts(t, pend, rej) +
     cm.map(c => "<div class='cm'><b>" + esc(c.author_label) + "</b> <span class='muted'>" + ago(c.created_at) + "</span><div>" + esc(c.body) + "</div></div>").join("") + "</div>";
 }
-const pushOK = () => !!VAPID_PUBLIC && "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
+const canPush = () => !!VAPID_PUBLIC && "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
+const pushOK = () => TICKET_PUSH && canPush();
 const alertsBtn = () => pushOK() ? "<button class='btn alt sm' data-act='pushon'>Alerts</button>" : "";
 function b64(s) { const p = "=".repeat((4 - s.length % 4) % 4), r = atob((s + p).replace(/-/g, "+").replace(/_/g, "/")); return Uint8Array.from([...r].map(c => c.charCodeAt(0))); }
 async function enablePush(code) {
@@ -1260,7 +1262,7 @@ document.addEventListener("input", e => { if (e.target.id === "smq") { SM.q = e.
 Object.assign(ID, {"Manage stores": "Kelola toko", "Change the floor of a store, or delete one that has closed. Deleted stores disappear for everyone and can be restored here.": "Ubah lantai toko, atau hapus toko yang sudah tutup. Toko yang dihapus hilang untuk semua orang dan dapat dipulihkan di sini.", "Deleted stores": "Toko yang dihapus", "Restore": "Pulihkan", "Reset floor": "Atur ulang lantai", "Floor changed": "Lantai diubah", "Not listed": "Tidak tercantum", "Floor": "Lantai", "Store floor updated": "Lantai toko diperbarui", "Store deleted": "Toko dihapus", "Store restored": "Toko dipulihkan", "Delete this store from the directory? You can restore it later.": "Hapus toko ini dari direktori? Anda dapat memulihkannya nanti."});
 /* ---------- Occasions, favourites, sharing, floor map, voice ---------- */
 let FAV = []; try { FAV = JSON.parse(localStorage.getItem("aeon_fav") || "[]"); } catch (e) {}
-const saveFav = () => { try { localStorage.setItem("aeon_fav", JSON.stringify(FAV)); } catch (e) {} };
+const saveFav = () => { try { localStorage.setItem("aeon_fav", JSON.stringify(FAV)); } catch (e) {} ext("promoSyncFav"); };
 const isFav = x => FAV.includes(x.key);
 const HEART = on => "<svg viewBox='0 0 24 24' class='hsvg'><path d='M12 20.5s-7.5-4.6-9.2-9.3A5 5 0 0 1 12 6.8a5 5 0 0 1 9.2 4.4C19.5 15.9 12 20.5 12 20.5z' fill='" + (on ? "currentColor" : "none") + "'/></svg>";
 const heart = x => "<span class='heart" + (isFav(x) ? " on" : "") + "' role='button' tabindex='0' data-act='fav' data-i='" + x.i + "' aria-label='Save to favourites'>" + HEART(isFav(x)) + "</span>";
@@ -1270,9 +1272,9 @@ const favItems = () => FAV.map(k => STORE_OBJ.find(x => x.key === k)).filter(Boo
 function savedView() {
   const items = favItems(), by = FLOORS.concat(["n/a"]).map(f => ({f, L: items.filter(x => x.floor === f)})).filter(g => g.L.length);
   return "<div style='max-width:760px;margin:0 auto'>" + seg("saved") + "<h2 class='serif'>My visit</h2><div class='muted'>Stores you saved, grouped by floor so you can plan your walk. Tap the heart on any store to save it.</div>" +
-    (items.length ? by.map(g => "<div class='pgh'><span class='badge floor f-" + fcls(g.f) + "'>" + floorTag(g.f) + "</span> <span>" + FLOOR_NAME[g.f] + "</span></div>" + g.L.map(storeRow).join("")).join("") +
+    (items.length ? by.map(g => "<div class='pgh'><span class='badge floor f-" + fcls(g.f) + "'>" + floorTag(g.f) + "</span> <span>" + FLOOR_NAME[g.f] + "</span></div>" + g.L.map(storeRow).join("")).join("") + ext("promoAlertPanel", true) +
       "<div class='acts'><button class='btn sm' data-act='shareplan' data-src='fav'>Share my list</button><button class='btn alt sm' data-act='wa' data-src='fav'>WhatsApp</button><button class='btn alt sm' data-act='clearfav'>Clear list</button></div>"
-      : "<div class='panel empty' style='margin-top:14px'><span class='ticon'>" + HEART(false) + "</span><div>Nothing saved yet. Tap the heart on a store to add it here.</div></div>") + "</div>";
+      : "<div class='panel empty' style='margin-top:14px'><span class='ticon'>" + HEART(false) + "</span><div>Nothing saved yet. Tap the heart on a store to add it here.</div></div>" + ext("promoAlertPanel", false)) + "</div>";
 }
 /* occasions */
 const OCC = [["date", "Date night", "Dinner, a movie and a sweet finish."], ["family", "Family day", "A relaxed meal, play for the kids and treats."], ["quick", "Quick bite", "Something salty and a drink, fast."], ["rainy", "Rainy day", "A movie, coffee and a bookshop browse."], ["friends", "Friends hangout", "Drinks, games and a shared meal."], ["shop", "Shopping spree", "Clothes, shoes and a coffee break."], ["gift", "Gift hunting", "Beauty, watches or jewellery, and a dessert box."]];
@@ -1862,8 +1864,8 @@ function promoQueue() {
     (P.length ? P.map(n => "<div class='note'><div class='row'><span><b>" + esc(n.title) + "</b> <span class='muted'>" + esc(n.store || "") + "</span></span><span class='muted'>" + ago(n.created_at) + "</span></div>" + (n.body ? "<div>" + esc(n.body) + "</div>" : "") + (safeImg(n.image_url) ? "<a href='" + esc(n.image_url) + "' target='_blank' rel='noopener'><img class='ph' loading='lazy' alt='Promotion image' src='" + esc(n.image_url) + "'></a>" : "") + (safeUrl(n.link_url) ? "<div class='muted'>Link: " + esc(n.link_url) + "</div>" : "") + (n.expires_at ? "<div class='muted'>Until " + new Date(n.expires_at).toLocaleDateString() + "</div>" : "") +
       "<div class='acts'><button class='btn sm' data-act='promoapprove' data-id='" + n.id + "'>Approve</button><button class='btn alt sm' data-act='promoreject' data-id='" + n.id + "'>Reject</button></div></div>").join("") : "<div class='muted' style='margin-top:10px'>Nothing waiting.</div>") + "</div>";
 }
-const noticeAdmin = () => promoQueue() + "<div class='panel' style='margin-bottom:20px'><h2>Notice board</h2><div class='muted'>Notices show at the top of the Report tab for every visitor.</div>" +
-  (D.notices.filter(n => n.status !== "pending").length ? D.notices.filter(n => n.status !== "pending").map(n => "<div class='row note' style='align-items:center'><span><span class='badge'>" + KIND[n.kind] + "</span> <b>" + esc(n.title) + "</b>" + (n.image_url ? " <span class='badge'>Image</span>" : "") + (n.link_url ? " <span class='badge'>Link</span>" : "") + (n.expires_at ? " <span class='muted'>until " + new Date(n.expires_at).toLocaleDateString() + "</span>" : "") + "</span><button class='btn alt sm' data-act='delnotice' data-id='" + n.id + "'>Delete</button></div>").join("") : "<div class='muted' style='margin-top:10px'>No notices yet.</div>") +
+const noticeAdmin = () => promoQueue() + "<div class='panel' style='margin-bottom:20px'><h2>Notice board</h2><div class='muted'>Notices show at the top of the Report tab for every visitor.</div>" + ext("pushCountLine") +
+  (D.notices.filter(n => n.status !== "pending").length ? D.notices.filter(n => n.status !== "pending").map(n => "<div class='row note' style='align-items:center'><span><span class='badge'>" + KIND[n.kind] + "</span> <b>" + esc(n.title) + "</b>" + (n.image_url ? " <span class='badge'>Image</span>" : "") + (n.link_url ? " <span class='badge'>Link</span>" : "") + (n.expires_at ? " <span class='muted'>until " + new Date(n.expires_at).toLocaleDateString() + "</span>" : "") + "</span>" + ext("pushNoticeBtn", n) + "<button class='btn alt sm' data-act='delnotice' data-id='" + n.id + "'>Delete</button></div>").join("") : "<div class='muted' style='margin-top:10px'>No notices yet.</div>") +
   "<label for='nt'>Title</label><input type='text' id='nt' maxlength='80' placeholder='For example: Parking P3 closed on Saturday'><label for='nb'>Message (optional)</label><textarea id='nb' maxlength='300' style='min-height:70px'></textarea><label for='nk'>Type</label><select id='nk'><option value='info'>Notice</option><option value='closure'>Closure</option><option value='event'>Event</option></select><label for='nd'>Show for how many days? (empty = until you delete it)</label><input type='number' id='nd' min='1' placeholder='7'><label for='nl'>Link (optional)</label><input type='text' id='nl' placeholder='https://...' inputmode='url'><label for='ni'>Event image (optional)</label><input type='file' id='ni' accept='image/*'><div class='err' id='nerr' role='alert'></div><button class='btn sm' style='margin-top:12px' data-act='addnotice'>Post notice</button></div>";
 const activityPanel = () => "<div class='panel' style='margin-bottom:20px'><h2>Activity log</h2><div class='muted'>Who did what to each report. Written by the database, so it cannot be edited here.</div>" +
   (D.activity.length ? D.activity.slice(0, 40).map(a => "<div class='row note'><span><b>" + esc(a.actor_email || "system") + "</b> " + esc(a.action) + " <b>" + esc(a.ticket_code) + "</b>" + (a.detail ? " <span class='muted'>(" + esc(a.detail) + ")</span>" : "") + "</span><span class='muted'>" + ago(a.created_at) + "</span></div>").join("") : "<div class='muted' style='margin-top:10px'>No activity yet.</div>") + "</div>";
