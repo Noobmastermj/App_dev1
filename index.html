@@ -1013,6 +1013,76 @@ input[type=checkbox],input[type=radio]{accent-color:var(--brand-fill)}
 .noscript{max-width:560px;margin:var(--space-4) auto;padding:var(--space-3);font:var(--fs-md)/var(--lh-body) system-ui,sans-serif}
 .logo .lg-bg{fill:var(--brand-fill)}.logo .lg-fg{fill:var(--on-brand)}.logo .lg-ln{stroke:var(--on-brand)}.logo .lg-tick{stroke:var(--brand-fill)}
 code{overflow-wrap:anywhere;word-break:break-word}
+/* ===== Motion and micro-interactions. Transform and opacity only; arrivals decelerate, exits are quicker; all of it switches off with reduce motion. ===== */
+:root{--dur-fast:120ms;--dur-slow:360ms;--dur-enter:520ms;--ease-out:cubic-bezier(.2,0,0,1);--ease-in:cubic-bezier(.4,0,1,1);--ease-spring:cubic-bezier(.34,1.56,.64,1)}
+@keyframes pkpulse{50%{box-shadow:0 0 0 7px var(--ok-bg)}}
+/* press feedback on everything you tap */
+.btn,.chip,.abnav button,.segx button,.hbtn,.tabs button,.lgbtn,.tfloor,.dcard,.bt,.heart,.mic,.hsearch button{transition:transform var(--dur-fast) var(--ease-out),background-color var(--dur) var(--ease-out),border-color var(--dur) var(--ease-out),color var(--dur) var(--ease-out)}
+.btn:active,.chip:active,.abnav button:active,.segx button:active,.hbtn:active,.lgbtn:active,.dcard:active,.hsearch button:active,.mic:active{transform:scale(.97)}
+.tabs button:active svg{transform:scale(.9)}
+/* the arrow on primary buttons and text links leans forward on hover */
+.btn:not(.alt):not(.gold):not(.sm)::after{display:inline-block;transition:transform var(--dur) var(--ease-out)}
+.btn:hover::after{transform:translateX(3px)}
+.lnk,.sitefoot a{text-decoration-line:underline;text-decoration-color:transparent;text-underline-offset:4px;text-decoration-thickness:1px;transition:text-decoration-color var(--dur) var(--ease-out),color var(--dur) var(--ease-out)}
+.lnk:hover,.sitefoot a:hover{text-decoration-color:currentColor}
+/* cards lift a hair and firm up their edge */
+@media(hover:hover) and (pointer:fine){
+.pcard,.ccard,.dcard,.tile,.ncard,.kpi,.tfloor,.lv,.pkbest{transition:transform var(--dur-slow) var(--ease-out),border-color var(--dur) var(--ease-out),background-color var(--dur) var(--ease-out)}
+.pcard:hover,.ccard:hover,.dcard:hover,.tile:hover,.ncard:hover,.kpi:hover,.tfloor:hover{transform:translateY(-2px);border-color:var(--ink)}
+.bt::before{transition:transform .8s var(--ease-out)}
+.bt:hover::before{transform:scale(1.05)}
+.bt::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity var(--dur-slow) var(--ease-out);background:radial-gradient(420px circle at var(--px,50%) var(--py,50%),rgba(255,255,255,.14),transparent 60%)}
+.bt:hover::after{opacity:1}
+.vmap .sh[data-act] path{transition:opacity var(--dur) var(--ease-out),filter var(--dur) var(--ease-out)}
+.vmap .sh[data-act]:hover path{filter:brightness(.9) saturate(1.15)}
+.pin,.am{transition:transform var(--dur) var(--ease-out)}
+.pin:hover{transform:translate(-50%,-50%) scale(1.15)}}
+/* sliding indicator under the active main tab (position comes from js/motion.js) */
+.tabs.has-ind{position:fixed}
+.tabs.has-ind::after{content:"";position:absolute;left:0;top:0;height:3px;width:calc(var(--ind-w,0px)*.44);transform:translateX(calc(var(--ind-x,0px) + var(--ind-w,0px)*.28));opacity:var(--ind-o,0);background:var(--brand-fill);pointer-events:none;transition:transform var(--dur-slow) var(--ease-out),width var(--dur-slow) var(--ease-out),opacity var(--dur)}
+.tabs.has-ind button[aria-pressed=true]::before{opacity:0}
+.tabs button svg{transition:transform var(--dur-slow) var(--ease-spring)}
+@media(max-width:899px){.tabs button[aria-pressed=true] svg{transform:translateY(-2px)}}
+@media(min-width:900px){.tabs.has-ind{position:static}.tabs.has-ind::after{top:auto;bottom:4px;height:2px;width:calc(var(--ind-w,0px) - 24px);transform:translateX(calc(var(--ind-x,0px) + 12px))}.tabs.has-ind button[aria-pressed=true]::after{transform:scaleX(0)}.tabs.has-ind{position:relative}}
+/* the Directory / Map / Saved switch: the black thumb slides */
+.segx.has-ind{position:relative;isolation:isolate}
+.segx.has-ind::before{content:"";position:absolute;top:0;bottom:0;left:0;width:var(--ind-w,0px);transform:translateX(var(--ind-x,0px));opacity:var(--ind-o,0);background:var(--ink);z-index:-1;transition:transform var(--dur-slow) var(--ease-out),width var(--dur-slow) var(--ease-out)}
+.segx.ind-ready button[aria-pressed=true]{background:transparent}
+.segx button{transition:color var(--dur-slow) var(--ease-out)}
+.ind-now::before,.ind-now::after{transition:none!important}
+/* reading progress: a hairline under the header fills as you scroll */
+@supports (animation-timeline: scroll()){
+header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--brand-fill);transform-origin:0 50%;transform:scaleX(0);animation:readbar linear both;animation-timeline:scroll(root block);pointer-events:none}
+@keyframes readbar{to{transform:scaleX(1)}}
+/* hero: the photo drifts slower than the page and the words ease away as you scroll past */
+.ehero-bg{animation:heroin 1.6s var(--ease) both,herodrift linear both;animation-timeline:auto,view();animation-range:normal,exit 0% exit 100%}
+@keyframes herodrift{to{translate:0 18%}}
+.ehero-in{animation:heroout linear both;animation-timeline:view();animation-range:exit 10% exit 90%}
+@keyframes heroout{to{opacity:.15;translate:0 -48px}}}
+/* hero copy arrives line by line */
+.ehero-main>*,.ehero-spot{animation:rise var(--dur-enter) var(--ease-out) both}
+.ehero-main>*:nth-child(2){animation-delay:60ms}.ehero-main>*:nth-child(3){animation-delay:120ms}.ehero-main>*:nth-child(4){animation-delay:180ms}.ehero-main>*:nth-child(5){animation-delay:240ms}.ehero-main>*:nth-child(6){animation-delay:300ms}.ehero-spot{animation-delay:360ms}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+/* live parking: a level that just changed glows in its state colour and shows the change */
+.lv{position:relative}
+.lv-bump{animation:lvbump 1.4s var(--ease-out)}
+@keyframes lvbump{from{background-color:var(--sbg);border-color:var(--sc)}}
+.lv-delta{position:absolute;top:var(--space-2);right:var(--space-2);font-size:var(--fs-xs);font-weight:var(--fw-bold);padding:2px var(--space-2);border-radius:var(--radius-sm);font-variant-numeric:tabular-nums;animation:deltain 2.6s var(--ease-out) both}
+.lv-delta.up{background:var(--park-plenty-bg);color:var(--park-plenty)}.lv-delta.down{background:var(--park-filling-bg);color:var(--park-filling)}
+@keyframes deltain{0%{opacity:0;transform:translateY(6px)}10%{opacity:1;transform:none}80%{opacity:1}100%{opacity:0}}
+/* favourites */
+.heart.pop{animation:heartpop .45s var(--ease-spring)}
+@keyframes heartpop{40%{transform:scale(1.35)}}
+/* images fade in once loaded */
+img{transition:opacity var(--dur-slow) var(--ease-out)}
+.mjs img[loading=lazy]:not(.ld){opacity:0}
+/* layers that float in: toast, sheets, dropdown */
+.toast{animation:floatin var(--dur-slow) var(--ease-out)}
+.sheet-card,#sdd,.menu-list,.chatpanel{animation:floatin var(--dur-slow) var(--ease-out)}
+@keyframes floatin{from{opacity:0;translate:0 12px}}
+.sheet{animation:fadein var(--dur) var(--ease-out)}
+@keyframes fadein{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.lv-delta{animation:none}.mjs img[loading=lazy]:not(.ld){opacity:1}.ehero-bg,.ehero-in{animation:none;translate:none}header::after{display:none}}
 /* touch targets: at least 44px wherever touch is likely */
 @media(max-width:899px),(pointer:coarse){.btn.sm,.chip,.chip.big,.abnav button,.segx button,.hbtn,.hchips button,.lgbtn,.tfloor,.tfloor.mez,.lnk,.linkbtn{min-height:var(--tap)}.lnk,.linkbtn{display:inline-flex;align-items:center}.hbtn,.heart,.mic,.carr,.sdots button{min-width:var(--tap);min-height:var(--tap)}.crumbs button{min-height:var(--tap)}.chip{min-width:var(--tap)}.sitefoot a,.sitefoot button{display:inline-flex;align-items:center;min-height:var(--tap)}}
 iframe:focus{outline:var(--focus-ring);outline-offset:var(--focus-offset)}
@@ -2751,6 +2821,7 @@ if ("serviceWorker" in navigator) addEventListener("load", () => { const had = !
 
 </script>
 <script src="js/extras.js" defer></script>
+<script src="js/motion.js" defer></script>
 <button id="chatfab" class="chatfab" data-act="chat" aria-label="Chat with us"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.7 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h7M8.5 14h4"/></svg></button>
 <div id="chatpanel" class="chatpanel hidden" role="dialog" aria-modal="true" aria-label="Assistant"><div class="chathead"><b>Assistant</b><button class="hbtn" data-act="chatclose" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="chatbody" class="chatbody"></div></div>
 </body>
