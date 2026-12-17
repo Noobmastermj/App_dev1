@@ -1087,6 +1087,13 @@ img{transition:opacity var(--dur-slow) var(--ease-out)}
 @media(max-width:899px),(pointer:coarse){.btn.sm,.chip,.chip.big,.abnav button,.segx button,.hbtn,.hchips button,.lgbtn,.tfloor,.tfloor.mez,.lnk,.linkbtn{min-height:var(--tap)}.lnk,.linkbtn{display:inline-flex;align-items:center}.hbtn,.heart,.mic,.carr,.sdots button{min-width:var(--tap);min-height:var(--tap)}.crumbs button{min-height:var(--tap)}.chip{min-width:var(--tap)}.sitefoot a,.sitefoot button{display:inline-flex;align-items:center;min-height:var(--tap)}}
 iframe:focus{outline:var(--focus-ring);outline-offset:var(--focus-offset)}
 /* route on the map: white casing, brand line that draws itself from start to shop, small pins that leave shop names readable */
+.vmap path.mc-aeon.zoned{fill:color-mix(in srgb,var(--map-anchor) 40%,var(--map-bg))}
+.vmap .sh.on path.zoned{fill:color-mix(in srgb,var(--brand) 55%,var(--map-bg))!important}
+.vmap .zones{pointer-events:none}
+.vmap .zn{stroke:var(--map-bg);stroke-width:1.2;stroke-linejoin:round}
+.vmap .zn.zx{opacity:.55}
+.vmap .zn.dim{opacity:.22}.vmap .zn.dim+text{opacity:.3}
+.vmap text.za{letter-spacing:.12em;font-weight:800}
 /* ---------- Premium mall motion: image wipes, masked headings, auto-hiding header, carousel progress ---------- */
 header{transition:transform var(--dur-slow) var(--ease-out),box-shadow .3s}
 header.hdr-hide{transform:translateY(-100%)}
@@ -1858,22 +1865,29 @@ function fitLabel(n, w, h) {
 function vecMap(f, sel, cat) {
   if (!window.MAP_GEO && GEO_FLOORS.includes(f)) { loadGeo(); return "<div class='sk ar-value' style='--value:" + (AR[f] || 1.4) + "'></div>"; }
   const G = (window.MAP_GEO || {})[f]; if (!G) return "";
-  const OV = SHAPE_OV[f] || {};
+  const OV = SHAPE_OV[f] || {}, MZ = window.MAP_ZONES || {}, Z = (MZ.zones || {})[f], isAeon = o => Z && o && /^AEON BSD CITY/.test(o.name);
   const byKey = {}; STORE_OBJ.forEach(o => { if (o.floor === f && o.floor === o.base) byKey[o.key] = o; });
   const sh = G.shops.map((s0, si) => {
     const s = si in OV ? Object.assign({}, s0, {k: OV[si] || "", L: 1}) : s0;
     const o = s.k && byKey[s.k], on = o && sel === s.k, dim = cat && o && o.cat !== cat && !on;
     let t = "";
-    if (o && s.L) { const nm = shortName(o.name), L = fitLabel(nm, s.s[0], s.s[1]);
+    if (o && s.L && !isAeon(o)) { const nm = shortName(o.name), L = fitLabel(nm, s.s[0], s.s[1]);
       if (L.fs >= 4.6) t = "<text class='" + (on ? "on" : "") + "' x='" + s.c[0] + "' y='" + s.c[1] + "' font-size='" + L.fs.toFixed(1) + "'>" + (L.lines.length > 1 ? L.lines.map((l, i) => "<tspan x='" + s.c[0] + "' dy='" + (i ? 1.15 : -.575) + "em'>" + esc(l) + "</tspan>").join("") : esc(nm)) + "</text>";
       else { const fi = Math.min(s.s[1] * .5, s.s[0] * .8 / 1.3); if (fi >= 4.6) t = "<text class='" + (on ? "on" : "") + "' x='" + s.c[0] + "' y='" + s.c[1] + "' font-size='" + fi.toFixed(1) + "'>" + esc(initials(o.name)) + "</text>"; } }
     if (mapEdit && role === "admin") return "<g class='sh" + (o ? "" : " u0") + (shapeSel === f + ":" + si ? " on" : "") + "' data-act='shapepick' data-s='" + si + "' role='button' tabindex='0' aria-label='" + esc(o ? o.name : "Empty shape") + "'><path d='" + s.d + "'" + (o ? " class='" + mapCls(o) + "'" : "") + "/></g>" + t;
     return (o ? "<g class='sh" + (on ? " on" : "") + (dim ? " dim" : "") + "' data-act='mappin' data-i='" + o.i + "' role='button' tabindex='0' aria-label='" + esc(o.name) + "'><title>" + esc(o.name) + "</title>" : "<g class='sh u0'>") +
-      "<path d='" + s.d + "'" + (o ? " class='" + mapCls(o) + "'" : "") + "/></g>" + t;
+      "<path d='" + s.d + "'" + (o ? " class='" + mapCls(o) + (isAeon(o) ? " zoned" : "") + "'" : "") + "/></g>" + t;
   }).join("");
+  /* sections inside the AEON store, drawn over its shape: tapping one still selects AEON (they take no pointer events) */
+  const zn = Z ? "<g class='zones' aria-hidden='true'>" + Z.map(([n, c, P]) => {
+    const xs = P.filter((v, i) => !(i % 2)), ys = P.filter((v, i) => i % 2), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+    let t = ""; if (n) { const nm = LANG === "en" ? n : tr(n), L = fitLabel(nm, x1 - x0, y1 - y0), fs = Math.min(L.fs, 13), cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+      if (fs >= 4.6) t = "<text class='zt' x='" + cx + "' y='" + cy + "' font-size='" + fs.toFixed(1) + "'>" + (L.lines.length > 1 ? L.lines.map((l, i) => "<tspan x='" + cx + "' dy='" + (i ? 1.15 : -.575) + "em'>" + esc(l) + "</tspan>").join("") : esc(nm)) + "</text>"; }
+    return "<path class='zn mc-" + c.toLowerCase() + (n ? "" : " zx") + (cat && cat !== c ? " dim" : "") + "' d='M" + P.join(" ") + "Z'/>" + t;
+  }).join("") + (MZ.aeon && MZ.aeon[f] ? "<text class='za' x='" + MZ.aeon[f][0] + "' y='" + MZ.aeon[f][1] + "' font-size='11'>AEON STORE</text>" : "") + "</g>" : "";
   const lab = (G.lab || []).map(([x, y, t, k]) => k === "e" ? "<g class='ent'><rect x='" + (x - t.length * 3.2 - 8) + "' y='" + (y - 8) + "' width='" + (t.length * 6.4 + 16) + "' height='16' rx='8'/><text x='" + x + "' y='" + y + "'>" + esc(t) + "</text></g>"
     : "<g class='pk'><rect x='" + (x - 72) + "' y='" + (y - 9) + "' width='18' height='18' rx='4'/><text class='pl' x='" + (x - 63) + "' y='" + y + "'>P</text><text x='" + (x + 10) + "' y='" + y + "'>" + esc(t) + "</text></g>").join("");
-  return "<svg class='vmap' viewBox='0 0 " + G.w + " " + G.h + "' role='img' aria-label='" + esc((FLOOR_NAME[f] || f) + " floor plan") + "'>" + G.foot.map(d => "<path class='ft' d='" + d + "'/>").join("") + sh + lab + "</svg>";
+  return "<svg class='vmap' viewBox='0 0 " + G.w + " " + G.h + "' role='img' aria-label='" + esc((FLOOR_NAME[f] || f) + " floor plan") + "'>" + G.foot.map(d => "<path class='ft' d='" + d + "'/>").join("") + sh + zn + lab + "</svg>";
 }
 let mapEdit = false, shapeSel = null;
 const mapArt = (f, sel, onerr) => vecMap(f, sel) || "<img class='mapimg' src='" + mapSrc(f) + "' alt='Floor plan' onerror=\"" + onerr + "\">";

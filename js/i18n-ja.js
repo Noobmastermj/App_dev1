@@ -147,3 +147,7 @@ window.RXJA.push([/^(\d+) restaurants, cafes and sweet shops$/, m => "レスト�
 Object.assign(window.JA, {"Could not turn off alerts.": "申し訳ございません。通知をオフにできませんでした。", "Could not be confirmed": "申し訳ございません。確認できませんでした"});
 window.RXJA.unshift([/^Until (.+)$/, m => m[1] + "まで"], [/^Could not turn on alerts: (.*)$/, m => "申し訳ございません。通知をオンにできませんでした：" + m[1]], [/^Could not send: (.*)$/, m => "申し訳ございません。送信できませんでした：" + m[1]]);
 window.RXJA.push([/^Posted (.+)$/, m => { const x = m[1].trim(); let o = window.JA[x]; if (!o) for (const [re, f] of window.RXJA) { const k = x.match(re); if (k) { o = f(k); break; } } return (o || x) + "に掲載"; }]);
+/* Sections inside the AEON store on the floor plan */
+Object.assign(window.JA, {"AEON Supermarket": "イオンスーパーマーケット", "Delicatessen": "デリカテッセン", "Health & Beauty": "ヘルス＆ビューティー", "AEON Bakery": "イオンベーカリー", "Snack & Food": "スナック＆フード", "AEON Bicycle": "イオンバイク",
+  "Ladies Wear": "レディースウェア", "Cosmetics": "化粧品", "Mens Wear": "メンズウェア", "Ladies Shoes": "レディースシューズ", "Travel": "トラベル用品",
+  "Baby Apparel & Goods": "ベビー衣料・用品", "Kids Apparel & Goods": "キッズ衣料・用品", "Kidzoona": "キッズーナ", "Toys & Hobbies": "おもちゃ・ホビー", "Stationery": "文房具", "Home Appliances": "家電"});
