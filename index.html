@@ -1089,7 +1089,7 @@ iframe:focus{outline:var(--focus-ring);outline-offset:var(--focus-offset)}
 /* route on the map: white casing, brand line that draws itself from start to shop, small pins that leave shop names readable */
 .vmap path.mc-aeon.zoned{fill:color-mix(in srgb,var(--map-anchor) 40%,var(--map-bg))}
 .vmap .sh.on path.zoned{fill:color-mix(in srgb,var(--brand) 55%,var(--map-bg))!important}
-.vmap .zones{pointer-events:none}
+.vmap .zones{pointer-events:none}.vmap .zones .zg{pointer-events:auto;cursor:pointer}.vmap .zg:hover .zn{filter:brightness(.94)}.vmap .zg.on .zn{fill:var(--brand)!important;opacity:1}.vmap .zg.on+text.zt{fill:#fff}.vmap .zg:focus-visible{outline:none}.vmap .zg:focus-visible .zn{stroke:var(--ink);stroke-width:2.5}
 .vmap .zn{stroke:var(--map-bg);stroke-width:1.2;stroke-linejoin:round}
 .vmap .zn.zx{opacity:.55}
 .vmap .zn.dim{opacity:.22}.vmap .zn.dim+text{opacity:.3}
@@ -1174,6 +1174,8 @@ if (LANG === "ja") loadJA(() => { if (typeof render === "function") render(); })
 
 function tr(s) { const k = s.trim(); if (!k) return s; const ja = LANG === "ja", DI = ja ? (window.JA || {}) : ID; let o = DI[k]; if (!o) for (const [re, f] of (ja ? (window.RXJA || []) : RX)) { const m = k.match(re); if (m) { o = f(m); break; } } if (!o && !ja) { const v = frag(k); if (v !== k) o = v; } return o ? s.replace(k, o) : s; }
 const PR = {Urgent: "Mendesak", High: "Tinggi", Normal: "Normal"};
+const sn = n => "<span translate='no'>" + esc(zoneName(n)) + "</span>";
+const zoneName = n => { const z = typeof ZONE_OF !== "undefined" && ZONE_OF[n]; if (!z || LANG === "en") return n; const t = tr(z); return /^AEON|^Kidzoona/.test(z) || /AEON|イオン/.test(t) ? t : (LANG === "ja" ? "イオン" : "AEON ") + t; }; /* a store name, shown as is in every language */
 function frag(k) {
   return k.replace(/^at /, "di ").replace(/, priority (Urgent|High|Normal)/, (m, p) => ", prioritas " + PR[p]).replace(/^Guest(?=,| \||$)/, "Tamu").replace(/^Tenant(?=,| \||$)/, "Penyewa")
     .replace(", store: ", ", toko: ").replace(" | Contact: ", " | Kontak: ").replace(" | Technician: ", " | Teknisi: ").replace(/^Reporter contact: /, "Kontak pelapor: ")
@@ -1187,6 +1189,7 @@ function applyLang() {
   const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let n;
   while ((n = w.nextNode())) {
     const p = n.parentNode; if (p && (p.tagName === "SCRIPT" || p.tagName === "STYLE")) continue;
+    if (p && p.closest && p.closest("[translate=no]")) continue; /* store names are proper names: never translate them word by word */
     if (id) { const o = ORIG.has(n) ? ORIG.get(n) : n.data; ORIG.set(n, o); const v = tr(o); if (v !== n.data) n.data = v; }
     else if (ORIG.has(n)) { n.data = ORIG.get(n); ORIG.delete(n); }
   }
@@ -1445,6 +1448,31 @@ const FLOORS = ["GF", "1F", "2F", "3F", "3MF"];
 const FLOOR_NAME = {GF: "Ground floor", "1F": "1st floor", "2F": "2nd floor", "3F": "3rd floor", "3MF": "Mezzanine above 3F", "n/a": "Floor not listed on the website"};
 const EXTRA = new Set(["UNIQLO", "Foot Locker", "Golden Lamian", "Rokurenya", "Dear Butter"]);
 const ALL_STORES = STORE_DATA.map(([name, cat, floor]) => ({name, cat, floor, base: floor, sub: REV[name] || DEFSUB[cat], key: name + (floor === "n/a" ? "" : " (" + floor + ")")}));
+/* Sections inside the AEON store, drawn on the map from MAP_ZONES. Each is a store of its own so it can be searched, saved and routed to. [zone, category, floor, pin x %, pin y %, English, Indonesian, Japanese] */
+const AEON_ZONES = [
+  ["AEON Supermarket", "FOOD", "GF", 21.07, 62.56, "Fresh produce, meat, seafood and Japanese groceries.", "Produk segar, daging, makanan laut dan bahan makanan Jepang.", "イオンスーパーマーケット"],
+  ["Delicatessen", "FOOD", "GF", 32.72, 60.23, "Ready-to-eat bento, sushi, fried food and salads.", "Bento siap santap, sushi, gorengan dan salad.", "デリカテッセン"],
+  ["Health & Beauty", "GOODS", "GF", 20.26, 79.36, "Skincare, toiletries and pharmacy items.", "Perawatan kulit, perlengkapan mandi dan obat-obatan.", "ヘルス＆ビューティー"],
+  ["AEON Bakery", "FOOD", "GF", 35.22, 72.91, "Bread and pastries baked in store every day.", "Roti dan kue yang dipanggang setiap hari di toko.", "イオンベーカリー"],
+  ["Snack & Food", "FOOD", "GF", 33.01, 82.38, "Snacks, sweets and packaged food.", "Camilan, permen dan makanan kemasan.", "スナック＆フード"],
+  ["AEON Bicycle", "GOODS", "GF", 35.44, 47.91, "Bicycles, parts and servicing.", "Sepeda, suku cadang dan servis.", "イオンバイク"],
+  ["Ladies Wear", "FASHION", "1F", 14.07, 55.99, "Women's clothing from AEON's own and partner brands.", "Pakaian wanita dari merek AEON dan mitra.", "レディースウェア"],
+  ["Cosmetics", "GOODS", "1F", 25.97, 55.99, "Makeup and beauty counters.", "Konter riasan dan kecantikan.", "化粧品"],
+  ["Mens Wear", "FASHION", "1F", 14.07, 68.32, "Men's clothing, from basics to office wear.", "Pakaian pria, dari pakaian dasar hingga kantor.", "メンズウェア"],
+  ["Ladies Shoes", "FASHION", "1F", 27.60, 71.58, "Women's shoes and bags.", "Sepatu dan tas wanita.", "レディースシューズ"],
+  ["Travel", "GOODS", "1F", 7.09, 74.65, "Luggage and travel accessories.", "Koper dan aksesori perjalanan.", "トラベル用品"],
+  ["Baby Apparel & Goods", "FASHION", "2F", 13.65, 52.83, "Baby clothes, strollers and nursery items.", "Pakaian bayi, kereta dorong dan perlengkapan bayi.", "ベビー衣料・用品"],
+  ["Kids Apparel & Goods", "FASHION", "2F", 16.35, 63.62, "Children's clothing and school things.", "Pakaian anak dan perlengkapan sekolah.", "キッズ衣料・用品"],
+  ["Kidzoona", "ENTERTAINMENT", "2F", 6.17, 63.88, "AEON's indoor playground for young children.", "Taman bermain dalam ruangan AEON untuk anak-anak.", "キッズーナ"],
+  ["Toys & Hobbies", "GOODS", "2F", 27.84, 63.62, "Toys, games and hobby kits.", "Mainan, permainan dan perlengkapan hobi.", "おもちゃ・ホビー"],
+  ["Stationery", "GOODS", "2F", 14.68, 77.11, "Pens, notebooks and office supplies.", "Pulpen, buku catatan dan perlengkapan kantor.", "文房具"],
+  ["Home Appliances", "GOODS", "2F", 27.34, 81.35, "Kitchen and home electronics.", "Peralatan dapur dan elektronik rumah.", "家電"]
+];
+const ZONE_OF = {}; /* store name -> zone name */
+AEON_ZONES.forEach(([z, cat, f, px, py, en, idd, ja]) => { const name = /^(AEON|Kidzoona)/.test(z) ? z : "AEON " + z; ZONE_OF[name] = z; DESCS[name] = [en, idd];
+  ALL_STORES.push({name, cat, floor: f, base: f, sub: cat === "FOOD" ? "Supermarket" : DEFSUB[cat], key: name + " (" + f + ")", zone: z, pin: [px, py], alt: ["aeon", (typeof ID !== "undefined" && ID[z]) || "", ja].join(" ").toLowerCase()}); });
+/* search text for a store: its name, plus the section's other-language names */
+const hit = (x, q) => x.name.toLowerCase().includes(q) || !!(x.alt && x.alt.includes(q));
 let STORE_OBJ = [];
 /* Admin edits (floor changes and deletes) are stored in store_info. The key stays the original name and floor so favourites, logos and pins keep working. */
 function buildStores() {
@@ -1462,7 +1490,7 @@ const CAT_ICON = {
 const catCls = c => " cat-" + String(c || "").toLowerCase(); /* colours live in CSS (.cat-*) */
 const floorTag = f => f === "n/a" ? "?" : f;
 const catName = c => CATS[c][0];
-const storeRow0 = x => "<button class='drow' data-act='dstore' data-i='" + x.i + "'>" + av(x) + "<span class='flex-1 minw-0'><b>" + esc(x.name) + "</b><br><span class='muted'>" + catName(x.cat) + "</span> <span class='muted'>&rsaquo;</span> <span class='muted'>" + x.sub + "</span></span><span class='badge floor f-" + fcls(x.floor) + "'>" + floorTag(x.floor) + "</span></button>";
+const storeRow0 = x => "<button class='drow' data-act='dstore' data-i='" + x.i + "'>" + av(x) + "<span class='flex-1 minw-0'><b>" + sn(x.name) + "</b><br><span class='muted'>" + catName(x.cat) + "</span> <span class='muted'>&rsaquo;</span> <span class='muted'>" + x.sub + "</span></span><span class='badge floor f-" + fcls(x.floor) + "'>" + floorTag(x.floor) + "</span></button>";
 function floorChips() { return "<div class='muted mt-3'>Browse by floor</div><div class='chips'>" + FLOORS.map(f => "<button class='chip f-" + fcls(f) + "' data-act='dfloorview' data-f='" + f + "' aria-pressed='false'>" + f + "</button>").join("") + "</div>"; }
 function floorView() {
   const L = STORE_OBJ.filter(x => x.floor === dir.fl), cs = Object.keys(CATS).filter(c => L.some(x => x.cat === c));
@@ -1510,13 +1538,13 @@ function dirBody() {
       "<div class='muted'><span>" + catName(s0.cat) + "</span> &rsaquo; <span>" + s0.sub + "</span></div><p class='sdesc'>" + esc(desc(s0)) + "</p>" + hoursLine(s0) +
       "<div class='bigfloor f-" + fcls(s0.floor) + "'>" + (s0.floor === "n/a" ? "?" : s0.floor) + "</div><div><b>" + FLOOR_NAME[s0.floor] + "</b></div>" +
       unitLine(s0) + miniMap(s0) + directionsBlock(s0) + "<p class='muted'>The mall website lists the floor only. It does not give a unit number or a spot on the floor, so use the directory boards in the mall or ask at the information desk to find the exact position.</p>" +
-      (same.length ? "<div class='muted mt-2'>Also on this floor in this group:</div><div>" + same.map(x => esc(x.name)).join(", ") + "</div>" : "") +
+      (same.length ? "<div class='muted mt-2'>Also on this floor in this group:</div><div>" + same.map(x => sn(x.name)).join(", ") + "</div>" : "") +
       (EXTRA.has(s0.name) ? "<p class='muted'>This store was on the website list earlier but not in the latest copy. Check that it is still open.</p>" : "") +
       "<div class='acts'><button class='btn sm' data-act='sharestore' data-i='" + s0.i + "'>Share</button><button class='btn alt sm' data-act='gostore' data-kind='report' data-store='" + esc(s0.key) + "'>Report a problem here</button><button class='btn alt sm' data-act='gostore' data-kind='lost' data-store='" + esc(s0.key) + "'>Lost or found something here</button></div></div>";
   }
   const q = dir.q.trim().toLowerCase();
   if (q) {
-    const res = st.filter(x => x.name.toLowerCase().includes(q)).slice(0, 60);
+    const res = st.filter(x => hit(x, q)).slice(0, 60);
     return res.length ? res.map(storeRow).join("") : "<div class='muted mt-3'>No store found. Try a shorter name.</div>";
   }
   if (dir.fl) return floorView();
@@ -1577,7 +1605,7 @@ function towerPanel(f) {
   const L = STORE_OBJ.filter(x => x.floor === f), cnt = {}; L.forEach(x => { cnt[x.cat] = (cnt[x.cat] || 0) + 1; });
   const cs = Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a]), mx = cnt[cs[0]] || 1, pop = L.filter(x => POP.has(x.name)).slice(0, 5);
   return "<div class='fbig f-" + fcls(f) + "'>" + f + "</div><div class='muted'>" + FLOOR_NAME[f] + "</div><div class='mt-2'>" + cs.map(c => "<div class='hb'><span>" + catName(c) + "</span><span class='b w-value' style='--value:" + Math.round(cnt[c] / mx * 100) + "%'></span><b>" + cnt[c] + "</b></div>").join("") + "</div>" +
-    (pop.length ? "<div class='muted mt-3'>Popular here</div><div class='chips'>" + pop.map(x => "<button class='chip' data-act='planstore' data-i='" + x.i + "' aria-pressed='false'>" + esc(x.name) + "</button>").join("") + "</div>" : "") +
+    (pop.length ? "<div class='muted mt-3'>Popular here</div><div class='chips'>" + pop.map(x => "<button class='chip' data-act='planstore' data-i='" + x.i + "' aria-pressed='false'>" + sn(x.name) + "</button>").join("") + "</div>" : "") +
     "<div class='acts'><button class='btn sm' data-act='dfloorview' data-f='" + f + "'>Browse all " + L.length + " stores</button></div>";
 }
 const MALL_HOURS = "10:00-22:00"; /* mall opening hours, WIB (same format as store hours) */
@@ -1618,7 +1646,7 @@ async function homeView() {
     "<button class='bt bt-d' data-act='homecat' data-c='ENTERTAINMENT' style='--img:url(images/evening.webp)'><span class='jp' lang='ja'>エンタメ</span><b>Cinema and play</b><span>Cinema, games and play</span></button></div>";
   const dine = sec("Shop, eat, play", "Everything under one roof", bento);
   const top = FEATURED.map(n => STORE_OBJ.find(x => x.name === n)).filter(Boolean);
-  const topSec = sec("Top picks", "Well-known stores", carousel(top.map(x => "<button class='pcard' data-act='planstore' data-i='" + x.i + "'>" + av(x) + "<span class='badge floor f-" + fcls(x.floor) + "'>" + floorTag(x.floor) + "</span><b>" + esc(x.name) + "</b><span class='muted'>" + x.sub + "</span></button>").join("")));
+  const topSec = sec("Top picks", "Well-known stores", carousel(top.map(x => "<button class='pcard' data-act='planstore' data-i='" + x.i + "'>" + av(x) + "<span class='badge floor f-" + fcls(x.floor) + "'>" + floorTag(x.floor) + "</span><b>" + sn(x.name) + "</b><span class='muted'>" + x.sub + "</span></button>").join("")));
   const catSec = sec("Explore", "Browse by category", "<div class='elist'>" + Object.keys(CATS).map((c, i) => "<button class='erow' data-act='homecat' data-c='" + c + "'><span class='en tnum'>0" + (i + 1) + "</span><span class='et'><b>" + CATS[c][0] + "</b><span>" + CATS[c][1] + "</span></span><span class='ec tnum'>" + cnt(c) + " stores</span><span class='ea' aria-hidden='true'>&rarr;</span></button>").join("") +
     "<button class='erow' data-act='view' data-v='map'><span class='en tnum'>0" + (Object.keys(CATS).length + 1) + "</span><span class='et'><b>Mall map</b><span>Find your way</span></span><span class='ec'></span><span class='ea' aria-hidden='true'>&rarr;</span></button></div>");
   const tower = "<div class='towerwrap'><div class='tower'>" + ["3MF", "3F", "2F", "1F", "GF"].map(f => "<button class='tfloor f-" + fcls(f) + (f === "3MF" ? " mez" : "") + "' data-act='tsel' data-f='" + f + "' aria-pressed='" + (f === towerSel) + "'><b>" + f + "</b><span class='muted'>" + FLOOR_NAME[f] + "</span><span class='badge'>" + STORE_OBJ.filter(x => x.floor === f).length + "</span></button>").join("") + "</div><div class='fpanel' id='towerpanel'>" + towerPanel(towerSel) + "</div></div>";
@@ -1654,7 +1682,7 @@ const eatList = () => eatFor(plan.taste, plan.cuisine);
 const actList = k => k === "eat" ? eatList() : ACT_SUBS[k].flatMap(([c, sb2]) => STORE_OBJ.filter(x => x.cat === c && (sb2 === "*" || x.sub === sb2)));
 const hash = str => { let h = plan.seed; for (let i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) | 0; return h; };
 const ranked = (L, k) => L.slice().sort((a, b) => k === "eat" && plan.taste === "any" ? hash(a.name) - hash(b.name) : (POP.has(b.name) - POP.has(a.name)) || a.name.localeCompare(b.name));
-const planRow0 = x => "<button class='drow' data-act='planstore' data-i='" + x.i + "'>" + av(x) + "<span class='flex-1 minw-0'><b>" + esc(x.name) + "</b>" + (POP.has(x.name) ? " <span class='wk'>Well known</span>" : "") + "<br><span class='muted'>" + x.sub + "</span></span><span class='badge floor f-" + fcls(x.floor) + "'>" + floorTag(x.floor) + "</span></button>";
+const planRow0 = x => "<button class='drow' data-act='planstore' data-i='" + x.i + "'>" + av(x) + "<span class='flex-1 minw-0'><b>" + sn(x.name) + "</b>" + (POP.has(x.name) ? " <span class='wk'>Well known</span>" : "") + "<br><span class='muted'>" + x.sub + "</span></span><span class='badge floor f-" + fcls(x.floor) + "'>" + floorTag(x.floor) + "</span></button>";
 function planBody0() {
   const chip = (act, k, label, on) => "<button class='chip big' data-act='" + act + "' data-k='" + esc(k) + "' aria-pressed='" + on + "'>" + label + "</button>";
   let h = "<div class='pstep'><h3>1. What are you planning to do today?</h3><div class='muted'>You can pick more than one.</div><div class='chips'>" + ACTS.map(([k, l]) => chip("pact", k, l, plan.acts.includes(k))).join("") + "</div></div>";
@@ -1765,7 +1793,7 @@ const SM = {q: "", all: false};
 function smRow(x) {
   const f = effFloor(x), gone = isGone(x), changed = f !== x.base, k = esc(x.key);
   const opts = FLOORS.concat(["n/a"]).map(o => "<option value='" + o + "'" + (o === f ? " selected" : "") + ">" + (o === "n/a" ? "Not listed" : o + " " + FLOOR_NAME[o]) + "</option>").join("");
-  return "<div class='row note ai-c'><span><b>" + esc(x.name) + "</b> <span class='muted'>" + catName(x.cat) + " &middot; " + floorTag(x.base) + "</span>" + (changed && !gone ? " <span class='badge warn'>Floor changed</span>" : "") + "</span><span class='ctl'>" +
+  return "<div class='row note ai-c'><span><b>" + sn(x.name) + "</b> <span class='muted'>" + catName(x.cat) + " &middot; " + floorTag(x.base) + "</span>" + (changed && !gone ? " <span class='badge warn'>Floor changed</span>" : "") + "</span><span class='ctl'>" +
     (gone ? "<button class='btn sm' data-act='smrestore' data-k='" + k + "'>Restore</button>"
       : "<select data-act='smfloor' data-k='" + k + "' aria-label='Floor' class='w-auto minw-150'>" + opts + "</select>" + (changed ? "<button class='btn alt sm' data-act='smreset' data-k='" + k + "'>Reset floor</button>" : "") + "<button class='btn alt sm' data-act='smdel' data-k='" + k + "'>Delete</button>") + "</span></div>";
 }
@@ -1872,18 +1900,20 @@ function vecMap(f, sel, cat) {
     const o = s.k && byKey[s.k], on = o && sel === s.k, dim = cat && o && o.cat !== cat && !on;
     let t = "";
     if (o && s.L && !isAeon(o)) { const nm = shortName(o.name), L = fitLabel(nm, s.s[0], s.s[1]);
-      if (L.fs >= 4.6) t = "<text class='" + (on ? "on" : "") + "' x='" + s.c[0] + "' y='" + s.c[1] + "' font-size='" + L.fs.toFixed(1) + "'>" + (L.lines.length > 1 ? L.lines.map((l, i) => "<tspan x='" + s.c[0] + "' dy='" + (i ? 1.15 : -.575) + "em'>" + esc(l) + "</tspan>").join("") : esc(nm)) + "</text>";
-      else { const fi = Math.min(s.s[1] * .5, s.s[0] * .8 / 1.3); if (fi >= 4.6) t = "<text class='" + (on ? "on" : "") + "' x='" + s.c[0] + "' y='" + s.c[1] + "' font-size='" + fi.toFixed(1) + "'>" + esc(initials(o.name)) + "</text>"; } }
+      if (L.fs >= 4.6) t = "<text translate='no' class='" + (on ? "on" : "") + "' x='" + s.c[0] + "' y='" + s.c[1] + "' font-size='" + L.fs.toFixed(1) + "'>" + (L.lines.length > 1 ? L.lines.map((l, i) => "<tspan x='" + s.c[0] + "' dy='" + (i ? 1.15 : -.575) + "em'>" + esc(l) + "</tspan>").join("") : esc(nm)) + "</text>";
+      else { const fi = Math.min(s.s[1] * .5, s.s[0] * .8 / 1.3); if (fi >= 4.6) t = "<text translate='no' class='" + (on ? "on" : "") + "' x='" + s.c[0] + "' y='" + s.c[1] + "' font-size='" + fi.toFixed(1) + "'>" + esc(initials(o.name)) + "</text>"; } }
     if (mapEdit && role === "admin") return "<g class='sh" + (o ? "" : " u0") + (shapeSel === f + ":" + si ? " on" : "") + "' data-act='shapepick' data-s='" + si + "' role='button' tabindex='0' aria-label='" + esc(o ? o.name : "Empty shape") + "'><path d='" + s.d + "'" + (o ? " class='" + mapCls(o) + "'" : "") + "/></g>" + t;
     return (o ? "<g class='sh" + (on ? " on" : "") + (dim ? " dim" : "") + "' data-act='mappin' data-i='" + o.i + "' role='button' tabindex='0' aria-label='" + esc(o.name) + "'><title>" + esc(o.name) + "</title>" : "<g class='sh u0'>") +
       "<path d='" + s.d + "'" + (o ? " class='" + mapCls(o) + (isAeon(o) ? " zoned" : "") + "'" : "") + "/></g>" + t;
   }).join("");
-  /* sections inside the AEON store, drawn over its shape: tapping one still selects AEON (they take no pointer events) */
-  const zn = Z ? "<g class='zones' aria-hidden='true'>" + Z.map(([n, c, P]) => {
+  /* sections inside the AEON store, drawn over its shape. A named section is a store of its own: tapping it selects that section */
+  const zs = {}; STORE_OBJ.forEach(o => { if (o.zone && o.floor === f) zs[o.zone] = o; });
+  const zn = Z ? "<g class='zones'>" + Z.map(([n, c, P]) => {
     const xs = P.filter((v, i) => !(i % 2)), ys = P.filter((v, i) => i % 2), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
     let t = ""; if (n) { const nm = LANG === "en" ? n : tr(n), L = fitLabel(nm, x1 - x0, y1 - y0), fs = Math.min(L.fs, 13), cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
-      if (fs >= 4.6) t = "<text class='zt' x='" + cx + "' y='" + cy + "' font-size='" + fs.toFixed(1) + "'>" + (L.lines.length > 1 ? L.lines.map((l, i) => "<tspan x='" + cx + "' dy='" + (i ? 1.15 : -.575) + "em'>" + esc(l) + "</tspan>").join("") : esc(nm)) + "</text>"; }
-    return "<path class='zn mc-" + c.toLowerCase() + (n ? "" : " zx") + (cat && cat !== c ? " dim" : "") + "' d='M" + P.join(" ") + "Z'/>" + t;
+      if (fs >= 4.6) t = "<text translate='no' class='zt' x='" + cx + "' y='" + cy + "' font-size='" + fs.toFixed(1) + "'>" + (L.lines.length > 1 ? L.lines.map((l, i) => "<tspan x='" + cx + "' dy='" + (i ? 1.15 : -.575) + "em'>" + esc(l) + "</tspan>").join("") : esc(nm)) + "</text>"; }
+    const zo = n && zs[n], zon = zo && sel === zo.key, p = "<path class='zn mc-" + c.toLowerCase() + (n ? "" : " zx") + (cat && cat !== c && !zon ? " dim" : "") + "' d='M" + P.join(" ") + "Z'/>";
+    return zo ? "<g class='zg" + (zon ? " on" : "") + "' data-act='mappin' data-i='" + zo.i + "' role='button' tabindex='0' aria-label='" + esc(zoneName(zo.name)) + "'><title>" + esc(zoneName(zo.name)) + "</title>" + p + "</g>" + t : p + t;
   }).join("") + (MZ.aeon && MZ.aeon[f] ? "<text class='za' x='" + MZ.aeon[f][0] + "' y='" + MZ.aeon[f][1] + "' font-size='11'>AEON STORE</text>" : "") + "</g>" : "";
   const lab = (G.lab || []).map(([x, y, t, k]) => k === "e" ? "<g class='ent'><rect x='" + (x - t.length * 3.2 - 8) + "' y='" + (y - 8) + "' width='" + (t.length * 6.4 + 16) + "' height='16' rx='8'/><text x='" + x + "' y='" + y + "'>" + esc(t) + "</text></g>"
     : "<g class='pk'><rect x='" + (x - 72) + "' y='" + (y - 9) + "' width='18' height='18' rx='4'/><text class='pl' x='" + (x - 63) + "' y='" + y + "'>P</text><text x='" + (x + 10) + "' y='" + y + "'>" + esc(t) + "</text></g>").join("");
@@ -1892,7 +1922,7 @@ function vecMap(f, sel, cat) {
 let mapEdit = false, shapeSel = null;
 const mapArt = (f, sel, onerr) => vecMap(f, sel) || "<img class='mapimg' src='" + mapSrc(f) + "' alt='Floor plan' onerror=\"" + onerr + "\">";
 document.addEventListener("keydown", e => { const g = e.target.closest && e.target.closest(".vmap [role=button]"); if (g && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); g.dispatchEvent(new MouseEvent("click", {bubbles: true})); } });
-const pinOf = x => { const i = INFO[x.key]; if (i && i.map_x != null) return [+i.map_x, +i.map_y]; if (x.floor !== x.base) return null; return (window.MAP_PINS || {})[x.key] || null; };
+const pinOf = x => { const i = INFO[x.key]; if (i && i.map_x != null) return [+i.map_x, +i.map_y]; if (x.floor !== x.base) return null; if (x.pin) return x.pin; return (window.MAP_PINS || {})[x.key] || null; };
 const AM_LABEL = {lift: "Lift", steps: "Stairs or escalator", toilet: "Toilet"};
 const AM_ICON = {
   lift: "<svg viewBox='0 0 24 24'><path d='M8 4L4.5 9h7zM16 20l-3.5-5h7z' fill='currentColor' stroke='none'/><path d='M8 10v10M16 4v10'/></svg>",
@@ -2107,7 +2137,7 @@ document.addEventListener("input", e => { if (e.target.id === "ptl") ptEd.label 
 const mapSel = {f: "GF", i: null};
 function mapCard() {
   if (mapSel.i === null) return ""; const x = STORE_OBJ[mapSel.i], has = !!pinOf(x);
-  return "<div class='panel mt-3'><div class='row row-start'>" + av(x) + "<div class='flex-1'><b>" + esc(x.name) + "</b><br><span class='muted'>" + FLOOR_NAME[x.floor] + "</span></div>" + heart(x) + "</div><p class='sdesc'>" + esc(desc(x)) + "</p>" + (has ? "" : "<div class='muted'>This store is not pinned on the map yet.</div>") + unitLine(x) + ext("promoLine", x) + "<div class='acts'><button class='btn sm' data-act='planstore' data-i='" + x.i + "'>Open store page</button>" + ext("hereDirBtn", x) + "</div></div>";
+  return "<div class='panel mt-3'><div class='row row-start'>" + av(x) + "<div class='flex-1'><b>" + sn(x.name) + "</b><br><span class='muted'>" + FLOOR_NAME[x.floor] + "</span></div>" + heart(x) + "</div><p class='sdesc'>" + esc(desc(x)) + "</p>" + (has ? "" : "<div class='muted'>This store is not pinned on the map yet.</div>") + unitLine(x) + ext("promoLine", x) + "<div class='acts'><button class='btn sm' data-act='planstore' data-i='" + x.i + "'>Open store page</button>" + ext("hereDirBtn", x) + "</div></div>";
 }
 function mapBody() {
   const f = mapSel.f, sel = mapSel.i !== null ? STORE_OBJ[mapSel.i] : null, pins = STORE_OBJ.filter(x => x.floor === f && pinOf(x));
@@ -2143,7 +2173,7 @@ function drawPin() {
   if (f === "n/a") { box.innerHTML = "<div class='muted mt-2'>There is no floor plan for this floor yet.</div>"; return; }
   const onF = STORE_OBJ.filter(o => o.floor === f), pinned = onF.filter(o => INFO[o.key] && INFO[o.key].map_x != null), ext = pinEd.mode === "digital" ? ".svg" : ".jpg";
   const dots = pinned.filter(o => o.key !== x.key).map(o => "<span class='pindot at-xy' title='" + esc(o.name) + "' style='--x:" + INFO[o.key].map_x + "%;--y:" + INFO[o.key].map_y + "%'></span>").join("");
-  box.innerHTML = "<div class='muted mt-2'>Tap the spot for <b>" + esc(x.name) + "</b> on the " + FLOOR_NAME[f] + " plan." + (UNITS[x.key] ? " Look for unit <b>" + esc(UNITS[x.key]) + "</b> on the floor plan." : "") + " " + pinned.length + " of " + onF.length + " stores on this floor are pinned (grey dots).</div>" +
+  box.innerHTML = "<div class='muted mt-2'>Tap the spot for <b>" + sn(x.name) + "</b> on the " + FLOOR_NAME[f] + " plan." + (UNITS[x.key] ? " Look for unit <b>" + esc(UNITS[x.key]) + "</b> on the floor plan." : "") + " " + pinned.length + " of " + onF.length + " stores on this floor are pinned (grey dots).</div>" +
     "<div class='chips mt-2'>" + "<button class='chip' data-act='pinzoom' data-d='-1' aria-label='Zoom out'>&minus;</button><button class='chip' data-act='pinzoom' data-d='1' aria-label='Zoom in'>+</button></div>" +
     "<div class='mapscroll'><div class='mapwrap w-value' id='pinwrap' style='--value:" + (pinEd.z * 100) + "%'><img class='mapimg' src='" + mapSrc(f) + "' alt='Floor plan' onerror=\"this.parentNode.classList.add('nomap')\">" + dots + (pinEd.x != null ? "<span class='pinmark at-xy' style='--x:" + pinEd.x + "%;--y:" + pinEd.y + "%'></span>" : "") + "<div class='nomsg'>Add " + mapSrc(f) + " to the website first.</div></div></div>";
 }
@@ -2182,7 +2212,7 @@ function listen(id) {
   r.lang = {id: "id-ID", ja: "ja-JP"}[LANG] || "en-US"; r.interimResults = false; r.maxAlternatives = 1; if (btn) btn.classList.add("on"); toast("Listening...");
   r.onresult = ev => {
     const t = ev.results[0][0].transcript.replace(/[.!?]+$/, "").trim(); el.value = t; el.dispatchEvent(new Event("input", {bubbles: true}));
-    if (id === "hq" && !STORE_OBJ.some(x => x.name.toLowerCase().includes(t.toLowerCase()))) { const m = INTENTS.find(([re]) => re.test(t)); if (m) quick(m[1]); }
+    if (id === "hq" && !STORE_OBJ.some(x => hit(x, t.toLowerCase()))) { const m = INTENTS.find(([re]) => re.test(t)); if (m) quick(m[1]); }
   };
   r.onerror = () => { off(); toast("Voice search is not available here."); }; r.onend = off;
   try { r.start(); } catch (e) { off(); }
@@ -2597,9 +2627,9 @@ function initDrag() {
   document.addEventListener("input", e => {
     if (e.target.id !== "hq") return; const q = e.target.value.trim().toLowerCase(), box = $("hsug"), ch = $("hchips");
     if (!q) { box.innerHTML = ""; if (ch) ch.classList.remove("hidden"); return; }
-    const r = STORE_OBJ.filter(x => x.name.toLowerCase().includes(q)).slice(0, 4);
+    const r = STORE_OBJ.filter(x => hit(x, q)).slice(0, 4);
     if (ch) ch.classList.add("hidden");
-    box.innerHTML = r.length ? r.map(x => "<button class='sug' data-act='planstore' data-i='" + x.i + "'><span>" + esc(x.name) + "</span><span class='badge floor f-" + fcls(x.floor) + "'>" + floorTag(x.floor) + "</span></button>").join("") : "<div class='sug none'>No store found. Try a shorter name.</div>";
+    box.innerHTML = r.length ? r.map(x => "<button class='sug' data-act='planstore' data-i='" + x.i + "'><span>" + sn(x.name) + "</span><span class='badge floor f-" + fcls(x.floor) + "'>" + floorTag(x.floor) + "</span></button>").join("") : "<div class='sug none'>No store found. Try a shorter name.</div>";
     applyLang();
   });
   let hoverT = null;
@@ -2646,7 +2676,7 @@ function enhanceStoreInputs() {
 }
 function sdMatches(q) {
   q = q.trim().toLowerCase(); const st = s => s.toLowerCase().startsWith(q) ? 0 : 1;
-  return STORE_OBJ.filter(x => !q || x.key.toLowerCase().includes(q)).sort((a, b) => st(a.key) - st(b.key) || a.key.localeCompare(b.key)).slice(0, 40);
+  return STORE_OBJ.filter(x => !q || x.key.toLowerCase().includes(q) || !!(x.alt && x.alt.includes(q))).sort((a, b) => st(a.key) - st(b.key) || a.key.localeCompare(b.key)).slice(0, 40);
 }
 function sdClose() { if (sdd) { sdd.remove(); sdd = null; } sdIn = null; sdSel = -1; }
 function sdPlace() {
@@ -2658,7 +2688,7 @@ function sdDraw() {
   if (!sdIn) return; const L = sdMatches(sdIn.value);
   if (!sdd) { sdd = document.createElement("div"); sdd.id = "sdd"; sdd.setAttribute("role", "listbox"); document.body.appendChild(sdd); }
   const st = sdd.scrollTop; sdSel = Math.min(sdSel, L.length - 1);
-  sdd.innerHTML = L.length ? L.map((x, k) => "<button type='button' class='sdi' role='option' data-k='" + esc(x.key) + "' aria-selected='" + (k === sdSel) + "'><span>" + esc(x.name) + "</span><span class='badge floor f-" + fcls(x.floor) + "'>" + floorTag(x.floor) + "</span></button>").join("") : "<div class='sdi cur-default'><span class='muted'>" + tr2("No store found. Try a shorter name.") + "</span></div>";
+  sdd.innerHTML = L.length ? L.map((x, k) => "<button type='button' class='sdi' role='option' data-k='" + esc(x.key) + "' aria-selected='" + (k === sdSel) + "'><span>" + sn(x.name) + "</span><span class='badge floor f-" + fcls(x.floor) + "'>" + floorTag(x.floor) + "</span></button>").join("") : "<div class='sdi cur-default'><span class='muted'>" + tr2("No store found. Try a shorter name.") + "</span></div>";
   sdd.scrollTop = st; sdPlace();
   const el = sdd.querySelector("[aria-selected=true]"); if (el) el.scrollIntoView({block: "nearest"});
 }
