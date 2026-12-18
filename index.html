@@ -20,46 +20,47 @@
 </script>
 <script>try{var t=localStorage.getItem("aeon_theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" content="#F6F7F9">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="AEON BSD City">
 <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2048%2048%22%3E%3Crect%20width=%2248%22%20height=%2248%22%20rx=%2212%22%20fill=%22%238f1650%22/%3E%3Cpath%20d=%22M15%2020h18l-1%2016a2%202%200%200%201-2%202h-12a2%202%200%200%201-2-2z%22%20fill=%22%23fff%22/%3E%3Cpath%20d=%22M18.5%2020v-2.5a5.5%205.5%200%200%201%2011%200V20%22%20fill=%22none%22%20stroke=%22%23fff%22%20stroke-width=%222.5%22/%3E%3Cpath%20d=%22M19.5%2029l3.3%203.3L29%2026%22%20fill=%22none%22%20stroke=%22%238f1650%22%20stroke-width=%222.6%22%20stroke-linecap=%22round%22/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 /* ===== Design tokens: Swiss minimal. One accent (AEON magenta), neutral greys, one sans family. All styling below reads these. ===== */
 :root{color-scheme:light;
---bg:#FFFFFF;--surface:#FFFFFF;--stone:#F5F5F5;--field:#F5F5F5;--ink:#141414;--sumi:#141414;--muted:#5C5C5C;--line:#E5E5E5;--line2:#D4D4D4;--line-strong:#767676;--hover-bg:#F5F5F5;--active-bg:#EBEBEB;
---brand:#B0007A;--brand-dark:#8A005F;--brand-fill:#B0007A;--brand-fill-hover:#8A005F;--on-brand:#FFFFFF;--on-accent:#FFFFFF;--soft:#FBEAF4;--sakura:var(--soft);--gold:var(--brand);--gold-d:var(--brand-dark);--hdr1:var(--surface);--hdr2:var(--surface);
---inverse-bg:#141414;--on-inverse:#FFFFFF;
+--bg:#F6F7F9;--surface:#FFFFFF;--stone:#F3F4F6;--field:#F9FAFB;--ink:#111827;--sumi:#111827;--muted:#5B6371;--line:#E5E7EB;--line2:#D1D5DB;--line-strong:#6B7280;--hover-bg:#F3F4F6;--active-bg:#E5E7EB;
+--brand:#B51783;--brand-dark:#8E1066;--brand-fill:#B51783;--brand-fill-hover:#8E1066;--on-brand:#FFFFFF;--on-accent:#FFFFFF;--soft:#FDF2F9;--soft-line:#F3D1E8;--field-line:#7E8794;--sakura:var(--soft);--gold:var(--brand);--gold-d:var(--brand-dark);--hdr1:var(--surface);--hdr2:var(--surface);
+--inverse-bg:#111827;--on-inverse:#FFFFFF;
 --on-image:#FFFFFF;--on-image-muted:rgba(255,255,255,.84);--on-image-ok:#5BD39A;--line-inverse:rgba(255,255,255,.2);--hover-inverse:rgba(255,255,255,.12);--scrim:rgba(0,0,0,.56);--scrim-soft:rgba(0,0,0,.38);
---ok:#137A45;--ok-bg:#E7F4EC;--warn:#8A5300;--warn-bg:#FDF1DC;--on-warn:#141414;--bad:#C01F2F;--bad-bg:#FBE9EA;--on-bad:#FFFFFF;--info:#1F5FBF;--info-bg:#E8EFFA;
+--ok:#047857;--ok-bg:#ECFDF5;--warn:#8A5300;--warn-bg:#FDF1DC;--on-warn:#141414;--bad:#C01F2F;--bad-bg:#FBE9EA;--on-bad:#FFFFFF;--info:#1F5FBF;--info-bg:#E8EFFA;
 --status-pending:var(--muted);--status-pending-bg:var(--stone);--status-confirmed:var(--brand);--status-confirmed-bg:var(--soft);--status-rejected:var(--bad);--status-rejected-bg:var(--bad-bg);--status-progress:var(--info);--status-progress-bg:var(--info-bg);--status-done:var(--ok);--status-done-bg:var(--ok-bg);--status-overdue:var(--bad);--status-overdue-bg:var(--bad-bg);
 --park-plenty:var(--ok);--park-plenty-bg:var(--ok-bg);--park-filling:var(--warn);--park-filling-bg:var(--warn-bg);--park-almost:#B3400B;--park-almost-bg:#FCEBE2;--park-full:var(--bad);--park-full-bg:var(--bad-bg);
 --map-bg:#FFFFFF;--map-empty:#E5E5E5;--map-text:#141414;--map-amenity:#3D3D3D;--on-map-amenity:#FFFFFF;--map-anchor:#F2B8D2;--map-fashion:#8FC99A;--map-goods:#7FBFE3;--map-food:#F2A65A;--map-service:#B39DDB;--map-play:#E56AA3;--map-parking:#1F5FBF;
 
 --jp-sans:"Hiragino Sans","Hiragino Kaku Gothic ProN","BIZ UDPGothic",Meiryo,"Yu Gothic Medium","Noto Sans JP","Noto Sans CJK JP";
---f-sans:"Plus Jakarta Sans",var(--jp-sans),system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--f-display:var(--f-sans);--f-body:var(--f-sans);--f-jp:var(--f-sans);
+--f-sans:"Inter",var(--jp-sans),system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--f-display:"Plus Jakarta Sans",var(--f-sans);--f-body:var(--f-sans);--f-jp:var(--f-sans);
 --fs-xs:.75rem;--fs-sm:.875rem;--fs-md:1rem;--fs-lg:1.25rem;--fs-xl:1.5rem;--fs-2xl:2rem;--fs-3xl:2.5rem;--fs-4xl:3.5rem;--fs-display:clamp(2.5rem,7vw,5.5rem);
 --lh-tight:1.1;--lh-snug:1.3;--lh-body:1.5;--fw-regular:400;--fw-medium:500;--fw-semibold:600;--fw-bold:700;--track-caps:.08em;
 --space-1:4px;--space-2:8px;--space-3:16px;--space-4:24px;--space-5:32px;--space-6:48px;--space-7:64px;--space-8:96px;
---radius:0;--radius-sm:2px;--radius-pill:999px;--radius-round:50%;--hairline:1px solid var(--line);
---shadow:none;--shadow-overlay:0 8px 24px rgba(0,0,0,.14);
+--radius:16px;--radius-sm:12px;--radius-pill:999px;--radius-round:50%;--hairline:1px solid var(--line);
+--shadow:0 2px 12px -2px rgba(17,24,39,.05),0 1px 3px -1px rgba(17,24,39,.03);--shadow-card:var(--shadow);--shadow-float:0 10px 25px -5px rgba(181,23,131,.25),0 8px 10px -6px rgba(17,24,39,.1);--shadow-overlay:0 20px 40px -12px rgba(17,24,39,.25);
 --focus-color:var(--brand);--focus-ring:2px solid var(--focus-color);--focus-offset:2px;--disabled-opacity:.45;--dur:200ms;--ease:cubic-bezier(.2,0,0,1);--tap:44px}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;
---bg:#111111;--surface:#181818;--stone:#222222;--field:#222222;--ink:#F2F2F2;--sumi:#0A0A0A;--muted:#A3A3A3;--line:#2E2E2E;--line2:#3D3D3D;--line-strong:#8C8C8C;--hover-bg:#222222;--active-bg:#2C2C2C;
---brand:#E27BA9;--brand-dark:#F09CC1;--brand-fill:#B0007A;--brand-fill-hover:#C71A8E;--soft:#3A1F2E;--inverse-bg:#F2F2F2;--on-inverse:#141414;
---ok:#4ADE80;--ok-bg:rgba(74,222,128,.14);--warn:#F5B041;--warn-bg:rgba(245,176,65,.14);--bad:#FF7A85;--bad-bg:rgba(255,122,133,.14);--on-bad:#141414;--info:#7FB0FF;--info-bg:rgba(127,176,255,.14);
---park-almost:#FB923C;--park-almost-bg:rgba(251,146,60,.14);--map-bg:#181818;--map-empty:#2A2A2A;--map-text:#F2F2F2;--map-amenity:#D4D4D4;--on-map-amenity:#141414;--map-anchor:#7A2E55;--map-fashion:#3F6E4A;--map-goods:#3A6A86;--map-food:#8A5A2B;--map-service:#5B4C82;--map-play:#8E3A62;--map-parking:#7FB0FF;
---shadow-overlay:0 8px 24px rgba(0,0,0,.5)}}
+--bg:#0B0F19;--surface:#1F2937;--stone:#111827;--field:#111827;--ink:#F9FAFB;--sumi:#0B0F19;--muted:#A1A9B6;--line:#2D3748;--line2:#3B4656;--line-strong:#8B95A5;--hover-bg:#273244;--active-bg:#2F3B4E;
+--brand:#F472B6;--brand-dark:#F9A8D4;--brand-fill:#B51783;--brand-fill-hover:#C81E92;--soft:#2A1223;--soft-line:rgba(181,23,131,.35);--field-line:#6E7A8C;--inverse-bg:#F9FAFB;--on-inverse:#111827;
+--ok:#4ADE80;--ok-bg:rgba(74,222,128,.14);--warn:#F5B041;--warn-bg:rgba(245,176,65,.14);--bad:#FF7A85;--bad-bg:rgba(255,122,133,.14);--on-bad:#141414;--info:#9DC1FF;--info-bg:rgba(127,176,255,.14);
+--park-almost:#FB923C;--park-almost-bg:rgba(251,146,60,.14);--map-bg:#1F2937;--map-empty:#2D3748;--map-text:#F2F2F2;--map-amenity:#D4D4D4;--on-map-amenity:#141414;--map-anchor:#7A2E55;--map-fashion:#3F6E4A;--map-goods:#3A6A86;--map-food:#8A5A2B;--map-service:#5B4C82;--map-play:#8E3A62;--map-parking:#7FB0FF;
+--shadow:0 2px 12px -2px rgba(0,0,0,.35);--shadow-card:var(--shadow);--shadow-overlay:0 20px 40px -12px rgba(0,0,0,.6)}}
 :root[data-theme=dark]{color-scheme:dark;
---bg:#111111;--surface:#181818;--stone:#222222;--field:#222222;--ink:#F2F2F2;--sumi:#0A0A0A;--muted:#A3A3A3;--line:#2E2E2E;--line2:#3D3D3D;--line-strong:#8C8C8C;--hover-bg:#222222;--active-bg:#2C2C2C;
---brand:#E27BA9;--brand-dark:#F09CC1;--brand-fill:#B0007A;--brand-fill-hover:#C71A8E;--soft:#3A1F2E;--inverse-bg:#F2F2F2;--on-inverse:#141414;
---ok:#4ADE80;--ok-bg:rgba(74,222,128,.14);--warn:#F5B041;--warn-bg:rgba(245,176,65,.14);--bad:#FF7A85;--bad-bg:rgba(255,122,133,.14);--on-bad:#141414;--info:#7FB0FF;--info-bg:rgba(127,176,255,.14);
---park-almost:#FB923C;--park-almost-bg:rgba(251,146,60,.14);--map-bg:#181818;--map-empty:#2A2A2A;--map-text:#F2F2F2;--map-amenity:#D4D4D4;--on-map-amenity:#141414;--map-anchor:#7A2E55;--map-fashion:#3F6E4A;--map-goods:#3A6A86;--map-food:#8A5A2B;--map-service:#5B4C82;--map-play:#8E3A62;--map-parking:#7FB0FF;
---shadow-overlay:0 8px 24px rgba(0,0,0,.5)}
+--bg:#0B0F19;--surface:#1F2937;--stone:#111827;--field:#111827;--ink:#F9FAFB;--sumi:#0B0F19;--muted:#A1A9B6;--line:#2D3748;--line2:#3B4656;--line-strong:#8B95A5;--hover-bg:#273244;--active-bg:#2F3B4E;
+--brand:#F472B6;--brand-dark:#F9A8D4;--brand-fill:#B51783;--brand-fill-hover:#C81E92;--soft:#2A1223;--soft-line:rgba(181,23,131,.35);--field-line:#6E7A8C;--inverse-bg:#F9FAFB;--on-inverse:#111827;
+--ok:#4ADE80;--ok-bg:rgba(74,222,128,.14);--warn:#F5B041;--warn-bg:rgba(245,176,65,.14);--bad:#FF7A85;--bad-bg:rgba(255,122,133,.14);--on-bad:#141414;--info:#9DC1FF;--info-bg:rgba(127,176,255,.14);
+--park-almost:#FB923C;--park-almost-bg:rgba(251,146,60,.14);--map-bg:#1F2937;--map-empty:#2D3748;--map-text:#F2F2F2;--map-amenity:#D4D4D4;--on-map-amenity:#141414;--map-anchor:#7A2E55;--map-fashion:#3F6E4A;--map-goods:#3A6A86;--map-food:#8A5A2B;--map-service:#5B4C82;--map-play:#8E3A62;--map-parking:#7FB0FF;
+--shadow:0 2px 12px -2px rgba(0,0,0,.35);--shadow-card:var(--shadow);--shadow-overlay:0 20px 40px -12px rgba(0,0,0,.6)}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;font:var(--fw-regular) var(--fs-md)/var(--lh-body) var(--f-body);padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
@@ -1122,10 +1123,256 @@ header.hdr-hide{transform:translateY(-100%)}
 .routepin{width:14px;height:14px;background:var(--map-bg);border:3px solid var(--ink);box-shadow:none}
 .youpin{width:18px;height:18px;border-width:3px}
 .youpin::after{inset:-7px;border-width:2px}
+/* ===== Rounded app shell (v30): soft grey page, white rounded cards, Inter body and Plus Jakarta Sans headings, AEON magenta. Sits last so it wins over the older layers. ===== */
+@font-face{font-family:"Inter";src:url(fonts/inter.woff2) format("woff2");font-weight:400 800;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{--sec:28px}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);-webkit-tap-highlight-color:transparent}
+h1,h2,h3,h4,.sech,.serif,.fbig,.pkbig b,.pbanner h2,.ah-t{font-family:var(--f-display);letter-spacing:-.02em}
+h2{font-weight:800}
+::selection{background:var(--brand-fill);color:#fff}
+/* header */
+header{background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+:root[data-theme=dark] header{background:rgba(17,24,39,.9)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) header{background:rgba(17,24,39,.9)}}
+.bar{padding:10px 16px;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;cursor:pointer;text-align:left;min-height:var(--tap);border-radius:12px}
+.logo-tile{width:36px;height:36px;flex:none;border-radius:12px;background:linear-gradient(135deg,#B51783,#8E1066);color:#fff;display:grid;place-items:center;box-shadow:0 1px 2px rgba(17,24,39,.12);transition:transform .15s}
+.brand:active .logo-tile{transform:scale(.95)}
+.logo-tile svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.bar h1{font-size:15px;font-weight:700;line-height:1.2;letter-spacing:-.01em;color:var(--ink)}
+.bar h1 .b{color:var(--brand)}
+.bar h1>span{white-space:nowrap}
+.bar h1 small{font-family:var(--f-body);font-size:11px;font-weight:500;color:var(--muted);opacity:1;letter-spacing:0;text-transform:none}
+header.scrolled .bar{padding-top:6px;padding-bottom:6px}
+.hbtns{gap:6px}
+.hbtn{min-height:var(--tap);min-width:var(--tap);height:var(--tap);padding:0 10px;border-radius:12px!important;border:1px solid var(--line)!important;background:var(--surface)!important;color:var(--ink)!important;font-size:12px;font-weight:600;box-shadow:none}
+.hbtn:hover{border-color:var(--brand)!important;color:var(--brand)!important}
+.hbtn svg{width:17px;height:17px}
+#langbtn svg{stroke:var(--brand)}
+.hbtn[aria-pressed=true]{border-color:var(--brand)!important;color:var(--brand)!important;background:var(--soft)!important}
+@media(max-width:560px){.hlabel{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.hbtn{padding:0 9px}}
+/* bottom tab bar (phones) */
+@media(max-width:899px){
+.tabs{left:50%;right:auto;transform:translateX(-50%);width:100%;max-width:560px;background:rgba(255,255,255,.95);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:4px 6px calc(4px + env(safe-area-inset-bottom,0px));justify-content:space-around}
+:root[data-theme=dark] .tabs{background:rgba(17,24,39,.95)}
+.tabs button{padding:6px 2px 4px;gap:2px;color:var(--muted);font-family:var(--f-body);font-size:10px;font-weight:700;letter-spacing:0;text-transform:none;border-radius:12px;min-height:52px}
+.tabs svg{width:22px;height:22px;stroke-width:1.9}
+.tabs button span::after{font-size:8px;font-weight:600;opacity:.75;letter-spacing:.02em;line-height:1.2}
+.tabs button[aria-pressed=true]{color:var(--brand)}
+.tabs button[aria-pressed=true] svg{stroke-width:2.3}
+}
+@media(prefers-color-scheme:dark) and (max-width:899px){:root:not([data-theme=light]) .tabs{background:rgba(17,24,39,.95)}}
+/* desktop: the tabs sit in the header as a rounded segmented bar */
+@media(min-width:900px){.tabs{background:var(--stone);border-radius:14px;padding:4px;gap:2px}.tabs button{border-radius:10px;color:var(--muted);font-weight:600;padding:8px 14px}.tabs button[aria-pressed=true]{background:var(--surface);color:var(--brand);box-shadow:var(--shadow)}.tabs button span::after{display:none}}
+/* cards, panels */
+.panel,.tile,.dcard,.pcard,.ccard,.fcard,.pstep,.cta,.notice,.lv,.fpanel,.pkbest,.ticket,.ncard,.kpi,.occ,.abar,.mapframe{border:1px solid var(--line)!important;border-radius:var(--radius)!important;background-color:var(--surface);box-shadow:var(--shadow-card)!important}
+.pbanner{border-radius:var(--radius);min-height:170px;padding:20px;box-shadow:var(--shadow-card);background:linear-gradient(to top,rgba(26,6,20,.9),rgba(43,10,32,.45) 55%,rgba(0,0,0,.1)),var(--img) var(--pos,center)/cover}
+.pbanner h2{font-size:clamp(24px,5.5vw,34px);font-weight:800}
+.pbanner .sub{font-size:var(--fs-sm);opacity:.85}
+.eyebrow{font-size:10px;font-weight:800;letter-spacing:.1em;color:var(--brand)}
+.eyebrow .jp{margin-left:8px;letter-spacing:.04em;font-weight:600;opacity:.85}
+.eyebrow .jp::before{content:"• ";}
+.sech{font-size:18px;font-weight:800;margin:2px 0 12px;line-height:1.25}
+.sec{padding:0;margin:var(--sec) 0 0}
+.sec-hd{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.sec-hd .lnk{font-size:12px;font-weight:700;padding-bottom:14px}
+/* controls */
+.btn{border-radius:12px!important;font-weight:700;box-shadow:0 1px 2px rgba(17,24,39,.08)}
+.btn:not(.alt):hover{background:var(--brand-fill-hover);border-color:var(--brand-fill-hover)}
+.btn.alt{background:var(--surface);color:var(--ink);border-color:var(--line2)}
+.btn.alt:hover{border-color:var(--brand);color:var(--brand);background:var(--surface)}
+.btn:active{transform:scale(.98)}
+select,input[type=text],input[type=password],input[type=number],input[type=search],input[type=email],input[type=tel],input[type=date],input[type=time],input[type=url],textarea{border-radius:12px!important;background-color:var(--field);border:1px solid var(--field-line)!important;font-size:16px}
+select:focus,input:focus,textarea:focus{border-color:var(--brand)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--brand-fill) 18%,transparent)}
+input[type=file]{border-radius:12px;border:1.5px dashed var(--line2);background:var(--field);width:100%}
+label{font-size:12px;font-weight:700;color:var(--ink)}
+.chip{border-radius:999px!important;border:1px solid var(--line)!important;background:var(--surface);color:var(--ink);font-weight:600;font-size:12px}
+.chip:hover{border-color:var(--brand)!important}
+.chip[aria-pressed=true]{background:var(--brand-fill)!important;border-color:var(--brand-fill)!important;color:#fff!important}
+.badge{border-radius:8px}
+.badge.floor{border-radius:6px;background:var(--stone);color:var(--ink);font-weight:700}
+.segx{background:var(--surface);border:1px solid var(--line);border-radius:16px!important;padding:5px;gap:5px;box-shadow:var(--shadow-card)}
+.segx button{border-radius:12px!important;font-size:12px;font-weight:700;color:var(--muted);display:flex;align-items:center;justify-content:center;gap:6px;min-height:42px}
+.segx button:hover{background:var(--hover-bg)}
+.segx button[aria-pressed=true]{background:var(--inverse-bg);color:var(--on-inverse);box-shadow:0 1px 2px rgba(17,24,39,.15)}
+:root[data-theme=dark] .segx button[aria-pressed=true]{background:var(--brand-fill);color:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .segx button[aria-pressed=true]{background:var(--brand-fill);color:#fff}}
+.segx button svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rseg:not(.ind-ready) button[aria-pressed=true]{background:var(--brand-fill)!important}.rseg button[aria-pressed=true]{color:#fff!important}
+.lnk{font-weight:700;text-decoration:none}
+/* toast, chat button, sheets */
+.toast{border-radius:999px!important;background:#111827;color:#fff;border:1px solid rgba(255,255,255,.1);font-size:13px;font-weight:600;padding:10px 18px;box-shadow:0 10px 25px -5px rgba(17,24,39,.35);display:flex;align-items:center;gap:8px}
+.toast::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--brand-fill);flex:none}
+.chatfab{width:52px;height:52px;background:#111827!important;color:#fff!important;box-shadow:var(--shadow-float)!important;border:0;transition:transform .15s}
+.chatfab:hover{transform:scale(1.05)}
+:root[data-theme=dark] .chatfab{background:var(--brand-fill)!important}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .chatfab{background:var(--brand-fill)!important}}
+@media(max-width:899px){.chatfab{right:max(16px,calc(50% - 264px))}}
+.sheet-card,.chatpanel,.modal,.dialog{border-radius:20px 20px 0 0}
+@media(min-width:900px){.chatpanel{border-radius:20px}}
+.sheet{-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+/* ===== Home ===== */
+.home{max-width:560px;margin:0 auto!important;padding-top:14px}
+.home .lnk::after{content:none}
+.home .lnk svg,.hhelp .lnk svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-2px}
+.ahero{position:relative;contain:paint;border-radius:var(--radius);overflow:hidden;background:#111827;color:#fff;box-shadow:var(--shadow-card);min-height:268px;isolation:isolate}
+.ah-img{position:absolute;inset:0;background:url(images/atrium.webp) center 35%/cover;opacity:.6;z-index:-2}
+.ahero::before{content:"";position:absolute;inset:0;background:linear-gradient(to top,#1A0614 8%,rgba(43,10,32,.72) 52%,rgba(0,0,0,0));z-index:-1}
+.ah-in{min-height:268px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+.ah-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ahero .spill{white-space:nowrap;flex-wrap:nowrap;background:rgba(255,255,255,.95);color:#111827;border:0;border-radius:999px;padding:5px 12px;gap:7px;font-size:11px;box-shadow:0 1px 2px rgba(0,0,0,.15);-webkit-backdrop-filter:none;backdrop-filter:none}
+.ahero .spill b{color:#B91C1C;font-weight:800}
+.ahero .spill.on b{color:#047857}
+.ahero .spill i{background:#DC2626}
+.ahero .spill.on i{background:#10B981}
+.ahero .spill .tnum{color:#4B5563;font-weight:500}
+.ah-jp{white-space:nowrap;font-size:11px;font-weight:500;letter-spacing:.12em;color:rgba(255,255,255,.85);font-family:var(--f-jp)}
+.ah-jp .season{margin-left:6px;opacity:.9}
+.ah-t{font-size:clamp(22px,6vw,27px);font-weight:800;line-height:1.2;margin:0 0 12px;color:#fff;text-wrap:balance}
+.ahero .who{font-size:13px;color:rgba(255,255,255,.85);margin:-6px 0 10px}
+.ahero .hsearch{display:flex;align-items:center;gap:2px;background:var(--surface);border-radius:16px;padding:6px;margin:0;box-shadow:0 10px 20px -8px rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.2)}
+.hs-i{display:grid;place-items:center;padding:0 4px 0 8px;color:var(--muted)}
+.hs-i svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round}
+.ahero .hsearch input{flex:1;min-width:0;border:0!important;background:transparent!important;box-shadow:none!important;padding:8px 4px;min-height:40px;color:var(--ink);font-size:15px;border-radius:0!important}
+.ahero .hsearch .mic{background:none;color:var(--muted);width:40px;height:40px;border:0;border-radius:10px}
+.ahero .hsearch .mic:hover{color:var(--brand)}
+.ahero .hsearch .hs-go{width:40px;height:40px;border-radius:12px;background:var(--brand-fill);color:#fff;flex:none}
+.ahero .hsearch .hs-go:hover{background:var(--brand-fill-hover)}
+.ahero .hsearch svg{width:18px;height:18px}
+#hsug:not(:empty){margin-top:8px}
+#hsug .sug{border-radius:12px;box-shadow:var(--shadow-card)}
+.hchips{display:flex;flex-wrap:nowrap;gap:8px;overflow-x:auto;scrollbar-width:none;margin:14px -14px 0;padding:2px 14px 4px}
+.hchips::-webkit-scrollbar{display:none}
+.hchips button{flex:none;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px!important;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:12px;font-weight:600;cursor:pointer;min-height:40px;box-shadow:none}
+.hchips button:hover{border-color:var(--brand)}
+.hchips .em{font-size:14px;line-height:1}
+#homepark{margin-top:20px}
+.hpark{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow-card);--gc:#10B981;--gt:#047857}
+.hpark.st-warn{--gc:#F59E0B;--gt:#B45309}.hpark.st-bad{--gc:#EF4444;--gt:#B91C1C}
+:root[data-theme=dark] .hpark{--gt:#34D399}:root[data-theme=dark] .hpark.st-warn{--gt:#FBBF24}:root[data-theme=dark] .hpark.st-bad{--gt:#F87171}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .hpark{--gt:#34D399}:root:not([data-theme=light]) .hpark.st-warn{--gt:#FBBF24}:root:not([data-theme=light]) .hpark.st-bad{--gt:#F87171}}
+.hp-top{display:flex;align-items:center;gap:8px}
+.hp-p{width:28px;height:28px;border-radius:8px;background:var(--stone);color:var(--gt);display:grid;place-items:center;font-weight:800;font-size:12px}
+.hp-h{margin:0;font-family:var(--f-body);font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);flex:1}
+.hp-src{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;background:var(--stone);color:var(--muted);font-size:10px;font-weight:600}
+.hp-src svg{width:11px;height:11px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round}
+.hp-mid{display:flex;align-items:center;gap:16px;margin:14px 0}
+.hp-gauge{position:relative;width:84px;height:50px;flex:none}
+.hp-gauge svg{width:100%;height:100%;overflow:visible}
+.hp-gauge path{fill:none;stroke-width:10;stroke-linecap:round}
+.hp-gauge .g0{stroke:var(--stone)}
+:root[data-theme=dark] .hp-gauge .g0{stroke:#374151}
+.hp-gauge .g1{stroke:var(--gc);stroke-dasharray:var(--pct) 100;transition:stroke-dasharray .6s var(--ease-out,ease)}
+.hp-gauge span{position:absolute;left:0;right:0;bottom:-2px;text-align:center;font-size:12px;font-weight:800;color:var(--gt)}
+.hp-num{flex:1;min-width:0}
+.hp-num b{font-family:var(--f-display);font-size:26px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+.hp-num>div:first-child span{font-size:12px;font-weight:500;color:var(--muted)}
+.hp-bar{height:6px;border-radius:999px;background:var(--stone);overflow:hidden;margin-top:6px}
+.hp-bar i{display:block;height:100%;width:calc(var(--pct) * 1%);background:var(--gc);border-radius:999px}
+.hp-cap{font-size:11px;margin-top:4px}
+.hp-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding-top:10px;border-top:1px solid var(--line)}
+.hp-chips{display:flex;flex-wrap:wrap;gap:6px}
+.hp-best,.hp-alt{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:8px;font-size:11px;font-weight:600}
+.hp-best{background:var(--soft);color:var(--brand)}
+.hp-best svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2}
+.hp-alt{background:var(--stone);color:var(--ink);font-weight:500}
+.hp-go{font-size:12px}
+.hstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.hk{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:12px 10px;box-shadow:var(--shadow-card);display:flex;flex-direction:column;min-width:0}
+.hk-i{width:28px;height:28px;border-radius:8px;background:var(--soft);color:var(--brand);display:grid;place-items:center;margin-bottom:10px}
+.hk-i svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hk b{font-family:var(--f-display);font-size:15px;font-weight:800;line-height:1.1;color:var(--ink);white-space:nowrap}
+.hk>span:last-child{font-size:10px;font-weight:600;color:var(--muted);margin-top:3px}
+.hplan{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;padding:16px;border-radius:var(--radius);border:1px solid var(--soft-line);background:linear-gradient(90deg,var(--soft),var(--surface) 55%,color-mix(in srgb,var(--soft) 70%,#FCE7F4));box-shadow:var(--shadow-card)}
+:root[data-theme=dark] .hplan{background:linear-gradient(90deg,#2A1223,#1F2937 55%,#24101E)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .hplan{background:linear-gradient(90deg,#2A1223,#1F2937 55%,#24101E)}}
+.hplan h3{margin:2px 0;font-size:16px;font-weight:700}
+.hplan p{margin:0;font-size:12px;color:var(--muted);line-height:1.5}
+.hplan .btn{flex:none;min-height:42px;padding:0 14px;font-size:12px}
+.home #noticebox:not(:empty){margin-top:12px}
+.hbento{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hbt-col{display:grid;grid-template-rows:1fr 1fr;gap:12px;height:224px}
+.hbt{position:relative;contain:paint;border:0;padding:0;border-radius:var(--radius);overflow:hidden;cursor:pointer;text-align:left;color:#fff;font:inherit;background:#111827 var(--img) center/cover;box-shadow:var(--shadow-card);isolation:isolate;display:block;min-height:0}
+.hbento .hbt{margin:0}.hbt-a{height:224px}
+.hbt::before{content:"";position:absolute;inset:0;background:inherit;background-size:cover;transition:transform .5s var(--ease-out,ease);z-index:-2}
+.hbt:hover::before{transform:scale(1.05)}
+.hbt::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.85),rgba(0,0,0,.3) 55%,transparent);z-index:-1}
+.hbt-n{position:absolute;top:10px;left:10px;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.95);color:#111827;font-size:10px;font-weight:700}
+.hbt-b .hbt-n,.hbt-c .hbt-n{left:auto;right:10px}
+.hbt-t{position:absolute;left:12px;right:12px;bottom:10px;display:flex;flex-direction:column;gap:1px}
+.hbt-t .jp{font-size:10px;color:rgba(255,255,255,.8)}
+.hbt-t b{font-family:var(--f-display);font-size:15px;font-weight:700;line-height:1.2}
+.hbt-b .hbt-t b,.hbt-c .hbt-t b{font-size:14px}
+.hbt-t>span:last-child{font-size:11px;color:rgba(255,255,255,.85);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hcrave{margin-top:12px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px;box-shadow:var(--shadow-card)}
+.hc-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:10px}
+.hc-grid .brow{width:auto;min-width:0;margin:0;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:9px 12px;border-radius:12px;background:var(--field);border:1px solid var(--line);font-size:12px;font-weight:600;color:var(--ink);min-height:44px;text-align:left}
+.hc-grid .brow:last-child:nth-child(odd){grid-column:1/-1}
+.hc-grid .brow:hover{background:var(--soft);color:var(--ink)}
+.hc-grid .brow>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hc-grid .brow b{color:var(--brand);font-size:11px;font-weight:800}
+.home .cwrap{margin:0}
+.home .hscroll{gap:12px;padding:2px 14px 10px;margin:0 -14px}
+.pwrap{position:relative;flex:none;width:160px;scroll-snap-align:start}
+.home .pcard{width:100%;min-height:0;padding:12px;gap:4px;justify-content:flex-start;border-radius:var(--radius)!important}
+.home .pcard .av{width:40px;height:40px;border-radius:12px;margin-bottom:6px;font-size:13px}
+.home .pcard b{font-size:13px;font-weight:700;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.home .pcard .muted{font-size:11px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.home .pcard .badge{margin-top:6px}
+.pwrap .heart{position:absolute;top:8px;right:8px}
+.hfloor{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px;box-shadow:var(--shadow-card)}
+.hfloor .tower{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;background:var(--stone);padding:4px;border-radius:12px}
+.hfloor .tfloor{border:0!important;border-radius:9px!important;background:transparent;justify-content:center;padding:8px 2px;margin:0;box-shadow:none!important;min-height:40px}
+.hfloor .tfloor b{min-width:0;font-size:13px;font-weight:700;color:var(--muted);transform:none!important}
+.hfloor .tfloor[aria-pressed=true]{background:var(--surface)!important;box-shadow:0 1px 3px rgba(17,24,39,.12)!important}
+.hfloor .tfloor[aria-pressed=true] b{color:var(--brand)}
+.hfloor .fpanel{border:0!important;box-shadow:none!important;padding:14px 2px 0;min-height:0;background:none}
+.hfloor .fbig{font-size:30px;font-weight:800;color:var(--ink)}
+.hfloor .hb{all:unset;display:grid;grid-template-columns:110px 1fr 32px;gap:8px;align-items:center;margin:8px 0;font-size:12px;font-weight:600}
+.hfloor .hb .b{height:8px;border-radius:999px;background:var(--brand-fill);width:var(--value)}
+.hfloor .hb b{text-align:right;color:var(--muted)}
+.hhelp{margin-top:var(--sec);background:#111827;color:#fff;border-radius:var(--radius);padding:20px;box-shadow:var(--shadow-card)}
+:root[data-theme=dark] .hhelp{background:#161E2E;border:1px solid var(--line)}
+.hhelp .eyebrow{color:#F472B6}
+.hhelp .sech{color:#fff;font-size:20px;margin-bottom:6px}
+.hh-row{padding:14px 0;border-top:1px solid #1F2937}
+.hh-row:first-of-type{border-top:0}
+.hh-row h4{display:flex;align-items:center;gap:8px;margin:0 0 4px;font-family:var(--f-body);font-size:14px;font-weight:700;color:#fff}
+.hh-row h4 svg{width:16px;height:16px;stroke:#F472B6;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.hh-row p{margin:0;font-size:12px;line-height:1.6;color:#9CA3AF}
+.hh-row p b{color:#fff}
+.hhelp .lnk{color:#F9A8D4;font-size:12px;padding:6px 0 0}
+.hh-links{display:flex;flex-wrap:wrap;gap:4px 16px;padding-top:12px;border-top:1px solid #1F2937}
+.hh-links .lnk{color:#D1D5DB}
+.hh-links .lnk:hover{color:#fff}
+@media(max-width:360px){.hstats{grid-template-columns:1fr 1fr}.hbt-t>span:last-child{display:none}}
+.segx.has-ind::before{top:5px;bottom:5px;border-radius:12px;background:var(--inverse-bg);box-shadow:0 1px 2px rgba(17,24,39,.15)}
+:root[data-theme=dark] .segx.has-ind::before{background:var(--brand-fill)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .segx.has-ind::before{background:var(--brand-fill)}}
+.rseg.has-ind::before{background:var(--brand-fill)!important}
+.segx button,.segx button:hover{border:0!important;box-shadow:none!important}
+.segx.ind-ready button:not([aria-pressed=true]):hover{background:var(--hover-bg)}
+.segx.ind-ready button[aria-pressed=true]{background:transparent!important}
+.sitefoot{background:transparent;border-top:1px solid var(--line);padding:18px 16px calc(18px + var(--tabh,0px))}
+.sitefoot a,.sitefoot button{color:var(--muted);font-weight:600;font-size:13px}
+.sitefoot a:hover,.sitefoot button:hover{color:var(--brand)}
+.spot{background:linear-gradient(135deg,var(--soft),var(--surface))!important;border-color:var(--soft-line)!important}
+.occgrid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.occ{padding:14px;min-height:96px;gap:4px}
+.occ b{font-family:var(--f-display);font-size:15px;font-weight:700}
+.occ span{font-size:12px;color:var(--muted);line-height:1.45}
+.occ[aria-pressed=true]{border-color:var(--brand)!important;background:var(--soft)!important}
+.pwrap .heart{width:32px;height:32px;min-width:32px;min-height:32px;border-radius:10px;background:transparent;border:0;color:var(--muted);display:grid;place-items:center;padding:0}
+.pwrap .heart.on,.pwrap .heart:hover{color:var(--brand)}
+.pwrap .heart svg{width:18px;height:18px;stroke:currentColor;stroke-width:2}
+/* parking page details from the example */
+.pkbest{border-left:4px solid #10B981!important}
+.pkbest.st-filling{border-left-color:#F59E0B!important}.pkbest.st-almost,.pkbest.st-full{border-left-color:#EF4444!important}
+@media(prefers-reduced-motion:reduce){.hbt::before,.hp-gauge .g1,.logo-tile{transition:none}}
 </style>
 </head>
 <body>
-<header><div class="bar"><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><rect class="lg-bg" x="1.5" y="1.5" width="45" height="45" rx="8"/><path class="lg-fg" d="M15 20h18a1.5 1.5 0 0 1 1.5 1.6l-1 15A2 2 0 0 1 31.5 38h-15a2 2 0 0 1-2-1.9l-1-15A1.5 1.5 0 0 1 15 20z"/><path class="lg-ln" d="M18.5 20v-2.5a5.5 5.5 0 0 1 11 0V20" fill="none" stroke-width="2.5" stroke-linecap="round"/><path class="lg-tick" d="M19.5 29l3.3 3.3L29 26" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><h1>AEON Mall BSD City<small>Reports and parking</small></h1><div class="hbtns"><button class="hbtn" data-act="view" data-v="account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span class="hlabel">Sign in</span></button><button class="hbtn" id="langbtn" data-act="lang" aria-label="Change language"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span id="langtxt">EN</span></button><button class="hbtn" id="themebtn" data-act="theme" aria-label="Switch theme"></button></div></div></header>
+<header><div class="bar"><button type="button" class="brand" data-act="view" data-v="home" aria-label="AEON Mall BSD City home"><span class="logo-tile" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></span><h1><span translate="no">AEON Mall <span class="b">BSD City</span></span><small>Reports and parking</small></h1></button><div class="hbtns"><button class="hbtn" data-act="view" data-v="account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span class="hlabel">Sign in</span></button><button class="hbtn" id="langbtn" data-act="lang" aria-label="Change language"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span id="langtxt">EN</span></button><button class="hbtn" id="themebtn" data-act="theme" aria-label="Switch theme"></button></div></div></header>
 <div id="offline" class="hidden offbar">You are offline. The store directory still works. Parking and reports need an internet connection.</div>
 <noscript><div class="noscript">This app needs JavaScript to show live parking, the store directory and reports. AEON Mall BSD City is at Jl. BSD Raya Utama, Sampora, Cisauk, Tangerang, Banten 15345. Customer service: 021 2916 8585.</div></noscript>
 <main id="app"><div class="sk h-150"></div><div class="sk h-96 mt-3"></div><div class="sk h-96 mt-3"></div></main>
@@ -1135,7 +1382,6 @@ header.hdr-hide{transform:translateY(-100%)}
 <button data-act="view" data-v="home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg><span>Home</span></button>
 <button data-act="view" data-v="parking"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M9.5 17V7.5h3.2a2.8 2.8 0 0 1 0 5.6H9.5"/></svg><span>Parking</span></button>
 <button data-act="view" data-v="report"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg><span>Report</span></button>
-<button data-act="view" data-v="lost"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><span>Lost &amp; Found</span></button>
 <button data-act="view" data-v="plan"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/></svg><span>Plan</span></button>
 <button data-act="view" data-v="stores"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg><span>Explore</span></button>
 </nav>
@@ -1392,6 +1638,7 @@ setInterval(() => {
   if (!PUBVIEWS.includes(view)) return; const P = simRows(simBase);
   if ($("parkbox")) $("parkbox").innerHTML = parkBox(P);
   if ($("parksum")) $("parksum").innerHTML = parkSummary(P);
+  if ($("homepark")) $("homepark").innerHTML = homePark(P);
   if ($("simfree")) $("simfree").textContent = P.filter(l => l.vehicle === "car").reduce((n, l) => n + l.free, 0).toLocaleString("en-US");
   if (LANG !== "en") applyLang();
 }, 2500);
@@ -1627,39 +1874,59 @@ function heroSpot(d, free, cap) {
   const park = cap ? "<button class='spot-park' data-act='view' data-v='parking'><span class='tnum' id='simfree'>" + free.toLocaleString("en-US") + "</span><span>car spaces free of " + cap.toLocaleString("en-US") + "</span></button>" : "";
   return "<aside class='ehero-spot'>" + (img ? "<div class='spot-img' style=\"background-image:url(" + cssUrl(img) + ")\"></div>" : "") + "<div class='spot-in'>" + main + "</div>" + park + "</aside>";
 }
+/* Home: a stack of rounded cards (hero, chips, live parking, stats, plan, bento, cravings, top picks, floors, help) */
+const SV = (d, w) => "<svg viewBox='0 0 24 24' aria-hidden='true'" + (w ? " class='" + w + "'" : "") + ">" + d + "</svg>";
+const HI = {
+  arrow: SV("<path d='M5 12h14M13 6l6 6-6 6'/>"), search: SV("<circle cx='11' cy='11' r='6.5'/><path d='M20 20l-4.2-4.2'/>"),
+  store: SV("<path d='M4 9l1.5-5h13L20 9'/><path d='M4 9a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0A2.7 2.7 0 0 0 20 9'/><path d='M5 12v8h14v-8'/>"),
+  layers: SV("<path d='M12 3l9 5-9 5-9-5z'/><path d='M3 13l9 5 9-5'/>"), car: SV("<path d='M5 16V11l2-5h10l2 5v5'/><path d='M3 16h18v3H3z'/><circle cx='7.5' cy='13' r='.6'/><circle cx='16.5' cy='13' r='.6'/>"),
+  clock: SV("<circle cx='12' cy='12' r='9'/><path d='M12 7v5l3 2'/>"), spark: SV("<path d='M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z'/>"),
+  pin: SV("<path d='M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z'/><circle cx='12' cy='9.5' r='2.5'/>"), bus: SV("<rect x='4' y='3' width='16' height='14' rx='3'/><path d='M4 11h16M8 21v-4M16 21v-4'/>"),
+  park: SV("<circle cx='12' cy='12' r='9'/><path d='M10 16.5V8h2.8a2.6 2.6 0 0 1 0 5.2H10'/>"), access: SV("<circle cx='12' cy='4.5' r='1.8'/><path d='M6 8.5h12M12 8.5v6M9 21l3-6.5 3 6.5'/>")
+};
+const homeKpi = (ic, n, l, cnt) => "<div class='hk'><span class='hk-i'>" + ic + "</span><b class='tnum" + (cnt ? " cnt' data-n='" + cnt : "") + "'>" + (cnt ? "0" : n) + "</b><span>" + l + "</span></div>";
+function homePark(P) {
+  const cars = P.filter(l => l.vehicle === "car"), free = cars.reduce((n, l) => n + l.free, 0), cap = cars.reduce((n, l) => n + l.capacity, 0);
+  if (!cap) return "<div class='hpark'><div class='hp-top'><span class='hp-p'>P</span><h3 class='hp-h'>Live parking</h3></div><p class='muted'>No parking data yet.</p><button class='lnk hp-go' data-act='view' data-v='parking'>Find parking " + HI.arrow + "</button></div>";
+  const pct = Math.round(free / cap * 100), st = pct > 40 ? "ok" : pct > 15 ? "warn" : "bad", best = bestSpot(cars), sp = getSpot();
+  const live = cars.some(l => l.source === "sensor"), others = cars.filter(l => l !== best && l.free > 0).sort((a, b) => b.free - a.free).slice(0, 1);
+  return "<div class='hpark st-" + st + "' style='--pct:" + pct + "'><div class='hp-top'><span class='hp-p'>P</span><h3 class='hp-h'>Live parking</h3><span class='hp-src'>" + HI.clock + "<span>" + (live ? "Live" : SIM ? "Demo data" : "Updated by staff") + "</span></span></div>" +
+    "<div class='hp-mid'><div class='hp-gauge'><svg viewBox='0 0 100 55' aria-hidden='true'><path class='g0' d='M10 50A40 40 0 0 1 90 50' pathLength='100'/><path class='g1' d='M10 50A40 40 0 0 1 90 50' pathLength='100'/></svg><span class='tnum'>" + pct + "%</span></div>" +
+    "<div class='hp-num'><div><b class='tnum' id='simfree'>" + free.toLocaleString("en-US") + "</b> <span>car spaces free</span></div><div class='hp-bar'><i></i></div><div class='muted hp-cap'><span>of</span> <span class='tnum'>" + cap.toLocaleString("en-US") + "</span></div></div></div>" +
+    "<div class='hp-foot'><div class='hp-chips'>" + (best ? "<span class='hp-best'>" + HI.spark + "<span>Best:</span> <span translate='no'>" + esc(best.level) + "</span> <span class='tnum'>(" + best.free + ")</span></span>" : "") + others.map(l => "<span class='hp-alt'><span translate='no'>" + esc(l.level) + "</span> <span class='tnum'>(" + l.free + ")</span></span>").join("") +
+    (sp ? "<span class='hp-alt'>Your car: <span translate='no'>" + esc(sp.level) + "</span></span>" : "") + "</div><button class='lnk hp-go' data-act='view' data-v='parking'>Find parking " + HI.arrow + "</button></div></div>";
+}
 async function homeView() {
   const d = await pubData(), who = role === "tenant" && profile ? profile.store : (user ? user.email : "");
-  const cars = d.P.filter(l => l.vehicle === "car"), free = cars.reduce((n, l) => n + l.free, 0), cap = cars.reduce((n, l) => n + l.capacity, 0);
-  const chips = [["dessert", "Dessert"], ["savoury", "Savoury"], ["salty", "Salty snack"], ["drinks", "Drinks"], ["fashion", "Fashion"], ["movies", "Movies"]].map(([k, l]) => "<button data-act='quickplan' data-k='" + k + "'>" + l + "</button>").join("");
-  const hero = "<section class='ehero season-" + season().c + "' aria-label='Welcome'><div class='ehero-bg' aria-hidden='true'></div><div class='ehero-in'><div class='ehero-main'>" + statusPill() +
-    "<div class='ehero-jp' lang='ja' aria-hidden='true'>いらっしゃいませ<span class='season'>" + season().k + "</span></div><h2 class='ehero-t' lang='en'>AEON Mall <span>BSD City</span></h2><p class='ehero-s'><span>" + greet() + "</span>" + (LANG === "ja" ? "。" : ". ") + "<span>What would you like to do today?</span></p>" + (who ? "<div class='who'>Welcome back, <b>" + esc(who) + "</b></div>" : "") +
-    "<div class='hsearch'><input type='text' id='hq' placeholder='Search a store name' autocomplete='off' aria-label='Search a store name'>" + micBtn("hq") + "<button data-act='hsearch' aria-label='Search'>" + ICON.lost + "</button></div><div id='hsug'></div><div class='hchips' id='hchips'>" + chips + "</div></div>" +
-    heroSpot(d, free, cap) + "</div></section>";
-  const floors = STORE_OBJ.filter(x => x.floor !== "n/a").length;
-  const glance = "<div class='glance rvl'><div><b class='cnt tnum' data-n='" + STORE_OBJ.length + "'>0</b><span>stores</span></div><div><b class='tnum'>GF–3F</b><span>four floors</span></div>" +
-    (cap ? "<div><b class='cnt tnum' data-n='" + cap + "'>0</b><span>car spaces</span></div>" : "") + "<div><b class='tnum'>" + MALL_HOURS.split(";")[0].replace("-", "–") + "</b><span>opening hours</span></div></div>";
+  const cars = d.P.filter(l => l.vehicle === "car"), cap = cars.reduce((n, l) => n + l.capacity, 0);
+  const chips = [["dessert", "🍰", "Dessert"], ["savoury", "🍜", "Savoury"], ["salty", "🥨", "Salty snack"], ["drinks", "🧋", "Drinks"], ["fashion", "👕", "Fashion"], ["movies", "🎬", "Movies"]].map(([k, e, l]) => "<button data-act='quickplan' data-k='" + k + "'><span class='em' aria-hidden='true'>" + e + "</span><span>" + l + "</span></button>").join("");
+  const hero = "<section class='ahero season-" + season().c + "' aria-label='Welcome'><div class='ah-img' aria-hidden='true'></div><div class='ah-in'><div class='ah-top'>" + statusPill() + "<span class='ah-jp' lang='ja'>いらっしゃいませ<span class='season'>" + season().k + "</span></span></div>" +
+    "<div class='ah-bot'><h2 class='ah-t'><span>" + greet() + "</span>" + (LANG === "ja" ? "。" : "!") + "<br><span>What would you like to explore today?</span></h2>" + (who ? "<div class='who'>Welcome back, <b>" + esc(who) + "</b></div>" : "") +
+    "<div class='hsearch'><span class='hs-i'>" + HI.search + "</span><input type='text' id='hq' placeholder='Search a store name' autocomplete='off' aria-label='Search a store name'>" + micBtn("hq") + "<button class='hs-go' data-act='hsearch' aria-label='Search'>" + HI.arrow + "</button></div><div id='hsug'></div></div></div></section>";
+  const chipRow = "<div class='hchips' id='hchips'>" + chips + "</div>";
+  const stats = "<div class='hstats rvl'>" + homeKpi(HI.store, "", "Stores", STORE_OBJ.length) + homeKpi(HI.layers, "GF–3F", "Floors") + (cap ? homeKpi(HI.car, "", "Car spaces", cap) : "") + homeKpi(HI.clock, MALL_HOURS.split(";")[0].replace(/:00/g, "").replace("-", "–"), "Hours") + "</div>";
+  const planCard = "<div class='hplan rvl'><div><div class='eyebrow'>Plan your visit</div><h3>What are you craving today?</h3><p>Tell us your mood and we will suggest where to go, floor by floor.</p></div><button class='btn hp-btn' data-act='view' data-v='plan'>Plan my visit</button></div>";
   const food = STORE_OBJ.filter(x => x.cat === "FOOD"), cnt = c => STORE_OBJ.filter(x => x.cat === c).length;
-  const bento = "<div class='bento'>" +
-    "<button class='bt bt-a' data-act='homecat' data-c='FOOD' style='--img:url(images/food-culture.webp)'><span class='jp' lang='ja'>美食</span><b>Eat and drink</b><span>" + food.length + " restaurants, cafes and sweet shops</span><span class='go'>Find food</span></button>" +
-    "<div class='bt bt-b'><div class='eyebrow'>Popular cravings</div>" + FOOD_SUBS.map(s => { const n = food.filter(x => x.sub === s).length; return n ? "<button class='brow' data-act='homesub' data-c='FOOD' data-s='" + esc(s) + "'><span>" + s + "</span><span class='tnum'>" + n + "</span></button>" : ""; }).join("") + "</div>" +
-    "<button class='bt bt-c' data-act='homecat' data-c='FASHION' style='--img:url(images/atrium.webp)'><span class='jp' lang='ja'>ショッピング</span><b>Shop</b><span>Fashion, beauty, books and gifts</span></button>" +
-    "<button class='bt bt-d' data-act='homecat' data-c='ENTERTAINMENT' style='--img:url(images/evening.webp)'><span class='jp' lang='ja'>エンタメ</span><b>Cinema and play</b><span>Cinema, games and play</span></button></div>";
+  const tile = (cls, c, img, jp, t, sub, n) => "<button class='hbt " + cls + "' data-act='homecat' data-c='" + c + "' style='--img:url(images/" + img + ")'><span class='hbt-n'><span class='tnum'>" + n + "</span> <span>stores</span></span><span class='hbt-t'><span class='jp' lang='ja'>" + jp + "</span><b>" + t + "</b><span>" + sub + "</span></span></button>";
+  const EMO = {"Japanese and Korean": "🍣", "Cafes and drinks": "☕", "Desserts, bakery and snacks": "🧁", "Indonesian": "🍛", "Western and fast food": "🍔"};
+  const bento = "<div class='hbento'>" + tile("hbt-a", "FOOD", "food-culture.webp", "美食", "Eat and drink", "Restaurants, cafes and sweet shops", food.length) +
+    "<div class='hbt-col'>" + tile("hbt-b", "FASHION", "atrium.webp", "ショッピング", "Shop", "Fashion, beauty, books and gifts", cnt("FASHION") + cnt("GOODS")) + tile("hbt-c", "ENTERTAINMENT", "evening.webp", "エンタメ", "Cinema and play", "Cinema, games and play", cnt("ENTERTAINMENT")) + "</div></div>" +
+    "<div class='hcrave'><div class='eyebrow'>Popular cravings</div><div class='hc-grid'>" + FOOD_SUBS.map(s => { const n = food.filter(x => x.sub === s).length; return n ? "<button class='brow' data-act='homesub' data-c='FOOD' data-s='" + esc(s) + "'><span><span class='em' aria-hidden='true'>" + (EMO[s] || "") + "</span> <span>" + s + "</span></span><b class='tnum'>" + n + "</b></button>" : ""; }).join("") + "</div></div>";
   const dine = sec("Shop, eat, play", "Everything under one roof", bento);
   const top = FEATURED.map(n => STORE_OBJ.find(x => x.name === n)).filter(Boolean);
-  const topSec = sec("Top picks", "Well-known stores", carousel(top.map(x => "<button class='pcard' data-act='planstore' data-i='" + x.i + "'>" + av(x) + "<span class='badge floor f-" + fcls(x.floor) + "'>" + floorTag(x.floor) + "</span><b>" + sn(x.name) + "</b><span class='muted'>" + x.sub + "</span></button>").join("")));
-  const catSec = sec("Explore", "Browse by category", "<div class='elist'>" + Object.keys(CATS).map((c, i) => "<button class='erow' data-act='homecat' data-c='" + c + "'><span class='en tnum'>0" + (i + 1) + "</span><span class='et'><b>" + CATS[c][0] + "</b><span>" + CATS[c][1] + "</span></span><span class='ec tnum'>" + cnt(c) + " stores</span><span class='ea' aria-hidden='true'>&rarr;</span></button>").join("") +
-    "<button class='erow' data-act='view' data-v='map'><span class='en tnum'>0" + (Object.keys(CATS).length + 1) + "</span><span class='et'><b>Mall map</b><span>Find your way</span></span><span class='ec'></span><span class='ea' aria-hidden='true'>&rarr;</span></button></div>");
-  const tower = "<div class='towerwrap'><div class='tower'>" + ["3MF", "3F", "2F", "1F", "GF"].map(f => "<button class='tfloor f-" + fcls(f) + (f === "3MF" ? " mez" : "") + "' data-act='tsel' data-f='" + f + "' aria-pressed='" + (f === towerSel) + "'><b>" + f + "</b><span class='muted'>" + FLOOR_NAME[f] + "</span><span class='badge'>" + STORE_OBJ.filter(x => x.floor === f).length + "</span></button>").join("") + "</div><div class='fpanel' id='towerpanel'>" + towerPanel(towerSel) + "</div></div>";
+  const topSec = "<div class='sec rvl'><div class='sec-hd'><div><div class='eyebrow'>Top picks<span class='jp' lang='ja'>おすすめ</span></div><h3 class='sech'>Well-known stores</h3></div><button class='lnk' data-act='view' data-v='stores'>See all</button></div>" +
+    carousel(top.map(x => "<div class='pwrap'><button class='pcard' data-act='planstore' data-i='" + x.i + "'>" + av(x) + "<b>" + sn(x.name) + "</b><span class='muted'>" + x.sub + "</span><span class='badge floor f-" + fcls(x.floor) + "'>" + floorTag(x.floor) + "</span></button><button class='heart" + (FAV.includes(x.key) ? " on" : "") + "' data-act='fav' data-i='" + x.i + "' aria-label='Save to favourites'>" + HEART(FAV.includes(x.key)) + "</button></div>").join("")) + "</div>";
+  const tower = "<div class='hfloor'><div class='tower'>" + ["GF", "1F", "2F", "3F", "3MF"].map(f => "<button class='tfloor f-" + fcls(f) + (f === "3MF" ? " mez" : "") + "' data-act='tsel' data-f='" + f + "' aria-pressed='" + (f === towerSel) + "' aria-label='" + esc(FLOOR_NAME[f]) + "'><b>" + f + "</b></button>").join("") + "</div><div class='fpanel' id='towerpanel'>" + towerPanel(towerSel) + "</div></div>";
   const flSec = sec("Find your way", "Browse by floor", tower);
-  const vcol = (t, body, act) => "<div class='vcol'><h4>" + t + "</h4><div class='vbody'>" + body + "</div>" + act + "</div>";
-  const vbtn = (v, t) => "<button class='lnk' data-act='view' data-v='" + v + "'>" + t + "</button>";
-  const visit = "<section class='vband rvl'><div class='vband-in'><div class='eyebrow'>Visit info<span class='jp' lang='ja'>ご案内</span></div><h3 class='sech'>Help and visit info</h3><div class='vgrid'>" +
-    vcol("Getting here", "<span>" + esc(MALL.addr) + "</span>", vbtn("getting", "Directions, toll, train and shuttle")) +
-    vcol("Parking", "<span id='parksum'>" + parkSummary(d.P) + "</span>", vbtn("parking", "See free parking spaces")) +
-    vcol("BSD Link shuttle bus (free)", "<span>A free shuttle run by Sinarmas Land. The shelter is across from Lobby Natsu, near the North parking.</span>", vbtn("getting", "How to get here")) +
-    vcol("Facilities", "<span>Toilets, prayer rooms, lifts and ATMs are marked on the mall map.</span>", vbtn("map", "Mall map")) +
-    "</div><div class='vlinks'>" + vbtn("report", "Report a problem") + vbtn("lost", "Lost and found") + "<button class='lnk hidden' id='installbtn' data-act='install'>Install the app</button>" + vbtn("account", user ? "Dashboard" : "Staff and tenants") + "</div></div></section>";
-  return hero + glance + dine + "<div id='noticebox'>" + noticesBox(d.N) + "</div>" + topSec + catSec + flSec + visit;
+  const vrow = (ic, t, body, act) => "<div class='hh-row'><h4>" + ic + "<span>" + t + "</span></h4><p>" + body + "</p>" + act + "</div>";
+  const vbtn = (v, t) => "<button class='lnk' data-act='view' data-v='" + v + "'>" + t + " " + HI.arrow + "</button>";
+  const visit = "<section class='hhelp rvl'><div class='eyebrow'>Visit info<span class='jp' lang='ja'>ご案内</span></div><h3 class='sech'>Help and visit info</h3>" +
+    vrow(HI.pin, "Getting here", "<span>" + esc(MALL.addr) + "</span>", vbtn("getting", "Directions, toll, train and shuttle")) +
+    vrow(HI.park, "Parking", "<span id='parksum'>" + parkSummary(d.P) + "</span>", vbtn("parking", "See free parking spaces")) +
+    vrow(HI.bus, "BSD Link shuttle bus (free)", "<span>A free shuttle run by Sinarmas Land. The shelter is across from Lobby Natsu, near the North parking.</span>", vbtn("getting", "How to get here")) +
+    vrow(HI.access, "Facilities", "<span>Toilets, prayer rooms, lifts and ATMs are marked on the mall map.</span>", vbtn("map", "Mall map")) +
+    "<div class='hh-links'>" + vbtn("report", "Report a problem") + vbtn("lost", "Lost and found") + "<button class='lnk hidden' id='installbtn' data-act='install'>Install the app</button>" + vbtn("account", user ? "Dashboard" : "Staff and tenants") + "</div></section>";
+  return "<div class='home'>" + hero + chipRow + "<div id='homepark' class='rvl'>" + homePark(d.P) + "</div>" + stats + planCard + "<div id='noticebox'>" + noticesBox(d.N) + "</div>" + dine + topSec + flSec + visit + "</div>";
 }
 const plan = {acts: [], taste: "", cuisine: "any", more: {}, seed: 1, occ: ""};
 const ACTS = [["eat", "Eat or drink"], ["fashion", "Fashion"], ["beauty", "Beauty and health"], ["phones", "Phones and electronics"], ["kids", "Kids and family"], ["fun", "Movies and games"], ["services", "Banks and services"], ["grocery", "Groceries and home"]];
@@ -1720,7 +1987,8 @@ const myList = (d, kind) => { const M = d.M.filter(t => !kind || t.kind === kind
 async function reportView(mode) {
   const d = await pubData(), lost = mode === "lost", pf = prefillRef.v; prefillRef.v = "";
   const opts = lost ? "<option value='Lost item'>I lost something</option><option value='Found item'>I found something</option>" : GT_FAC.map(c => "<option>" + c + "</option>").join("");
-  return sentPanel() + "<div class='grid two'><div><h2>" + (lost ? "Lost and found" : "Report a problem") + "</h2><div class='muted mb-3'>" + (lost ? "Lost something, or found something someone may be looking for? Tell mall staff here. We check every report." : "Tell mall staff about a problem such as a broken escalator, a spill or a dirty toilet. We check every report.") + "</div>" +
+  const rseg = "<div class='segx rseg'><button data-act='view' data-v='report' aria-pressed='" + !lost + "'>" + ICON.report + "<span>Report a problem</span></button><button data-act='view' data-v='lost' aria-pressed='" + lost + "'>" + ICON.lost + "<span>Lost and found</span></button></div>";
+  return sentPanel() + rseg + "<div class='grid two'><div><h2>" + (lost ? "Lost and found" : "Report a problem") + "</h2><div class='muted mb-3'>" + (lost ? "Lost something, or found something someone may be looking for? Tell mall staff here. We check every report." : "Tell mall staff about a problem such as a broken escalator, a spill or a dirty toilet. We check every report.") + "</div>" +
     "<div class='panel'><h2>Send a report</h2><div class='muted'>Staff check every report before acting on it.</div>" +
     (role === "tenant" ? "<div class='muted mt-2'>Reporting as tenant: <b>" + esc(profile.store) + "</b>. Your reports go straight to mall staff.</div>" : "<label for='store'>Which store is it at? (optional)</label><input type='text' id='store' list='stores' placeholder='Start typing a store name' value='" + esc(pf) + "'><datalist id='stores'>" + STORES.map(x => "<option value='" + esc(x) + "'>").join("") + "</datalist>") +
     "<label for='cat'>" + (lost ? "What happened?" : "What are you reporting?") + "</label><select id='cat'>" + opts + "</select>" +
@@ -2233,6 +2501,7 @@ async function refreshPublic() {
   if ($("noticebox")) $("noticebox").innerHTML = noticesBox(d.N);
   if ($("parkbox")) $("parkbox").innerHTML = parkBox(d.P);
   if ($("parksum")) $("parksum").innerHTML = parkSummary(d.P);
+  if ($("homepark")) $("homepark").innerHTML = homePark(d.P);
   if ($("mybox")) $("mybox").innerHTML = myList(d, view === "lost" ? "lost" : "fac");
   applyLang();
 }
@@ -2560,7 +2829,7 @@ async function addNote(id) {
 /* ---------- Render and events ---------- */
 let navFocus = false; /* move screen-reader focus to the new page heading after a tab change */
 async function render() {
-  document.querySelectorAll(".tabs [data-act=view],.hbtn[data-act=view]").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === view || (b.dataset.v === "stores" && ["map", "saved"].includes(view))));
+  document.querySelectorAll(".tabs [data-act=view],.hbtn[data-act=view]").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === view || (b.dataset.v === "stores" && ["map", "saved"].includes(view)) || (b.dataset.v === "report" && view === "lost")));
   const ab = document.querySelector("[data-v=account]"); if (ab) ab.querySelector("span").textContent = user ? "Dashboard" : "Sign in";
   if (!sb && !ok) { $("app").innerHTML = SETUP; applyLang(); return; }
   const changed = lastView !== view; if (changed && view !== "account") await swapIn(SKEL, lastView, view);

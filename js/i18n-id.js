@@ -113,3 +113,8 @@ RX.push([/^(\d+) restaurants, cafes and sweet shops$/, m => m[1] + " restoran, k
 Object.assign(ID, {"AEON Supermarket": "Supermarket AEON", "Delicatessen": "Delikatesen", "Health & Beauty": "Kesehatan & Kecantikan", "AEON Bakery": "Toko Roti AEON", "Snack & Food": "Camilan & Makanan", "AEON Bicycle": "Sepeda AEON",
   "Ladies Wear": "Pakaian Wanita", "Cosmetics": "Kosmetik", "Mens Wear": "Pakaian Pria", "Ladies Shoes": "Sepatu Wanita", "Travel": "Perlengkapan Perjalanan",
   "Baby Apparel & Goods": "Pakaian & Perlengkapan Bayi", "Kids Apparel & Goods": "Pakaian & Perlengkapan Anak", "Toys & Hobbies": "Mainan & Hobi", "Stationery": "Alat Tulis", "Home Appliances": "Peralatan Rumah Tangga"});
+/* rounded home (v30) */
+Object.assign(ID, {"What would you like to explore today?": "Mau jelajahi apa hari ini?", "Live parking": "Parkir langsung", "car spaces free": "tempat mobil kosong", "of": "dari", "Best:": "Terbaik:", "Find parking": "Cari parkir",
+  "Live": "Langsung", "Demo data": "Data demo", "Updated by staff": "Diperbarui staf", "Stores": "Toko", "Floors": "Lantai", "Car spaces": "Tempat mobil", "Hours": "Jam buka", "See all": "Lihat semua",
+  "Tell us your mood and we will suggest where to go, floor by floor.": "Ceritakan suasana hati Anda dan kami sarankan tujuan, lantai demi lantai.", "Restaurants, cafes and sweet shops": "Restoran, kafe, dan toko manis",
+  "Your car:": "Mobil Anda:", "No parking data yet.": "Belum ada data parkir.", "AEON Mall BSD City home": "Beranda AEON Mall BSD City"});

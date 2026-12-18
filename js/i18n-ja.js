@@ -151,3 +151,8 @@ window.RXJA.push([/^Posted (.+)$/, m => { const x = m[1].trim(); let o = window.
 Object.assign(window.JA, {"AEON Supermarket": "イオンスーパーマーケット", "Delicatessen": "デリカテッセン", "Health & Beauty": "ヘルス＆ビューティー", "AEON Bakery": "イオンベーカリー", "Snack & Food": "スナック＆フード", "AEON Bicycle": "イオンバイク",
   "Ladies Wear": "レディースウェア", "Cosmetics": "化粧品", "Mens Wear": "メンズウェア", "Ladies Shoes": "レディースシューズ", "Travel": "トラベル用品",
   "Baby Apparel & Goods": "ベビー衣料・用品", "Kids Apparel & Goods": "キッズ衣料・用品", "Kidzoona": "キッズーナ", "Toys & Hobbies": "おもちゃ・ホビー", "Stationery": "文房具", "Home Appliances": "家電"});
+/* rounded home (v30) */
+Object.assign(window.JA, {"What would you like to explore today?": "今日はどこへ行きますか？", "Live parking": "駐車場の空き状況", "car spaces free": "台 空き", "of": "全", "Best:": "おすすめ：", "Find parking": "駐車場をさがす",
+  "Live": "リアルタイム", "Demo data": "デモデータ", "Updated by staff": "スタッフ更新", "Stores": "店舗", "Floors": "フロア", "Car spaces": "駐車台数", "Hours": "営業時間", "See all": "すべて見る",
+  "Tell us your mood and we will suggest where to go, floor by floor.": "気分を選ぶと、フロアごとにおすすめをご案内します。", "Restaurants, cafes and sweet shops": "レストラン・カフェ・スイーツ",
+  "Your car:": "お車：", "No parking data yet.": "駐車場データはまだありません。", "AEON Mall BSD City home": "AEON Mall BSD City ホーム"});
