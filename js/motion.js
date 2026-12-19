@@ -26,6 +26,10 @@
     s.classList.add("has-ind");
     if (segX) { s.classList.add("ind-now"); s.style.setProperty("--ind-x", segX[0]); s.style.setProperty("--ind-w", segX[1]); s.style.setProperty("--ind-o", "1"); }
     requestAnimationFrame(() => requestAnimationFrame(() => { s.classList.remove("ind-now"); place(s, s.querySelector("button[aria-pressed=true]"), !segX); s.classList.add("ind-ready"); segX = [s.style.getPropertyValue("--ind-x"), s.style.getPropertyValue("--ind-w")]; }));
+    /* measure again once the page has finished sliding in, and whenever the switch changes size (fonts, translations) */
+    const again = () => { if (s.isConnected) place(s, s.querySelector("button[aria-pressed=true]"), true); };
+    setTimeout(again, 520);
+    if ("ResizeObserver" in window) { let first = true; new ResizeObserver(() => { if (first) { first = false; return; } again(); }).observe(s); }
   };
   if (tabs) new MutationObserver(() => syncTabs(false)).observe(tabs, {subtree: true, attributes: true, attributeFilter: ["aria-pressed"]});
   addEventListener("resize", () => { syncTabs(true); const s = app.querySelector(".segx.has-ind"); if (s) place(s, s.querySelector("button[aria-pressed=true]"), true); }, {passive: true});

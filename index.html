@@ -1361,7 +1361,7 @@ label{font-size:12px;font-weight:700;color:var(--ink)}
 .occ{padding:14px;min-height:96px;gap:4px}
 .occ b{font-family:var(--f-display);font-size:15px;font-weight:700}
 .occ span{font-size:12px;color:var(--muted);line-height:1.45}
-.occ[aria-pressed=true]{border-color:var(--brand)!important;background:var(--soft)!important}
+.occ[aria-pressed=true]{border-color:var(--brand)!important;background:var(--soft)!important;color:var(--ink)!important}.occ[aria-pressed=true] span{color:var(--muted)}.occ[aria-pressed=true] .oc-f{color:var(--muted)}
 .pwrap .heart{width:32px;height:32px;min-width:32px;min-height:32px;border-radius:10px;background:transparent;border:0;color:var(--muted);display:grid;place-items:center;padding:0}
 .pwrap .heart.on,.pwrap .heart:hover{color:var(--brand)}
 .pwrap .heart svg{width:18px;height:18px;stroke:currentColor;stroke-width:2}
@@ -1369,6 +1369,187 @@ label{font-size:12px;font-weight:700;color:var(--ink)}
 .pkbest{border-left:4px solid #10B981!important}
 .pkbest.st-filling{border-left-color:#F59E0B!important}.pkbest.st-almost,.pkbest.st-full{border-left-color:#EF4444!important}
 @media(prefers-reduced-motion:reduce){.hbt::before,.hp-gauge .g1,.logo-tile{transition:none}}
+/* ===== Inner pages (v31): the same rounded card language as Home ===== */
+.page{max-width:560px;margin:0 auto!important;padding-top:14px}
+.page-wide{max-width:900px}
+.page>*+*{margin-top:14px}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;padding:0;margin:-1px}
+.page h2{font-size:22px;font-weight:800;margin:0}
+.page .muted{font-size:13px}
+.page .panel{padding:16px}
+.page .panel h3{font-size:16px;font-weight:700;margin:0 0 4px}
+.page svg[aria-hidden]{stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* photo header */
+.phero{position:relative;isolation:isolate;contain:paint;border-radius:var(--radius);overflow:hidden;min-height:168px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;color:#fff;background:#111827;box-shadow:var(--shadow-card)}
+.phero::before{content:"";position:absolute;inset:0;z-index:-2;background:var(--img) var(--pos,center)/cover;opacity:.6}
+.phero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,#1A0614 5%,rgba(0,0,0,.42) 55%,rgba(0,0,0,0))}
+.ph-top{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:30px}
+.ph-pill{display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;background:var(--brand-fill);color:#fff;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.ph-k{font-size:11px;font-weight:700;letter-spacing:.1em;color:rgba(255,255,255,.85);text-transform:uppercase}
+.ph-btn{display:inline-flex;align-items:center;gap:6px;padding:0 12px;min-height:40px;border-radius:12px;border:0;background:rgba(255,255,255,.95);color:#111827;font:inherit;font-size:12px;font-weight:700;cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.ph-btn svg{width:15px;height:15px;color:#B51783;fill:#B51783!important}
+.phero h2{color:#fff!important;font-size:clamp(23px,6vw,28px)!important;font-weight:800;line-height:1.15;margin:0}
+.phero p{margin:4px 0 0;font-size:13px;color:rgba(255,255,255,.85);max-width:440px}
+@media(min-width:900px){.page-wide .phero{min-height:200px}}
+/* card header with an icon tile */
+.chd{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.chd-i{width:32px;height:32px;flex:none;border-radius:10px;background:var(--soft);color:var(--brand);display:grid;place-items:center}
+.chd-i svg{width:17px;height:17px}
+.chd h3{margin:0!important;font-size:15px!important;font-weight:700}
+.chd p{margin:1px 0 0;font-size:11px;color:var(--muted)}
+/* segmented controls with icons and counts */
+.page .segx{margin:0}
+.segx .sg-n{font-weight:600;opacity:.8}
+@media(max-width:350px){.pkseg .sg-n{display:none}}.pkseg button{gap:5px;font-size:12px}
+/* parking */
+.pkseg{margin-bottom:14px!important}
+.page .pkbest{padding:16px 116px 16px 16px;margin-bottom:14px}
+.page .pkbest .pkring{position:absolute;right:14px;top:50%;transform:translateY(-50%)}
+.page .pkbest .ring.big{width:88px;height:88px}
+.page .pkbest .ring.big .rn b{font-size:22px}
+.page .pkbest .eyebrow{font-size:10px}
+.page .pkbig{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:4px 0}
+.page .pkbig b{font-size:30px;font-weight:800;color:var(--sc,var(--ok));line-height:1.1}
+.page .pkline{font-size:13px}
+.page .stchip{border-radius:6px;font-size:10px;font-weight:700;padding:2px 8px}
+.page .pktotal{margin:0 2px 4px;font-size:13px;color:var(--muted)}
+.page .pktotal b{font-family:var(--f-display);font-size:20px;color:var(--ink)}
+.page .pkb{margin-top:18px}
+.page .pkb h3{font-size:16px;font-weight:700;margin:0}
+.page .pkb .muted{font-size:11px}
+.page .pkgrid{display:grid;grid-template-columns:1fr;gap:8px;margin-top:10px}
+.page .lv{padding:12px 14px;gap:14px;min-height:0}
+.page .lv .ring{width:58px;height:58px}
+.page .lv .ring circle{stroke-width:8}
+.page .lv .ring .rn b{font-size:14px}
+.page .lv .ring .rn span{font-size:8px;margin-top:1px}
+.page .lv-info{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:4px 6px;min-width:0;flex:1;text-align:left}.page .lv{background:var(--surface)!important}.page .lv-info>.lv-foot,.page .lv-info>.trend{flex-basis:100%}.page .lv .dtag{margin:0!important}.page .lv-name{font-family:var(--f-display);font-size:15px;font-weight:700;margin-right:6px}
+.page .lv .dtag{display:inline-flex;margin:4px 0 0;padding:2px 8px;border-radius:6px;background:var(--soft);color:var(--brand);font-size:10px;font-weight:700}
+.page .lv-foot{font-size:11px;color:var(--muted);margin-top:4px}
+.spotc{border-radius:var(--radius);padding:16px;border:1px solid var(--soft-line);background:linear-gradient(135deg,var(--soft),var(--surface));box-shadow:var(--shadow-card)}
+.spotc .chd-i{background:var(--brand-fill);color:#fff}
+.sp-form{display:grid;grid-template-columns:2fr 3fr;gap:8px}
+.sp-form select,.sp-form input{background-color:var(--surface)!important;margin:0}
+.sp-form .btn{grid-column:1/-1;width:100%}
+.sp-saved{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px;border-radius:12px;background:var(--surface);border:1px solid color-mix(in srgb,var(--brand-fill) 40%,transparent)}
+.sp-saved .eyebrow{font-size:10px}
+.sp-lv{display:block;font-family:var(--f-display);font-size:17px;font-weight:800;color:var(--ink)}
+.fold{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-card);overflow:hidden}
+.fold summary{list-style:none;display:flex;align-items:center;gap:8px;padding:0 16px;min-height:48px;font-size:13px;font-weight:700;cursor:pointer}
+.fold summary::-webkit-details-marker{display:none}
+.fold summary>svg{width:16px;height:16px;flex:none}
+.fold summary>svg:first-child{color:var(--brand)}
+.fold summary span{flex:1}
+.fold summary .chev{color:var(--muted);transition:transform .2s}
+.fold[open] summary .chev{transform:rotate(180deg)}
+.fold .gl{margin:0;padding:12px 16px 14px 34px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+.upd{font-size:12px!important;margin-top:8px!important}
+.btn2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn2 .btn{width:100%;font-size:13px;padding:0 10px}
+.btn2 .btn svg{width:16px;height:16px;flex:none}
+.btn2 .btn.alt svg{color:var(--brand)}
+.btn2 .btn::after{content:none!important}
+/* report */
+.rseg button svg{width:15px;height:15px}
+.rhead{margin-bottom:12px}
+.rhead .muted{margin-top:4px}
+.rpage>*+*{margin-top:14px}
+@media(min-width:900px){.page:has(.rpage){max-width:980px}.rpage{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;align-items:start}.rpage>*+*{margin-top:0}.rpage .rmine{margin-top:64px}}
+.rf-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:12px;margin-bottom:4px;border-bottom:1px solid var(--line)}
+.rf-hd h3{margin:0!important}
+.duty{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600;color:var(--ok)}
+.duty i{width:6px;height:6px;border-radius:50%;background:#10B981}
+.flbl{font-size:12px;font-weight:700;margin:14px 0 6px;color:var(--ink)}
+.drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;padding:16px;border:2px dashed var(--line2);border-radius:12px;background:var(--field);cursor:pointer;margin:0;transition:border-color .15s}
+.drop:hover,.drop.has{border-color:var(--brand)}
+.drop svg{width:22px;height:22px;color:var(--brand)}
+.drop b{font-size:12px;font-weight:600;color:var(--ink);word-break:break-all}
+.drop small{font-size:11px;color:var(--muted);font-weight:500}
+.vh:focus-visible+.drop{outline:2px solid var(--brand);outline-offset:2px}
+.rform .btn#sendbtn{width:100%;margin-top:14px}
+.rmine h3{margin-bottom:2px}
+.rmine .ticket{box-shadow:none!important;background:var(--field)}
+.rmine .panel.empty{box-shadow:none!important;background:var(--field)}
+.page .sent{border-color:var(--ok)!important}
+/* plan */
+.page .occgrid{grid-template-columns:1fr 1fr;gap:10px;margin:0}
+@media(min-width:600px){.page .occgrid{grid-template-columns:repeat(3,1fr)}}
+.page .occ{min-height:0;padding:14px;gap:4px;justify-content:flex-start}
+.page .occ:hover{border-color:var(--brand)!important}
+.oc-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.oc-i{width:36px;height:36px;border-radius:12px;background:var(--soft);color:var(--brand);display:grid;place-items:center;transition:background .15s,color .15s}
+.oc-i svg{width:17px;height:17px}
+.occ:hover .oc-i,.occ[aria-pressed=true] .oc-i{background:var(--brand-fill);color:#fff}
+.oc-f{padding:2px 7px;border-radius:6px;background:var(--stone);font-size:10px;font-weight:700;color:var(--muted)}
+.page .occ b{font-size:14px}
+.page .occ>span:last-child{font-size:11px}
+.page .proute{border:2px solid var(--brand-fill)!important;margin-top:12px}
+.pr-hd{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.pr-hd h3{font-size:18px!important;font-weight:800}
+.pr-x{width:40px;height:40px;border:0;background:none;color:var(--muted);border-radius:10px;cursor:pointer;display:grid;place-items:center;margin:-6px -6px 0 0}
+.pr-x:hover{background:var(--hover-bg)}
+.pr-x svg{width:17px;height:17px}
+.page .planbox ol::before{left:17px}
+.page .planbox li{padding:8px 10px;margin-top:8px;border-radius:12px;background:var(--field);border:1px solid var(--line)}
+.page .planbox ol::before{display:none}
+.pbuild{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow-card)}
+.pbuild>h3{font-size:16px;font-weight:700;margin:2px 0 8px}
+.pbuild .pstep{border:0!important;box-shadow:none!important;padding:12px 0 0!important;margin:0!important;background:none!important;border-top:1px solid var(--line)!important;border-radius:0!important}
+.pbuild .pstep:first-of-type{border-top:0!important;padding-top:0!important}
+.pbuild .pstep h3{font-size:14px!important}
+.pbuild .chip.big{border-radius:12px!important;background:var(--field);padding:8px 12px;font-size:12px}
+.pbuild .chip.big[aria-pressed=true]{background:var(--brand-fill)!important}
+.pbuild .panel.empty{box-shadow:none!important;background:var(--field);border-style:solid!important}
+.pbuild .planbox{border:1px solid var(--soft-line)!important;background:var(--soft)!important;box-shadow:none!important}
+/* explore: directory, saved, map */
+.page .sqwrap{display:flex;align-items:center;margin:0;padding:4px 6px 4px 4px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-card)}
+.page .sqwrap .hs-i{color:var(--muted)}
+.page .sqwrap input{flex:1;min-width:0;border:0!important;background:transparent!important;box-shadow:none!important;padding:8px 4px!important;margin:0}
+.page .sqwrap .mic{position:static;transform:none;background:none;border:0;color:var(--muted);border-radius:10px}
+#dirbody{margin-top:12px!important}
+.fpills{display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -14px;padding:2px 14px}
+.fpills::-webkit-scrollbar{display:none}
+.fp-l{font-size:11px;font-weight:700;color:var(--muted);flex:none;margin-right:2px}
+.fpills .chip{flex:none;min-width:48px}
+.dcount{font-size:12px;font-weight:700;color:var(--muted);margin:16px 2px 2px}
+.page .dcard{padding:12px 14px;margin-top:8px;gap:12px}
+.page .dcard .ticon{width:40px;height:40px;border-radius:12px}
+.page .dcard b{font-family:var(--f-display);font-size:14px}
+.page .dcard .muted{font-size:11px}
+.page .drow{border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-card);padding:10px 12px;gap:12px;margin-top:8px}
+.page .drow .av{width:40px;height:40px;border-radius:12px}
+.page .drow b{font-family:var(--f-display);font-size:14px;font-weight:700}
+.page .drow .muted{font-size:11px}
+.page .drow .badge.floor{background:var(--soft);color:var(--brand)}
+.page .crumbs{margin:4px 2px 2px}
+.page .crumbs button{min-height:36px}
+.page .pgh{margin:18px 2px 4px;font-size:13px;font-weight:700;display:flex;align-items:center;gap:8px}
+.shead .muted{margin-top:4px}
+.mapc{padding:16px}
+.mc-hd{display:flex;align-items:center;gap:10px}
+.mc-hd h2{font-size:17px!important}
+.mapc #mq{margin-top:12px!important}
+.fseg{display:flex;gap:4px;background:var(--stone);padding:4px;border-radius:12px;margin:12px 0 8px;overflow-x:auto}
+.fseg .chip{flex:1;border:0!important;background:transparent;border-radius:9px!important;min-height:38px;color:var(--muted)}
+.fseg .chip[aria-pressed=true]{background:var(--surface)!important;color:var(--brand)!important;box-shadow:0 1px 3px rgba(17,24,39,.12)}
+.mapc .chips{gap:6px}
+.mapc .mapscroll{border-radius:12px;background:var(--map-bg);border:1px solid var(--line);margin-top:8px}
+.mapc .maplegend{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.mapc .maplegend .lgbtn,.mapc .maplegend>span{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-size:12px;font-weight:600;min-height:36px}.mapc .maplegend .lgbtn[aria-pressed=true]{border-color:var(--brand);background:var(--soft)}.mapc .maplegend i{width:10px;height:10px;border-radius:50%}
+.msel{margin-top:12px;padding:12px;border-radius:12px;background:var(--soft);border:1px solid var(--soft-line)}
+.msel .eyebrow{font-size:10px}
+.msel .sdesc{font-size:13px;margin:8px 0}
+.msel .acts{margin-top:8px}
+/* store page */
+.page .bigfloor{font-family:var(--f-display);font-weight:800}
+.page .dirs{margin-top:14px;padding:14px;border-radius:12px;background:var(--field);border:1px solid var(--line)}
+.gcard .gl{margin:0;padding-left:18px;font-size:13px;color:var(--muted)}
+.gcard .acts{margin-top:10px}
+.page .mapframe{width:100%;height:220px;border:0;border-radius:var(--radius)}
+@media(max-width:400px){.bar{gap:6px}.brand{gap:8px;min-width:0;flex:1 1 auto}.brand h1{min-width:0;font-size:15px}.brand h1>span,.brand h1 small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.logo-tile{width:32px;height:32px}.hbtns{gap:4px;flex:none}.hbtn{padding:0 7px}#langbtn svg{display:none}}
+.pkseg button,.segx button,.rseg button,.seg button,.fseg .chip,.ph-btn,.lnk,.linkbtn{min-height:var(--tap)!important}
+#ph.vh{left:0;top:0}.rform{position:relative}
+#hchips button,.hsearch input,.lgbtn,.crumbs button{min-height:var(--tap)!important}.hs-go{min-width:var(--tap)!important;min-height:var(--tap)!important}.crumbs button{display:inline-flex;align-items:center}
+.hp-btn,.tfloor{min-height:var(--tap)!important}.lnk{min-width:var(--tap);justify-content:center}.heart{min-width:var(--tap)!important;min-height:var(--tap)!important}
 </style>
 </head>
 <body>
@@ -1494,7 +1675,7 @@ function pkRing(free, cap, big) {
 function lvCard(l) {
   const st = stat(l), taken = Math.max(0, l.capacity - l.free);
   return "<div class='lv st-" + st[0] + "'>" + pkRing(l.free, l.capacity) + "<div class='lv-info'><b class='lv-name'>" + esc(l.level) + "</b><span class='stchip'>" + st[1] + "</span>" + (l.direct_access ? "<div class='dtag'>Direct to mall</div>" : "") +
-    "<div class='lv-foot'><span>" + taken.toLocaleString("en-US") + " taken</span> &middot; <span>" + l.capacity.toLocaleString("en-US") + " total</span>" + (l.source === "sensor" ? " &middot; <span class='livetag'>Live</span>" : "") + "</div>" + trendTag(l) + "</div></div>";
+    "<div class='lv-foot'><span class='tnum'>" + taken.toLocaleString("en-US") + "</span> <span>taken</span> &middot; <span class='tnum'>" + l.capacity.toLocaleString("en-US") + "</span> <span>total</span>" + (l.source === "sensor" ? " &middot; <span class='livetag'>Live</span>" : "") + "</div>" + trendTag(l) + "</div></div>";
 }
 function trendTag(l) {
   if (l.source !== "sensor" || !l.trend || !l.capacity || Math.abs(l.trend) < Math.max(3, l.capacity * .01)) return "";
@@ -1506,16 +1687,17 @@ function bestSpot(L) {
 }
 function parkGroups(L) {
   const bl = []; L.forEach(l => { if (!bl.includes(l.building)) bl.push(l.building); });
-  return bl.map(b => { const G = L.filter(l => l.building === b); return "<div class='pkb'><h3 class='serif'>" + esc(b) + "</h3>" + (G.some(l => l.direct_access) ? "<div class='muted'>Levels marked Direct to mall connect straight into the mall.</div>" : "") + "</div><div class='pkgrid'>" + G.map(lvCard).join("") + "</div>"; }).join("");
+  return bl.map(b => { const G = L.filter(l => l.building === b); return "<div class='pkb'><h3>" + esc(b) + "</h3>" + (G.some(l => l.direct_access) ? "<div class='muted'>Levels marked Direct to mall connect straight into the mall.</div>" : "") + "</div><div class='pkgrid'>" + G.map(lvCard).join("") + "</div>"; }).join("");
 }
 const parkBox = P => {
   lastPark = P;
   const L = P.filter(l => l.vehicle === parkVeh), car = parkVeh === "car", best = bestSpot(L);
   const free = L.reduce((n, l) => n + l.free, 0), cap = L.reduce((n, l) => n + l.capacity, 0), up = P.reduce((m, l) => (l.updated_at && l.updated_at > m ? l.updated_at : m), "");
   const old = up && (Date.now() - new Date(up)) > 3 * 36e5, sstale = L.some(l => l.source === "sensor" && (!l.sensor_updated_at || Date.now() - new Date(l.sensor_updated_at) > 20 * 6e4));
-  const seg = "<div class='segx pkseg'><button data-act='pkveh' data-k='car' aria-pressed='" + car + "'>Cars</button><button data-act='pkveh' data-k='motorcycle' aria-pressed='" + !car + "'>Motorbikes</button></div>";
+  const vf = v => P.filter(l => l.vehicle === v).reduce((n, l) => n + l.free, 0), vn = v => P.some(l => l.vehicle === v) ? " <span class='sg-n'>(<span class='tnum'>" + vf(v).toLocaleString("en-US") + "</span> <span>free</span>)</span>" : "";
+  const seg = "<div class='segx pkseg'><button data-act='pkveh' data-k='car' aria-pressed='" + car + "'>" + HI.car + "<span>Cars</span>" + vn("car") + "</button><button data-act='pkveh' data-k='motorcycle' aria-pressed='" + !car + "'>" + HI.bike + "<span>Motorbikes</span>" + vn("motorcycle") + "</button></div>";
   const bestBox = !L.length ? "<div class='panel empty'><div>No parking data yet.</div></div>" : best ?
-    "<div class='pkbest st-" + stat(best)[0] + "'><div class='pkring'>" + pkRing(best.free, best.capacity, true) + "</div><div class='eyebrow'>" + (car ? "Best place to park right now" : "Most space for motorbikes right now") + "</div><div class='pkbig'><b class='serif'>" + esc(best.level) + "</b><span class='stchip'>" + stat(best)[1] + "</span></div><div class='pkline'>" + esc(best.building) + (best.direct_access ? " &middot; <b>Direct to mall</b>" : "") + "</div><div class='pkline'><b>" + best.free.toLocaleString("en-US") + "</b> <span>free spaces</span></div><div class='muted'>" + (best.direct_access ? "Walk straight into the mall from this level." : "This level has the most free spaces right now.") + "</div></div>" :
+    "<div class='pkbest st-" + stat(best)[0] + "'><div class='pkring'>" + pkRing(best.free, best.capacity, true) + "</div><div class='eyebrow'>" + (car ? "Best place to park right now" : "Most space for motorbikes right now") + "</div><div class='pkbig'><b class='serif'>" + esc(best.level) + "</b><span class='stchip'>" + stat(best)[1] + "</span></div><div class='pkline'><span>" + esc(best.building) + "</span>" + (best.direct_access ? " &middot; <b>Direct to mall</b>" : "") + "</div><div class='pkline'><b>" + best.free.toLocaleString("en-US") + "</b> <span>free spaces</span></div><div class='muted'>" + (best.direct_access ? "Walk straight into the mall from this level." : "This level has the most free spaces right now.") + "</div></div>" :
     "<div class='pkbest st-full'><div class='eyebrow'>Right now</div><div class='pkbig'><b class='serif'>Full</b></div><div class='pkline'>" + (car ? "All car levels are full right now. Try again in a few minutes, or use the motorbike levels." : "All motorbike levels are full right now. Try again in a few minutes.") + "</div></div>";
   const lastS = L.reduce((m, l) => (l.source === "sensor" && l.sensor_updated_at && l.sensor_updated_at > m ? l.sensor_updated_at : m), "");
   const liveLine = lastS && !sstale ? "<div class='pklive'><i class='pkdot' aria-hidden='true'></i><span><span>Live from AEON's parking system</span> &middot; <span>updated</span> <span class='agos' data-t='" + esc(lastS) + "'>" + agoS(lastS) + "</span></span></div>" : "";
@@ -1738,7 +1920,7 @@ const catCls = c => " cat-" + String(c || "").toLowerCase(); /* colours live in 
 const floorTag = f => f === "n/a" ? "?" : f;
 const catName = c => CATS[c][0];
 const storeRow0 = x => "<button class='drow' data-act='dstore' data-i='" + x.i + "'>" + av(x) + "<span class='flex-1 minw-0'><b>" + sn(x.name) + "</b><br><span class='muted'>" + catName(x.cat) + "</span> <span class='muted'>&rsaquo;</span> <span class='muted'>" + x.sub + "</span></span><span class='badge floor f-" + fcls(x.floor) + "'>" + floorTag(x.floor) + "</span></button>";
-function floorChips() { return "<div class='muted mt-3'>Browse by floor</div><div class='chips'>" + FLOORS.map(f => "<button class='chip f-" + fcls(f) + "' data-act='dfloorview' data-f='" + f + "' aria-pressed='false'>" + f + "</button>").join("") + "</div>"; }
+function floorChips() { return "<div class='fpills'><span class='fp-l'>Floor:</span>" + FLOORS.map(f => "<button class='chip f-" + fcls(f) + "' data-act='dfloorview' data-f='" + f + "' aria-pressed='false'>" + f + "</button>").join("") + "</div><div class='dcount'>Browse by category</div>"; }
 function floorView() {
   const L = STORE_OBJ.filter(x => x.floor === dir.fl), cs = Object.keys(CATS).filter(c => L.some(x => x.cat === c));
   return "<div class='crumbs'><button data-act='dback' data-l='0'>All categories</button> &rsaquo; <b>" + FLOOR_NAME[dir.fl] + "</b></div>" + cs.map(c => "<div class='pgh'><span>" + catName(c) + "</span> <span class='muted'>" + L.filter(x => x.cat === c).length + "</span></div>" + L.filter(x => x.cat === c).sort((a, b) => a.name.localeCompare(b.name)).map(storeRow).join("")).join("");
@@ -1805,8 +1987,8 @@ function dirBody() {
 }
 function drawDir() { const el = $("dirbody"); if (el) { el.innerHTML = dirBody(); applyLang(); } }
 function storesView() {
-  return "<div class='wrap-760'>" + seg("stores") + "<div class='pbanner' style='--img:url(images/atrium.webp);--pos:center 40%'><h2>Store directory</h2><div class='sub'>Find a store and see which floor it is on.</div></div>" +
-    "<div class='sqwrap'><input type='text' id='sq' placeholder='Search a store name' autocomplete='off' value='" + esc(dir.q) + "'>" + micBtn("sq") + "</div><div id='dirbody' class='mt-2'>" + dirBody() + "</div>" +
+  return "<div class='page'>" + seg("stores") + "<h2 class='vh'>Store directory</h2>" +
+    "<div class='sqwrap'><span class='hs-i'>" + HI.search + "</span><input type='text' id='sq' placeholder='Search a store name' autocomplete='off' value='" + esc(dir.q) + "'>" + micBtn("sq") + "</div><div id='dirbody' class='mt-2'>" + dirBody() + "</div>" +
     "<div class='muted mt-3'>Store names, categories and floors come from the AEON Mall BSD City website (collected in November 2026). The groups inside each category are our own, and the website does not give exact positions on a floor.</div>" +
     "<div class='acts'><a class='btn alt sm' href='https://aeonmall-bsdcity.com/shopping.php' target='_blank' rel='noopener'>Open the official store guide</a></div></div>";
 }
@@ -1814,16 +1996,17 @@ function storesView() {
 const MALL = {lat: -6.304709, lng: 106.641809, addr: "Jl. BSD Raya Utama, Sampora, Cisauk, Tangerang, Banten 15345"};
 function gettingView() {
   const ll = MALL.lat + "," + MALL.lng, a = (href, txt, cls) => "<a class='btn " + (cls || "alt") + " sm' href='" + href + "' target='_blank' rel='noopener'>" + txt + "</a>";
-  const sec = (t, items) => "<div class='panel mt-3'><h3>" + t + "</h3><ul class='gl'>" + items.map(i => "<li>" + i + "</li>").join("") + "</ul></div>";
-  return "<div class='wrap-760'><div class='pbanner' style='--img:url(images/mall-front.webp);--pos:center 22%'><h2>Getting here</h2><div class='sub'>How to reach AEON Mall BSD City by car, train, shuttle or taxi.</div></div>" +
-    "<div class='panel mt-3'><h3>AEON Mall BSD City</h3><div>" + MALL.addr + "</div><div class='acts'>" + a("https://www.google.com/maps/dir/?api=1&destination=" + ll, "Directions in Google Maps", "") + a("https://waze.com/ul?ll=" + ll + "&navigate=yes", "Waze") + a("https://maps.apple.com/?daddr=" + ll + "&q=AEON%20Mall%20BSD%20City", "Apple Maps") + "</div></div>" +
+  const GI = {"By car and toll road": HI.road, "By train (KRL Commuter Line)": HI.train, "BSD Link shuttle bus (free)": HI.bus, "Taxi and online taxi": HI.taxi};
+  const sec = (t, items) => "<div class='panel gcard'>" + cardHd(GI[t] || HI.info, t) + "<ul class='gl'>" + items.map(i => "<li>" + i + "</li>").join("") + "</ul></div>";
+  return "<div class='page'>" + phero("mall-front.webp", "center 22%", "<span class='ph-pill'>Getting here</span>", "How to reach us", "By car, train, shuttle or taxi.") +
+    "<div class='panel gcard'>" + cardHd(HI.pin, "AEON Mall BSD City") + "<div>" + MALL.addr + "</div><div class='acts'>" + a("https://www.google.com/maps/dir/?api=1&destination=" + ll, "Directions in Google Maps", "") + a("https://waze.com/ul?ll=" + ll + "&navigate=yes", "Waze") + a("https://maps.apple.com/?daddr=" + ll + "&q=AEON%20Mall%20BSD%20City", "Apple Maps") + "</div></div>" +
     "<iframe class='mapframe' title='Map of AEON Mall BSD City' loading='lazy' referrerpolicy='no-referrer-when-downgrade' src='https://www.google.com/maps?q=" + ll + "&z=16&output=embed'></iframe>" +
     sec("By car and toll road", ["From South and Central Jakarta: take the Jakarta Outer Ring Road (JORR), then the Jakarta to Serpong toll, and exit at BSD Timur 2 (Serbaraja toll).", "From West, East and North Jakarta: use the Jakarta to Tangerang toll (reached through the inner-city toll via Tomang from the east, or via Cawang from the north) and exit at Alam Sutera. Then follow Jalan Raya Serpong towards Jalan Pahlawan Seribu."]) +
     sec("By train (KRL Commuter Line)", ["Two stations are near the mall: Cisauk, about 3.5 km away, and Rawa Buntu, about 6 km away.", "From either station, take a taxi or an online taxi to the mall."]) +
     sec("BSD Link shuttle bus (free)", ["A free shuttle run by Sinarmas Land. The shelter is across from Lobby Natsu, near the North parking.", "It also stops at The Breeze and ICE BSD City."]) +
     sec("Taxi and online taxi", ["The Blue Bird taxi shelter is across from Lobby Natsu, near the North parking.", "Go-Car pickup and drop-off points are at several mall lobbies."]) +
-    "<div class='panel mt-3'><h3>Parking</h3><div>Cars and motorbikes park in the main or the new parking building. Levels marked Direct to mall connect straight to the mall.</div><div class='acts'><button class='btn sm' data-act='view' data-v='parking'>See free parking spaces</button></div></div>" +
-    "<div class='panel mt-3'><h3>Contact and opening hours</h3><div class='acts'>" + a("tel:+622129168585", "Call 021 2916 8585") + a("mailto:cs.aeonmallbsdcity@aeonmall.co.id", "Email customer service") + a("https://aeonmall-bsdcity.com/mallguide_03.php", "Opening hours (official site)") + "</div></div>" +
+    "<div class='panel gcard'>" + cardHd(HI.park, "Parking") + "<div>Cars and motorbikes park in the main or the new parking building. Levels marked Direct to mall connect straight to the mall.</div><div class='acts'><button class='btn sm' data-act='view' data-v='parking'>See free parking spaces</button></div></div>" +
+    "<div class='panel gcard'>" + cardHd(HI.phone, "Contact and opening hours") + "<div class='acts'>" + a("tel:+622129168585", "Call 021 2916 8585") + a("mailto:cs.aeonmallbsdcity@aeonmall.co.id", "Email customer service") + a("https://aeonmall-bsdcity.com/mallguide_03.php", "Opening hours (official site)") + "</div></div>" +
     "<div class='muted mt-3'>Information from the official AEON Mall BSD City website (checked in November 2026). Routes and shuttle details can change, so check the official site before you travel.</div></div>";
 }
 const greet = () => { const h = new Date().getHours(); return h < 11 ? "Good morning" : h < 18 ? "Good afternoon" : "Good evening"; };
@@ -1831,12 +2014,10 @@ const tile = (v, icon, title, desc, extra) => "<button class='tile" + (extra || 
 /* "Where did I park?": saved on this phone only, forgotten after 24 hours */
 function getSpot() { try { const o = JSON.parse(localStorage.getItem("aeon_spot") || "null"); return o && Date.now() - o.at < 864e5 ? o : null; } catch (e) { return null; } }
 function spotPanel(P) {
-  const sp = getSpot();
-  if (sp) return "<div class='panel spot mt-3'><div class='eyebrow'>Where did I park?</div><div class='spotbig'><b class='serif'>" + esc(sp.level) + "</b>" + (sp.note ? "<span>" + esc(sp.note) + "</span>" : "") + "</div><div class='muted'>Saved <span class='agos' data-t='" + new Date(sp.at).toISOString() + "'>" + agoS(new Date(sp.at).toISOString()) + "</span>. Only this phone knows it.</div><div class='acts'><button class='btn alt sm' data-act='spotclear'>I have left, clear it</button></div></div>";
+  const sp = getSpot(), hd = cardHd(HI.pin, "Where did I park?", "Saved privately on your phone");
+  if (sp) return "<div class='spotc'>" + hd + "<div class='sp-saved'><div class='minw-0'><div class='eyebrow'>Your saved spot</div><b class='sp-lv'><span translate='no'>" + esc(sp.level) + "</span>" + (sp.note ? " &middot; <span translate='no'>" + esc(sp.note) + "</span>" : "") + "</b><div class='muted'>Saved <span class='agos' data-t='" + new Date(sp.at).toISOString() + "'>" + agoS(new Date(sp.at).toISOString()) + "</span></div></div><button class='btn alt sm' data-act='spotclear'>Clear</button></div></div>";
   const lv = P.map(l => l.level);
-  return "<div class='panel spot mt-3'><div class='eyebrow'>Where did I park?</div><div class='muted'>Save your level so you can find your car later. It stays on this phone only.</div>" +
-    "<div class='spotrow'><select id='spotlv' aria-label='Parking level'>" + (lv.length ? lv : ["P1"]).map(v => "<option value='" + esc(v) + "'>" + esc(v) + "</option>").join("") + "</select><input type='text' id='spotnote' maxlength='40' placeholder='Pillar or zone, for example B12 (optional)' aria-label='Pillar or zone'></div>" +
-    "<button class='btn sm mt-2' data-act='spotsave'>Save my spot</button></div>";
+  return "<div class='spotc'>" + hd + "<div class='sp-form'><select id='spotlv' aria-label='Parking level'>" + (lv.length ? lv : ["P1"]).map(v => "<option value='" + esc(v) + "'>" + esc(v) + "</option>").join("") + "</select><input type='text' id='spotnote' maxlength='40' placeholder='Pillar or zone, for example B12' aria-label='Pillar or zone'><button class='btn' data-act='spotsave'>Save my spot</button></div></div>";
 }
 function parkSummary(P) {
   const best = bestSpot(P.filter(l => l.vehicle === "car"));
@@ -1884,6 +2065,21 @@ const HI = {
   pin: SV("<path d='M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z'/><circle cx='12' cy='9.5' r='2.5'/>"), bus: SV("<rect x='4' y='3' width='16' height='14' rx='3'/><path d='M4 11h16M8 21v-4M16 21v-4'/>"),
   park: SV("<circle cx='12' cy='12' r='9'/><path d='M10 16.5V8h2.8a2.6 2.6 0 0 1 0 5.2H10'/>"), access: SV("<circle cx='12' cy='4.5' r='1.8'/><path d='M6 8.5h12M12 8.5v6M9 21l3-6.5 3 6.5'/>")
 };
+Object.assign(HI, {
+  share: SV("<circle cx='18' cy='5' r='3'/><circle cx='6' cy='12' r='3'/><circle cx='18' cy='19' r='3'/><path d='M8.6 13.5l6.8 4M15.4 6.5l-6.8 4'/>"), nav: SV("<path d='M3 11l18-8-8 18-2-8z'/>"),
+  info: SV("<circle cx='12' cy='12' r='9'/><path d='M12 11v5M12 8h.01'/>"), chev: SV("<path d='M6 9l6 6 6-6'/>", "chev"), bike: SV("<circle cx='5.5' cy='16.5' r='3.5'/><circle cx='18.5' cy='16.5' r='3.5'/><path d='M5.5 16.5L9 9h5l4.5 7.5M12 9l2-4h3'/>"),
+  camera: SV("<path d='M4 8h3l2-3h6l2 3h3v11H4z'/><circle cx='12' cy='13' r='3.5'/>"), heart: SV("<path d='M12 20.5s-7.5-4.6-9.2-9.3A5 5 0 0 1 12 6.8a5 5 0 0 1 9.2 4.4C19.5 15.9 12 20.5 12 20.5z'/>"),
+  x: SV("<path d='M6 6l12 12M18 6L6 18'/>"), alert: SV("<path d='M12 3l10 18H2z'/><path d='M12 10v4M12 17h.01'/>"), found: SV("<circle cx='11' cy='11' r='6.5'/><path d='M20 20l-4.2-4.2M8.5 11l2 2 3.5-3.5'/>"),
+  moon: SV("<path d='M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z'/>"), family: SV("<circle cx='8' cy='6' r='2.5'/><circle cx='16.5' cy='7.5' r='2'/><path d='M4 21v-6a4 4 0 0 1 8 0v6M13.5 21v-4.5a3 3 0 0 1 6 0V21'/>"),
+  bolt: SV("<path d='M13 2L4 14h7l-1 8 9-12h-7z'/>"), rain: SV("<path d='M7 15a5 5 0 1 1 9.6-2H17a3.5 3.5 0 0 1 0 7H7a3 3 0 0 1 0-6'/><path d='M8 21l1-2M12 21l1-2M16 21l1-2'/>"),
+  people: SV("<circle cx='9' cy='8' r='3'/><circle cx='17' cy='9' r='2.5'/><path d='M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.5c3 0 6 1.8 6 5.5'/>"), bag: SV("<path d='M5 8h14l-1 12H6z'/><path d='M9 8V6a3 3 0 0 1 6 0v2'/>"),
+  gift: SV("<rect x='3' y='8' width='18' height='4'/><path d='M5 12v9h14v-9M12 8v13M12 8S10.5 3 8 4s0 4 4 4zM12 8s1.5-5 4-4 0 4-4 4z'/>"), map: SV("<path d='M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z'/><path d='M9 4v14M15 6v14'/>"),
+  phone: SV("<path d='M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z'/>"), train: SV("<rect x='5' y='3' width='14' height='13' rx='3'/><path d='M5 10h14M8 20l2-4M16 20l-2-4M9 13h.01M15 13h.01'/>"),
+  taxi: SV("<path d='M5 16V11l2-5h10l2 5v5'/><path d='M3 16h18v3H3zM10 6V4h4v2'/>"), road: SV("<path d='M8 3L4 21M16 3l4 18M12 4v3M12 11v3M12 18v2'/>")
+});
+/* a photo header card used on every page: image, dark magenta fade, a pill on top, title and line at the bottom */
+const phero = (img, pos, pill, title, sub, extra) => "<section class='phero' style='--img:url(images/" + img + ");--pos:" + pos + "'><div class='ph-top'>" + pill + (extra || "") + "</div><div class='ph-bot'><h2>" + title + "</h2>" + (sub ? "<p>" + sub + "</p>" : "") + "</div></section>";
+const cardHd = (ic, t, sub) => "<div class='chd'><span class='chd-i'>" + ic + "</span><div><h3>" + t + "</h3>" + (sub ? "<p>" + sub + "</p>" : "") + "</div></div>";
 const homeKpi = (ic, n, l, cnt) => "<div class='hk'><span class='hk-i'>" + ic + "</span><b class='tnum" + (cnt ? " cnt' data-n='" + cnt : "") + "'>" + (cnt ? "0" : n) + "</b><span>" + l + "</span></div>";
 function homePark(P) {
   const cars = P.filter(l => l.vehicle === "car"), free = cars.reduce((n, l) => n + l.free, 0), cap = cars.reduce((n, l) => n + l.capacity, 0);
@@ -1969,7 +2165,8 @@ function planBody0() {
   return h + summary + blocks.join("") + "<div class='muted mt-2'>Well-known places are listed first. The mall website has no ratings, prices or opening hours, so suggestions are based on the type of store only.</div>";
 }
 function planView() {
-  return "<div class='wrap-820'><div class='plhero'><span class='jp' lang='ja'>プラン</span><h2>Plan your day</h2><div class='sub'>Pick an occasion and get a ready-made route, grouped by floor.</div><button class='btn gold sm' data-act='view' data-v='saved'>My saved stores" + (FAV.length ? " (" + FAV.length + ")" : "") + "</button></div><div id='planbody' class='mt-3'>" + planBody() + "</div></div>";
+  return "<div class='page'>" + phero("evening.webp", "center 55%", "<span class='ph-k'><span lang='ja'>プラン</span> &middot; <span>Itinerary</span></span>", "Plan your day", "Pick an occasion and get a ready-made route, grouped by floor.",
+    "<button class='ph-btn' data-act='view' data-v='saved'>" + HI.heart + "<span>Saved</span> <span class='tnum'>(" + FAV.length + ")</span></button>") + "<div id='planbody'>" + planBody() + "</div></div>";
 }
 function drawPlan() { const el = $("planbody"); if (el) { el.innerHTML = planBody(); applyLang(); } }
 function quick(k) {
@@ -1977,28 +2174,29 @@ function quick(k) {
   plan.occ = ""; plan.acts = [m[0]]; plan.taste = m[1]; plan.cuisine = "any"; plan.more = {}; plan.seed = Math.floor(Math.random() * 1e6); view = "plan"; window.scrollTo(0, 0); render();
 }
 async function parkingView() {
-  const d = await pubData(), up = d.P.reduce((m, l) => (l.updated_at && l.updated_at > m ? l.updated_at : m), "");
-  return "<div class='wrap-720'><div class='pbanner' style='--img:url(images/aerial.webp);--pos:center 60%'><h2>Where should I park?</h2><div class='sub'>See which level has free spaces before you drive in.</div></div>" + simBar() + (d.cached ? "<div class='pkwarn'>You are offline." + (d.cached > 1 ? " These numbers were saved " + ago(new Date(d.cached).toISOString()) + "." : " Connect to the internet to see parking numbers.") + "</div>" : "") + "<div id='parkbox'>" + parkBox(d.P) + "</div>" + spotPanel(d.P) +
-    "<div class='panel mt-3'><h3>How to read this page</h3><ul class='gl'><li>Each card is one parking level.</li><li>The bar shows free space. The longer the bar, the more room there is.</li><li>Levels marked Direct to mall connect straight into the mall.</li>" + (d.P.some(l => l.source === "sensor") ? "<li>Levels marked Live come straight from the mall's parking sensors and update by themselves.</li><li>The arrow shows whether a level is filling up or emptying.</li>" : "<li>Mall staff update the numbers by hand, so they can be a few minutes behind.</li>") + "</ul></div>" +
-    (up ? "<div class='muted mt-2'>Last updated <span>" + ago(up) + "</span></div>" : "") +
-    "<div class='acts'><button class='btn sm' data-act='sharepark'>Share</button><button class='btn alt sm' data-act='view' data-v='getting'>How to get here</button></div>" + ext("busyPanel") + "</div>";
+  const d = await pubData(), up = d.P.reduce((m, l) => (l.updated_at && l.updated_at > m ? l.updated_at : m), ""), live = d.P.some(l => l.source === "sensor");
+  return "<div class='page'>" + phero("aerial.webp", "center 60%", "<span class='ph-pill'>" + (live ? "Live availability" : "Parking availability") + "</span>", "Where should I park?", "See which level has free spaces before you drive in.") + simBar() +
+    (d.cached ? "<div class='pkwarn'>You are offline." + (d.cached > 1 ? " These numbers were saved " + ago(new Date(d.cached).toISOString()) + "." : " Connect to the internet to see parking numbers.") + "</div>" : "") + "<div id='parkbox'>" + parkBox(d.P) + "</div>" + spotPanel(d.P) +
+    "<details class='fold'><summary>" + HI.info + "<span>How to read this page</span>" + HI.chev + "</summary><ul class='gl'><li>Each card is one parking level.</li><li>The bar shows free space. The longer the bar, the more room there is.</li><li>Levels marked Direct to mall connect straight into the mall.</li>" + (live ? "<li>Levels marked Live come straight from the mall's parking sensors and update by themselves.</li><li>The arrow shows whether a level is filling up or emptying.</li>" : "<li>Mall staff update the numbers by hand, so they can be a few minutes behind.</li>") + "</ul></details>" +
+    (up ? "<div class='muted upd'>Last updated <span>" + ago(up) + "</span></div>" : "") +
+    "<div class='btn2'><button class='btn' data-act='sharepark'>" + HI.share + "<span>Share availability</span></button><button class='btn alt' data-act='view' data-v='getting'>" + HI.nav + "<span>How to get here</span></button></div>" + ext("busyPanel") + "</div>";
 }
 const myList = (d, kind) => { const M = d.M.filter(t => !kind || t.kind === kind); return M.length ? M.map(t => myCard(t, d.MC)).join("") : "<div class='panel empty'><span class='ticon'>" + ICON.report + "</span><div>No reports yet. Use the form to send your first one.</div></div>"; };
 async function reportView(mode) {
   const d = await pubData(), lost = mode === "lost", pf = prefillRef.v; prefillRef.v = "";
   const opts = lost ? "<option value='Lost item'>I lost something</option><option value='Found item'>I found something</option>" : GT_FAC.map(c => "<option>" + c + "</option>").join("");
-  const rseg = "<div class='segx rseg'><button data-act='view' data-v='report' aria-pressed='" + !lost + "'>" + ICON.report + "<span>Report a problem</span></button><button data-act='view' data-v='lost' aria-pressed='" + lost + "'>" + ICON.lost + "<span>Lost and found</span></button></div>";
-  return sentPanel() + rseg + "<div class='grid two'><div><h2>" + (lost ? "Lost and found" : "Report a problem") + "</h2><div class='muted mb-3'>" + (lost ? "Lost something, or found something someone may be looking for? Tell mall staff here. We check every report." : "Tell mall staff about a problem such as a broken escalator, a spill or a dirty toilet. We check every report.") + "</div>" +
-    "<div class='panel'><h2>Send a report</h2><div class='muted'>Staff check every report before acting on it.</div>" +
+  const rseg = "<div class='segx rseg'><button data-act='view' data-v='report' aria-pressed='" + !lost + "'>" + HI.alert + "<span>Report a problem</span></button><button data-act='view' data-v='lost' aria-pressed='" + lost + "'>" + HI.found + "<span>Lost and found</span></button></div>";
+  return "<div class='page'>" + rseg + sentPanel() + "<div class='rpage'><div><div class='rhead'><h2>" + (lost ? "Lost and found" : "Report a problem") + "</h2><div class='muted'>" + (lost ? "Lost something, or found something someone may be looking for? Tell mall staff here. We check every report." : "Tell mall staff about a problem such as a broken escalator, a spill or a dirty toilet. We check every report.") + "</div></div>" +
+    "<div class='panel rform'><div class='rf-hd'><h3>Send a report</h3><span class='duty'><i aria-hidden='true'></i><span>Staff check every report</span></span></div>" +
     (role === "tenant" ? "<div class='muted mt-2'>Reporting as tenant: <b>" + esc(profile.store) + "</b>. Your reports go straight to mall staff.</div>" : "<label for='store'>Which store is it at? (optional)</label><input type='text' id='store' list='stores' placeholder='Start typing a store name' value='" + esc(pf) + "'><datalist id='stores'>" + STORES.map(x => "<option value='" + esc(x) + "'>").join("") + "</datalist>") +
     "<label for='cat'>" + (lost ? "What happened?" : "What are you reporting?") + "</label><select id='cat'>" + opts + "</select>" +
     "<label for='loc'>Where? (floor, shop or area)</label><input type='text' id='loc' placeholder='For example: 2F near Gramedia'>" +
     "<label for='desc'>Details</label><textarea id='desc' placeholder='" + (lost ? "Describe the item (colour, brand) and when you lost or found it" : "Describe the problem") + "'></textarea>" +
-    "<label for='ph'>Photo (optional)</label><input type='file' id='ph' accept='image/*'>" +
+    "<div class='flbl' id='phl'>Photo (optional)</div><input type='file' id='ph' accept='image/*' class='vh' aria-labelledby='phl'><label class='drop' for='ph'>" + HI.camera + "<b id='phname'>Tap to upload or take a photo</b><small>JPG or PNG. Large photos are made smaller before sending.</small></label>" +
     "<label for='con'>" + (lost ? "Contact number (so staff can reach you)" : "Contact number (optional)") + "</label><input type='text' id='con' inputmode='tel'><div class='muted mt-2'>Photos and contact details are used only to handle your report. Please do not include people's faces or ID cards.</div>" +
     "<input type='text' id='website' tabindex='-1' autocomplete='off' aria-hidden='true' class='offscreen'>" +
     "<div class='err' id='err' role='alert'></div><button class='btn' id='sendbtn' data-act='send'>Send report</button></div></div>" +
-    "<div><h2>Your reports</h2><div class='muted'>Reports are saved in this browser. Confirmed reports get higher priority.</div><div class='row-gap mt-2'><input type='text' id='track' placeholder='Have a tracking code? Paste it here' autocomplete='off' class='flex-1 minw-0'><button class='btn sm' data-act='lookup'>Find</button></div><div class='err' id='terr' role='alert'></div><div id='mybox'>" + myList(d, lost ? "lost" : "fac") + "</div></div></div>";
+    "<div class='panel rmine'><h3>Your reports</h3><div class='muted'>Reports are saved in this browser. Confirmed reports get higher priority.</div><div class='row-gap mt-2'><input type='text' id='track' placeholder='Have a tracking code? Paste it here' autocomplete='off' class='flex-1 minw-0'><button class='btn sm' data-act='lookup'>Find</button></div><div class='err' id='terr' role='alert'></div><div id='mybox'>" + myList(d, lost ? "lost" : "fac") + "</div></div></div></div>";
 }
 function sentPanel() {
   const c = sentRef.v; sentRef.v = ""; if (!c) return "";
@@ -2092,7 +2290,7 @@ const planRow = x => planRow0(x).replace("<span class='badge floor", heart(x) + 
 const favItems = () => FAV.map(k => STORE_OBJ.find(x => x.key === k)).filter(Boolean);
 function savedView() {
   const items = favItems(), by = FLOORS.concat(["n/a"]).map(f => ({f, L: items.filter(x => x.floor === f)})).filter(g => g.L.length);
-  return "<div class='wrap-760'>" + seg("saved") + "<h2 class='serif'>My visit</h2><div class='muted'>Stores you saved, grouped by floor so you can plan your walk. Tap the heart on any store to save it.</div>" +
+  return "<div class='page'>" + seg("saved") + "<div class='shead'><h2>My visit</h2><div class='muted'>Stores you saved, grouped by floor so you can plan your walk. Tap the heart on any store to save it.</div></div>" +
     (items.length ? by.map(g => "<div class='pgh'><span class='badge floor f-" + fcls(g.f) + "'>" + floorTag(g.f) + "</span> <span>" + FLOOR_NAME[g.f] + "</span></div>" + g.L.map(storeRow).join("")).join("") + ext("promoAlertPanel", true) +
       "<div class='acts'><button class='btn sm' data-act='shareplan' data-src='fav'>Share my list</button><button class='btn alt sm' data-act='wa' data-src='fav'>WhatsApp</button><button class='btn alt sm' data-act='clearfav'>Clear list</button></div>"
       : "<div class='panel empty mt-3'><span class='ticon'>" + HEART(false) + "</span><div>Nothing saved yet. Tap the heart on a store to add it here.</div></div>" + ext("promoAlertPanel", false)) + "</div>";
@@ -2115,16 +2313,18 @@ function occSteps(key) {
   return out;
 }
 function occBlock() {
-  const chips = OCC.map(([k, l, d]) => "<button class='occ' data-act='pocc' data-k='" + k + "' aria-pressed='" + (plan.occ === k) + "'><b>" + l + "</b><span>" + d + "</span></button>").join("");
+  const OIC = {date: HI.moon, family: HI.family, quick: HI.bolt, rainy: HI.rain, friends: HI.people, shop: HI.bag, gift: HI.gift};
+  const fls = k => { const F = [...new Set(occSteps(k).map(t => t.x.floor))].filter(f => f !== "n/a").sort((a, b) => FLOORS.indexOf(a) - FLOORS.indexOf(b)); return F.length > 2 ? F[0] + "–" + F[F.length - 1] : F.join(" · "); };
+  const chips = OCC.map(([k, l, d]) => "<button class='occ' data-act='pocc' data-k='" + k + "' aria-pressed='" + (plan.occ === k) + "'><span class='oc-top'><span class='oc-i'>" + OIC[k] + "</span><span class='oc-f tnum'>" + fls(k) + "</span></span><b>" + l + "</b><span>" + d + "</span></button>").join("");
   let h = "<div class='occgrid'>" + chips + "</div>";
   if (plan.occ) {
     const o = OCC.find(z => z[0] === plan.occ), st = occSteps(plan.occ);
-    h += "<div class='panel planbox'><h3 class='serif'>" + o[1] + "</h3><div class='muted'>" + o[2] + "</div><ol>" + st.map(t => "<li><span class='badge floor f-" + fcls(t.x.floor) + "'>" + floorTag(t.x.floor) + "</span><span class='flex-1'><span class='muted'>" + t.label + "</span><br><button class='linkbtn' data-act='planstore' data-i='" + t.x.i + "'>" + esc(t.x.name) + "</button></span>" + heart(t.x) + "</li>").join("") +
+    h += "<div class='panel planbox proute'><div class='pr-hd'><div><div class='eyebrow'>Your floor route</div><h3>" + o[1] + "</h3></div><button class='pr-x' data-act='pocc' data-k='" + plan.occ + "' aria-label='Close'>" + HI.x + "</button></div><div class='muted'>" + o[2] + "</div><ol>" + st.map(t => "<li><span class='badge floor f-" + fcls(t.x.floor) + "'>" + floorTag(t.x.floor) + "</span><span class='flex-1'><span class='muted'>" + t.label + "</span><br><button class='linkbtn' data-act='planstore' data-i='" + t.x.i + "'>" + esc(t.x.name) + "</button></span>" + heart(t.x) + "</li>").join("") +
       "</ol><div class='acts'><button class='btn sm' data-act='shuffle'>Shuffle ideas</button><button class='btn alt sm' data-act='shareplan' data-src='occ'>Share</button><button class='btn alt sm' data-act='wa' data-src='occ'>WhatsApp</button><button class='btn alt sm' data-act='savall' data-src='occ'>Save all</button></div></div>";
   }
   return h;
 }
-const planBody = () => occBlock() + "<h3 class='pgh mt-4'>Or build your own</h3>" + planBody0();
+const planBody = () => occBlock() + "<div class='pbuild'><div class='eyebrow'>Custom builder</div><h3>Or build your own</h3>" + planBody0() + "</div>";
 /* sharing */
 function planTops() { const out = []; plan.acts.forEach(k => { if (k === "eat" && !plan.taste) return; const L = ranked(actList(k), k); if (L.length) out.push({x: L[0], label: ACTS.find(a => a[0] === k)[1]}); }); return out; }
 const planItems = src => src === "fav" ? favItems().map(x => ({x})) : src === "occ" ? occSteps(plan.occ) : planTops();
@@ -2386,6 +2586,7 @@ function directionsBlock(x) {
     (multi ? "<div class='chips'><button class='chip' data-act='dkind' data-k='lift' aria-pressed='" + (route.kind === "lift") + "'>Lift</button><button class='chip' data-act='dkind' data-k='steps' aria-pressed='" + (route.kind === "steps") + "'>Stairs or escalator</button></div>" : "") +
     "<div class='acts'><button class='btn sm' data-act='dgo' data-i='" + x.i + "'>Show route</button></div><div id='routebox'>" + (route.steps ? routeHtml() : "") + "</div></div>";
 }
+document.addEventListener("change", e => { if (e.target.id === "ph" && $("phname")) { const f = e.target.files && e.target.files[0]; $("phname").textContent = f ? f.name : tr2("Tap to upload or take a photo"); e.target.nextElementSibling.classList.toggle("has", !!f); } });
 document.addEventListener("change", e => { if (e.target.dataset && e.target.dataset.act === "dstart") { route.start = e.target.value; route.steps = null; const bx = $("routebox"); if (bx) bx.innerHTML = ""; } });
 
 /* ---------- Admin: place lifts, stairs, toilets and entrances on the plans ---------- */
@@ -2405,14 +2606,14 @@ document.addEventListener("input", e => { if (e.target.id === "ptl") ptEd.label 
 const mapSel = {f: "GF", i: null};
 function mapCard() {
   if (mapSel.i === null) return ""; const x = STORE_OBJ[mapSel.i], has = !!pinOf(x);
-  return "<div class='panel mt-3'><div class='row row-start'>" + av(x) + "<div class='flex-1'><b>" + sn(x.name) + "</b><br><span class='muted'>" + FLOOR_NAME[x.floor] + "</span></div>" + heart(x) + "</div><p class='sdesc'>" + esc(desc(x)) + "</p>" + (has ? "" : "<div class='muted'>This store is not pinned on the map yet.</div>") + unitLine(x) + ext("promoLine", x) + "<div class='acts'><button class='btn sm' data-act='planstore' data-i='" + x.i + "'>Open store page</button>" + ext("hereDirBtn", x) + "</div></div>";
+  return "<div class='msel'><div class='row row-start'>" + av(x) + "<div class='flex-1 minw-0'><div class='eyebrow'>Selected</div><b>" + sn(x.name) + "</b> <span class='badge floor f-" + fcls(x.floor) + "'>" + floorTag(x.floor) + "</span><br><span class='muted'>" + FLOOR_NAME[x.floor] + "</span></div>" + heart(x) + "</div><p class='sdesc'>" + esc(desc(x)) + "</p>" + (has ? "" : "<div class='muted'>This store is not pinned on the map yet.</div>") + unitLine(x) + ext("promoLine", x) + "<div class='acts'><button class='btn sm' data-act='planstore' data-i='" + x.i + "'>Open store page</button>" + ext("hereDirBtn", x) + "</div></div>";
 }
 function mapBody() {
   const f = mapSel.f, sel = mapSel.i !== null ? STORE_OBJ[mapSel.i] : null, pins = STORE_OBJ.filter(x => x.floor === f && pinOf(x));
   const dig = mapOpt.mode === "digital" && GEO_FLOORS.includes(f), si = sel && sel.floor === f ? pinOf(sel) : null, near = si ? nearestAm(f, si[0], si[1]) : {}, A = AMEN[f] || {};
   const ams = Object.keys(AM_LABEL).map(t => (mapAm[t] ? (A[t] || []) : (near[t] ? [near[t]] : [])).map(q => "<span class='am am-" + t + (near[t] === q ? " near" : "") + " at-xy' style='--x:" + q[0] + "%;--y:" + q[1] + "%'>" + AM_ICON[t] + "</span>").join("")).join("");
   const lines = si ? "<svg class='amlines' viewBox='0 0 100 100' preserveAspectRatio='none'>" + Object.values(near).map(q => "<line x1='" + si[0] + "' y1='" + si[1] + "' x2='" + q[0] + "' y2='" + q[1] + "' vector-effect='non-scaling-stroke'/>").join("") + "</svg>" : "";
-  return "<div class='chips'>" + FLOORS.map(g => "<button class='chip f-" + fcls(g) + "' data-act='mapfloor' data-f='" + g + "' aria-pressed='" + (g === f) + "'>" + g + "</button>").join("") + "</div>" +
+  return "<div class='fseg'>" + FLOORS.map(g => "<button class='chip f-" + fcls(g) + "' data-act='mapfloor' data-f='" + g + "' aria-pressed='" + (g === f) + "'>" + g + "</button>").join("") + "</div>" +
     (Object.keys(A).length ? "<div class='chips mt-0'>" + Object.keys(AM_LABEL).filter(t => A[t]).map(t => "<button class='chip' data-act='mapam' data-k='" + t + "' aria-pressed='" + mapAm[t] + "'>" + AM_LABEL[t] + "</button>").join("") + "</div>" : "") +
     "<div class='chips mt-0'>" + (GEO_FLOORS.includes(f) ? [["digital", "Digital map"], ["photo", "Board photo"]] : []).map(([k, l]) => "<button class='chip' data-act='mapmode' data-k='" + k + "' aria-pressed='" + ((k === "digital") === dig) + "'>" + l + "</button>").join("") + "<button class='chip' data-act='mapzoom' data-d='-1' aria-label='Zoom out'>&minus;</button><button class='chip' data-act='mapzoom' data-d='1' aria-label='Zoom in'>+</button></div>" +
     "<div class='mapscroll'><div class='mapwrap w-value' style='--value:" + (mapOpt.z * 100) + "%'>" + (dig ? vecMap(f, sel ? sel.key : null, mapOpt.cat) : "<img class='mapimg' src='" + mapSrc(f) + "' alt='Floor plan' onerror=\"this.parentNode.classList.add('nomap')\">") + lines + ams +
@@ -2421,8 +2622,8 @@ function mapBody() {
     ext("shapeEditor", f) + (dig ? "<div class='maplegend'>" + Object.keys(CATS).map(c => "<button type='button' class='lgbtn' data-act='mapcat' data-c='" + c + "' aria-pressed='" + (mapOpt.cat === c) + "'><i class='mc-" + c.toLowerCase() + "'></i>" + CATS[c][0] + "</button>").join("") + "<span><i class='mc-aeon'></i>AEON Store</span><span><i class='bg-brand'></i>Entrance</span></div><div class='muted mt-1'>Tap a category to highlight it. Pinch or use + and &minus; to zoom.</div>" + (role === "admin" ? "<div class='acts'><button class='btn alt sm' data-act='mapedit'>" + (mapEdit ? "Finish editing shapes" : "Edit which store each shape is") + "</button></div>" : "") : "") + (si ? "<div class='muted mt-2'>Dotted lines go to the closest lift, stairs or escalator and toilet on this floor.</div>" : "") + mapCard();
 }
 function mapView() {
-  return "<div class='wrap-900'>" + seg("map") + "<h2 class='serif'>Mall map</h2><div class='muted'>Pick a floor and tap a shop to see the store.</div>" +
-    "<input type='text' id='mq' list='stores6' placeholder='Find a store on the map' autocomplete='off' class='mt-3'><datalist id='stores6'>" + STORES.map(x => "<option value='" + esc(x) + "'>").join("") + "</datalist><div id='mapbody'>" + mapBody() + "</div></div>";
+  return "<div class='page page-wide'>" + seg("map") + "<div class='panel mapc'><div class='mc-hd'><span class='chd-i'>" + HI.map + "</span><div><h2>Mall map</h2><div class='muted'>Pick a floor and tap a shop to see the store.</div></div></div>" +
+    "<input type='text' id='mq' list='stores6' placeholder='Find a store on the map' autocomplete='off' class='mt-3'><datalist id='stores6'>" + STORES.map(x => "<option value='" + esc(x) + "'>").join("") + "</datalist><div id='mapbody'>" + mapBody() + "</div></div></div>";
 }
 function drawMap() { const el = $("mapbody"); if (el) { el.innerHTML = mapBody(); applyLang(); centerMap(el); } }
 function centerMap(el) {

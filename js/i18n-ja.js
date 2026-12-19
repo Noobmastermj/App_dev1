@@ -156,3 +156,7 @@ Object.assign(window.JA, {"What would you like to explore today?": "今日はど
   "Live": "リアルタイム", "Demo data": "デモデータ", "Updated by staff": "スタッフ更新", "Stores": "店舗", "Floors": "フロア", "Car spaces": "駐車台数", "Hours": "営業時間", "See all": "すべて見る",
   "Tell us your mood and we will suggest where to go, floor by floor.": "気分を選ぶと、フロアごとにおすすめをご案内します。", "Restaurants, cafes and sweet shops": "レストラン・カフェ・スイーツ",
   "Your car:": "お車：", "No parking data yet.": "駐車場データはまだありません。", "AEON Mall BSD City home": "AEON Mall BSD City ホーム"});
+Object.assign(window.JA, {"Live availability": "リアルタイム空き状況", "Parking availability": "駐車場の空き状況", "Saved privately on your phone": "お使いの端末にのみ保存されます", "Your saved spot": "保存した駐車位置", "Clear": "削除", "Pillar or zone, for example B12": "柱番号やゾーン（例：B12）", "Share availability": "空き状況を共有", "How to get here": "アクセス方法",
+  "free": "空き", "Staff check every report": "すべての報告をスタッフが確認します", "Tap to upload or take a photo": "タップして写真を選択・撮影", "JPG or PNG. Large photos are made smaller before sending.": "JPGまたはPNG。大きな写真は送信前に縮小されます。",
+  "Itinerary": "旅程", "Saved": "保存済み", "Your floor route": "フロアルート", "Custom builder": "カスタム作成", "Close": "閉じる",
+  "Floor:": "フロア：", "Browse by category": "カテゴリーから探す", "Selected": "選択中", "How to reach us": "アクセス", "By car, train, shuttle or taxi.": "車・電車・シャトル・タクシーでお越しいただけます。", "Getting here": "アクセス", "Send a report": "報告を送信", "Your reports": "あなたの報告", "Mall map": "館内マップ", "taken": "利用中", "total": "台（全体）"});
