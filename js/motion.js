@@ -41,14 +41,14 @@
   const watchParking = () => {
     app.querySelectorAll(".lv").forEach(card => {
       const name = card.querySelector(".lv-name"), n = card.querySelector(".rn b"); if (!name || !n || moving.has(n)) return; /* skip numbers this script is animating */
-      const key = name.textContent.trim(), now = num(n.textContent), was = lastFree.get(key);
+      const sr = n.querySelector(".rsr"), key = name.textContent.trim(), now = num(sr ? sr.textContent : n.textContent), was = lastFree.get(key); /* while a number rolls, its true value is in .rsr */
       lastFree.set(key, now);
       if (was === undefined || was === now || isNaN(now)) return;
       const d = now - was, tag = document.createElement("span");
       tag.className = "lv-delta " + (d > 0 ? "up" : "down"); tag.setAttribute("aria-hidden", "true"); /* the number itself is the accessible value */
       tag.textContent = (d > 0 ? "+" : "−") + Math.abs(d).toLocaleString("en-US");
       card.appendChild(tag); card.classList.add("lv-bump");
-      if (!calm.matches) tween(n, was, now);
+      /* the digits themselves roll to the new value (morph in index.html) */
       setTimeout(() => { card.classList.remove("lv-bump"); tag.remove(); }, 2600);
     });
   };
