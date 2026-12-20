@@ -1561,7 +1561,7 @@ label{font-size:12px;font-weight:700;color:var(--ink)}
 .ring.keep .rf{animation:none!important}
 .ring .rf{transition:stroke-dasharray .9s cubic-bezier(.16,1,.3,1)}
 .hp-bar i{transition:width .9s cubic-bezier(.16,1,.3,1)}
-@media(prefers-reduced-motion:reduce){.ring .rf,.hp-bar i{transition:none}}
+@media(prefers-reduced-motion:reduce){:is([data-rk],#_r) .rvis .rs{animation-duration:var(--s,.32s)!important}.ring .rf,.hp-bar i,.hp-gauge .g1{transition-duration:.35s!important}}
 
 /* Desktop layouts (v32): use the width on PCs instead of a phone column */
 @media(min-width:1024px){
@@ -1655,6 +1655,51 @@ body.rdy .sitefoot{display:block}
   .home #homepark .hpark{height:100%}
   .phero{min-height:220px}
   .page>.phero{margin-bottom:20px}
+}
+
+/* Premium pass (v34) */
+/* desktop nav: a floating pill with a sliding brand-gradient thumb */
+@media(min-width:900px){
+  .tabs,.tabs.has-ind{position:relative!important;background:rgba(255,255,255,.78)!important;-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);border:1px solid rgba(17,24,39,.07)!important;border-radius:999px!important;padding:5px!important;gap:2px!important;box-shadow:0 1px 2px rgba(17,24,39,.04),0 10px 28px -14px rgba(17,24,39,.22),inset 0 1px 0 rgba(255,255,255,.9)!important}
+  :root[data-theme=dark] .tabs{background:rgba(31,41,55,.72)!important;border-color:rgba(255,255,255,.08)!important;box-shadow:0 10px 28px -14px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.05)!important}
+  .tabs button,.tabs button[aria-pressed=true]{position:relative;z-index:1;border-radius:999px!important;background:none!important;box-shadow:none!important;padding:9px 18px!important;font-weight:600!important;color:var(--muted)!important;transition:color .3s var(--ease-out,ease)}
+  .tabs button:hover{color:var(--ink)!important}
+  .tabs button:hover svg{transform:translateY(-1px)}
+  .tabs button[aria-pressed=true]{color:#fff!important}
+  .tabs button::after,.tabs button::before{display:none!important}
+  .tabs.has-ind::after{display:block!important;content:""!important;position:absolute!important;z-index:0;left:-1px!important;top:5px!important;bottom:5px!important;height:auto!important;width:var(--ind-w,0px)!important;transform:translateX(var(--ind-x,0px))!important;opacity:var(--ind-o,0)!important;border-radius:999px!important;background:linear-gradient(135deg,#C21B8E 0%,#B51783 45%,#8E1066 100%)!important;box-shadow:0 8px 18px -8px rgba(181,23,131,.65),inset 0 1px 0 rgba(255,255,255,.28)!important;transition:transform .5s cubic-bezier(.34,1.3,.5,1),width .5s cubic-bezier(.34,1.3,.5,1),opacity .2s!important}
+  .tabs.ind-now::after{transition:none!important}
+  .tabs:not(.ind-on) button[aria-pressed=true]{background:linear-gradient(135deg,#C21B8E,#8E1066)!important}
+  .tabs,.tabs.has-ind{flex:0 1 auto!important;width:auto!important;max-width:none!important;margin:0 auto!important;transform:none!important;left:auto!important;overflow:visible!important}
+}
+@media(min-width:900px) and (prefers-color-scheme:dark){:root:not([data-theme=light]) .tabs{background:rgba(31,41,55,.72)!important;border-color:rgba(255,255,255,.08)!important}}
+@media(min-width:900px) and (prefers-reduced-motion:reduce){.tabs.has-ind::after{transition-duration:.01ms!important}}
+/* parking: by-building summary */
+.pglance{padding:16px 18px}
+.pg-row{margin-top:14px}
+.pg-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:14px;font-weight:600;color:var(--ink)}
+.pg-top b{font-size:18px}
+.pg-bar{height:8px;border-radius:999px;background:var(--stone);margin-top:8px;overflow:hidden}
+.pg-bar i{display:block;height:100%;border-radius:inherit;background:#0E7A55;transition:width .9s cubic-bezier(.16,1,.3,1)}
+.pg-row.st-warn .pg-bar i{background:#B26A00}.pg-row.st-bad .pg-bar i{background:#C62828}
+:root[data-theme=dark] .pg-bar i{background:#34D399}:root[data-theme=dark] .pg-row.st-warn .pg-bar i{background:#FBBF24}:root[data-theme=dark] .pg-row.st-bad .pg-bar i{background:#F87171}
+@media(max-width:1023px){#parkglance{display:none}}
+/* report: what happens next */
+.rsteps ol{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:14px;position:relative}
+.rsteps li{display:flex;gap:12px;align-items:flex-start;position:relative}
+.rsteps li:not(:last-child)::before{content:"";position:absolute;left:13px;top:30px;bottom:-12px;width:2px;background:var(--soft-line)}
+.rs-n{flex:none;width:28px;height:28px;border-radius:999px;background:var(--soft);color:var(--brand);display:grid;place-items:center;font-size:13px;font-weight:700;border:1px solid var(--soft-line)}
+.rsteps li div{display:flex;flex-direction:column;gap:2px}.rsteps li b{font-size:14px;color:var(--ink)}.rsteps li div span{font-size:13px;color:var(--muted)}
+.rside>*+*{margin-top:14px}
+@media(min-width:900px){.rpage .rside{margin-top:64px}.rpage .rside .rmine{margin-top:0}}
+@media(max-width:899px){.rsteps{display:none}}
+/* directory: map shortcut fills the last slot on desktop */
+.dmap{display:none!important}
+.dm-go{color:var(--brand);display:grid;place-items:center}.dm-go svg{width:18px;height:18px}
+@media(min-width:1024px){.dpage #dirbody>.dmap{display:flex!important}
+  /* plan: four across with the first occasion featured, so the rows come out even */
+  .ppage .occgrid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .ppage .occgrid>.occ:first-child{grid-column:span 2;background:linear-gradient(135deg,var(--soft),var(--surface))}
 }
 </style>
 </head>
@@ -1920,20 +1965,21 @@ const simBar = () => SIM
 const RM = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 const numOf = t => +String(t).replace(/[^0-9.-]/g, "") || 0;
 const SHOWN = new Map(), SHOWN_P = new Map();
-function rollNum(el, from, to) {
+function rollNum(el, from, to, calm) {
   const up = numOf(to) >= numOf(from), n = Math.max(from.length, to.length), a = from.padStart(n, " "), b = to.padStart(n, " ");
   let h = "", k = 0;
   for (let i = 0; i < n; i++) {
     const x = a[i], y = b[i];
     if (x === y) { if (y !== " ") h += esc(y); continue; }
     const dx = /\d/.test(x), dy = /\d/.test(y), seq = [];
-    if (dy && (dx || x === " ")) {
+    if (calm) seq.push(x === " " ? "" : x, y === " " ? "" : y); /* reduce motion: one short step, no spinning */
+    else if (dy && (dx || x === " ")) {
       /* walk through the digits in between, wrapping past 9 or 0 */
       let d = dx ? +x : 0; const end = +y; if (!dx) seq.push(""); seq.push(String(d));
       while (d !== end) { d = (d + (up ? 1 : 9)) % 10; seq.push(String(d)); }
     } else seq.push(x === " " ? "" : x, y === " " ? "" : y);
     const list = up ? seq : seq.slice().reverse(), m = list.length, far = -((m - 1) / m * 100) + "%";
-    h += "<span class='rd' style='--d:" + (n - 1 - i) * 55 + "ms;--f:" + (up ? "0%" : far) + ";--t:" + (up ? far : "0%") + ";--s:" + Math.min(1.25, .55 + m * .07) + "s'><span class='rs'>" + list.map(c => "<span>" + (c ? esc(c) : "&nbsp;") + "</span>").join("") + "</span></span>";
+    h += "<span class='rd' style='--d:" + (calm ? 0 : (n - 1 - i) * 55) + "ms;--f:" + (up ? "0%" : far) + ";--t:" + (up ? far : "0%") + ";--s:" + (calm ? .32 : Math.min(1.25, .55 + m * .07)) + "s'><span class='rs'>" + list.map(c => "<span>" + (c ? esc(c) : "&nbsp;") + "</span>").join("") + "</span></span>";
     k++;
   }
   el.innerHTML = "<span class='rsr'>" + esc(to) + "</span><span class='rvis' aria-hidden='true'>" + h + "</span>";
@@ -1941,7 +1987,7 @@ function rollNum(el, from, to) {
 }
 function rollAll(root) {
   if (!root) return;
-  const go = !RM() && !document.hidden;
+  const go = !document.hidden, calm = RM(); /* with reduce motion on, numbers still change smoothly, just shorter and without spinning */
   root.querySelectorAll("[data-rp]").forEach(e => {
     const k = e.dataset.rp, attr = e.dataset.pa || "stroke-dasharray", nv = e.getAttribute(attr), ov = SHOWN_P.get(k); SHOWN_P.set(k, nv);
     if (ov === undefined || !go) return;
@@ -1952,11 +1998,20 @@ function rollAll(root) {
   root.querySelectorAll("[data-rk]").forEach(e => {
     const k = e.dataset.rk, t = e.textContent, ov = SHOWN.get(k); SHOWN.set(k, t);
     if (!go) return;
+    if (ov === undefined && calm) return;
     const from = ov === undefined ? t.replace(/\d/g, "0") : ov; /* first time: count up from zero */
-    if (from !== t) rollNum(e, from, t);
+    if (from !== t) rollNum(e, from, t, calm);
   });
 }
 function morph(id, html) { const box = $(id); if (!box) return; box.innerHTML = html; rollAll(box); }
+function parkGlance(P) {
+  const L = P.filter(l => l.vehicle === parkVeh), bl = []; L.forEach(l => { if (!bl.includes(l.building)) bl.push(l.building); });
+  if (!bl.length) return "";
+  return "<div class='panel pglance'>" + cardHd(HI.park, "By building", parkVeh === "car" ? "Free car spaces right now" : "Free motorbike spaces right now") + bl.map(b => {
+    const G = L.filter(l => l.building === b), f = G.reduce((n, l) => n + l.free, 0), c = G.reduce((n, l) => n + l.capacity, 0), pct = c ? Math.round(f / c * 100) : 0, st = pct > 40 ? "ok" : pct > 15 ? "warn" : "bad";
+    return "<div class='pg-row st-" + st + "'><div class='pg-top'><span>" + esc(b) + "</span><span><b class='tnum' data-rk='gl-" + esc(b) + "'>" + f.toLocaleString("en-US") + "</b> <span class='muted'>/ <span class='tnum'>" + c.toLocaleString("en-US") + "</span></span></span></div><div class='pg-bar'><i data-rp='glb-" + esc(b) + "' data-pa='style' style='width:" + pct + "%'></i></div></div>";
+  }).join("") + "</div>";
+}
 function updSimFlag() {
   let f = $("simflag");
   if (!SIM) { if (f) f.remove(); return; }
@@ -1966,7 +2021,7 @@ function updSimFlag() {
 setInterval(() => {
   if (!SIM || !simBase.length || document.hidden) return; simStep();
   if (!PUBVIEWS.includes(view)) return; const P = simRows(simBase);
-  morph("parkbox", parkBox(P)); morph("parksum", parkSummary(P)); morph("homepark", homePark(P));
+  morph("parkbox", parkBox(P)); morph("parkglance", parkGlance(P)); morph("parksum", parkSummary(P)); morph("homepark", homePark(P));
   if (LANG !== "en") applyLang();
 }, 2500);
 setInterval(() => { document.querySelectorAll(".agos").forEach(e => { const v = agoS(e.dataset.t); if (e.textContent !== v) e.textContent = LANG !== "en" ? tr(v) : v; }); }, 5000);
@@ -2122,7 +2177,7 @@ function dirBody() {
     return res.length ? res.map(storeRow).join("") : "<div class='muted mt-3'>No store found. Try a shorter name.</div>";
   }
   if (dir.fl) return floorView();
-  if (!dir.cat) return floorChips() + Object.keys(CATS).map(c => "<button class='dcard' data-act='dcat' data-c='" + c + "'><span class='ticon" + catCls(c) + "'>" + CAT_ICON[c] + "</span><span class='flex-1'><b>" + CATS[c][0] + "</b><br><span class='muted'>" + CATS[c][1] + "</span></span><span class='badge'>" + st.filter(x => x.cat === c).length + "</span></button>").join("");
+  if (!dir.cat) return floorChips() + Object.keys(CATS).map(c => "<button class='dcard' data-act='dcat' data-c='" + c + "'><span class='ticon" + catCls(c) + "'>" + CAT_ICON[c] + "</span><span class='flex-1'><b>" + CATS[c][0] + "</b><br><span class='muted'>" + CATS[c][1] + "</span></span><span class='badge'>" + st.filter(x => x.cat === c).length + "</span></button>").join("") + "<button class='dcard dmap' data-act='view' data-v='map'><span class='ticon'>" + HI.map + "</span><span class='flex-1'><b>Mall map</b><br><span class='muted'>See every shop on a floor plan</span></span><span class='dm-go' aria-hidden='true'>" + HI.arrow + "</span></button>";
   const crumbs = "<div class='crumbs'><button data-act='dback' data-l='0'>All categories</button> &rsaquo; " + (dir.sub ? "<button data-act='dback' data-l='1'>" + catName(dir.cat) + "</button>" : "<b>" + catName(dir.cat) + "</b>") + (dir.sub && dir.sub !== "*" ? " &rsaquo; <b>" + dir.sub + "</b>" : "") + "</div>";
   if (!dir.sub) return crumbs + "<button class='drow' data-act='dsub' data-s='*'><span><b>Show everything in this category</b></span><span class='badge'>" + st.filter(x => x.cat === dir.cat).length + "</span></button>" +
     subsOf(dir.cat).map(sn => { const n = st.filter(x => x.cat === dir.cat && x.sub === sn).length; return n ? "<button class='drow' data-act='dsub' data-s='" + esc(sn) + "'><span>" + sn + "</span><span class='badge'>" + n + "</span></button>" : ""; }).join("");
@@ -2321,7 +2376,7 @@ function quick(k) {
 async function parkingView() {
   const d = await pubData(), up = d.P.reduce((m, l) => (l.updated_at && l.updated_at > m ? l.updated_at : m), ""), live = d.P.some(l => l.source === "sensor");
   return "<div class='page'>" + phero("aerial.webp", "center 60%", "<span class='ph-pill'>" + (live ? "Live availability" : "Parking availability") + "</span>", "Where should I park?", "See which level has free spaces before you drive in.") + "<div class='pk-layout'><div class='pk-main'>" + simBar() +
-    (d.cached ? "<div class='pkwarn'>You are offline." + (d.cached > 1 ? " These numbers were saved " + ago(new Date(d.cached).toISOString()) + "." : " Connect to the internet to see parking numbers.") + "</div>" : "") + "<div id='parkbox'>" + parkBox(d.P) + "</div></div><aside class='pk-side'>" + spotPanel(d.P) +
+    (d.cached ? "<div class='pkwarn'>You are offline." + (d.cached > 1 ? " These numbers were saved " + ago(new Date(d.cached).toISOString()) + "." : " Connect to the internet to see parking numbers.") + "</div>" : "") + "<div id='parkbox'>" + parkBox(d.P) + "</div></div><aside class='pk-side'>" + "<div id='parkglance'>" + parkGlance(d.P) + "</div>" + spotPanel(d.P) +
     "<details class='fold'><summary>" + HI.info + "<span>How to read this page</span>" + HI.chev + "</summary><ul class='gl'><li>Each card is one parking level.</li><li>The bar shows free space. The longer the bar, the more room there is.</li><li>Levels marked Direct to mall connect straight into the mall.</li>" + (live ? "<li>Levels marked Live come straight from the mall's parking sensors and update by themselves.</li><li>The arrow shows whether a level is filling up or emptying.</li>" : "<li>Mall staff update the numbers by hand, so they can be a few minutes behind.</li>") + "</ul></details>" +
     (up ? "<div class='muted upd'>Last updated <span>" + ago(up) + "</span></div>" : "") +
     "<div class='btn2'><button class='btn' data-act='sharepark'>" + HI.share + "<span>Share availability</span></button><button class='btn alt' data-act='view' data-v='getting'>" + HI.nav + "<span>How to get here</span></button></div>" + ext("busyPanel") + "</aside></div></div>";
@@ -2341,7 +2396,12 @@ async function reportView(mode) {
     "<label for='con'>" + (lost ? "Contact number (so staff can reach you)" : "Contact number (optional)") + "</label><input type='text' id='con' inputmode='tel'><div class='muted mt-2'>Photos and contact details are used only to handle your report. Please do not include people's faces or ID cards.</div>" +
     "<input type='text' id='website' tabindex='-1' autocomplete='off' aria-hidden='true' class='offscreen'>" +
     "<div class='err' id='err' role='alert'></div><button class='btn' id='sendbtn' data-act='send'>Send report</button></div></div>" +
-    "<div class='panel rmine'><h3>Your reports</h3><div class='muted'>Reports are saved in this browser. Confirmed reports get higher priority.</div><div class='row-gap mt-2'><input type='text' id='track' placeholder='Have a tracking code? Paste it here' autocomplete='off' class='flex-1 minw-0'><button class='btn sm' data-act='lookup'>Find</button></div><div class='err' id='terr' role='alert'></div><div id='mybox'>" + myList(d, lost ? "lost" : "fac") + "</div></div></div></div>";
+    "<div class='rside'><div class='panel rmine'><h3>Your reports</h3><div class='muted'>Reports are saved in this browser. Confirmed reports get higher priority.</div><div class='row-gap mt-2'><input type='text' id='track' placeholder='Have a tracking code? Paste it here' autocomplete='off' class='flex-1 minw-0'><button class='btn sm' data-act='lookup'>Find</button></div><div class='err' id='terr' role='alert'></div><div id='mybox'>" + myList(d, lost ? "lost" : "fac") + "</div></div>" + rSteps(lost) + "</div></div></div>";
+}
+function rSteps(lost) {
+  const S = lost ? [["Send the details", "Say what it looks like and where you last had it."], ["Staff check the desk", "The lost and found team looks for a match."], ["We get back to you", "Use your tracking code here to see updates."]]
+    : [["Submitted", "Staff check your report."], ["Assigned", "A technician is given the job."], ["In Progress", "The technician is on it."], ["Completed", "Fixed. You can rate how it went."]];
+  return "<div class='panel rsteps'><div class='eyebrow'>What happens next</div><ol>" + S.map(([t, d], i) => "<li><span class='rs-n tnum'>" + (i + 1) + "</span><div><b>" + t + "</b><span>" + d + "</span></div></li>").join("") + "</ol></div>";
 }
 function sentPanel() {
   const c = sentRef.v; sentRef.v = ""; if (!c) return "";
@@ -2845,7 +2905,7 @@ async function refreshPublic() {
   if (!PUBVIEWS.includes(view)) return;
   const d = await pubData(); if (!PUBVIEWS.includes(view)) return;
   if ($("noticebox")) $("noticebox").innerHTML = noticesBox(d.N);
-  morph("parkbox", parkBox(d.P)); morph("parksum", parkSummary(d.P)); morph("homepark", homePark(d.P));
+  morph("parkbox", parkBox(d.P)); morph("parkglance", parkGlance(d.P)); morph("parksum", parkSummary(d.P)); morph("homepark", homePark(d.P));
   if ($("mybox")) $("mybox").innerHTML = myList(d, view === "lost" ? "lost" : "fac");
   applyLang();
 }
@@ -3354,7 +3414,7 @@ document.addEventListener("click", async e => {
   else if (a === "admore") { adLimit[adKey(b.dataset.k)] = 1e9; render(); }
   else if (a === "simtoggle") { SIM = !SIM; if (SIM) simFree = {}; try { localStorage.setItem("aeon_sim", SIM ? "1" : "0"); } catch (x) {} render(); toast(SIM ? "Demo mode on" : "Demo mode off"); }
   else if (a === "simmode") { simMode = b.dataset.k; document.querySelectorAll("[data-act=simmode]").forEach(x => x.setAttribute("aria-pressed", x.dataset.k === simMode)); }
-  else if (a === "pkveh") { parkVeh = b.dataset.k; if ($("parkbox")) { $("parkbox").innerHTML = parkBox(lastPark); applyLang(); rollAll($("parkbox")); } }
+  else if (a === "pkveh") { parkVeh = b.dataset.k; if ($("parkbox")) { $("parkbox").innerHTML = parkBox(lastPark); applyLang(); rollAll($("parkbox")); morph("parkglance", parkGlance(lastPark)); } }
   else if (a === "carr") {
     const hs = b.parentElement.querySelector(".hscroll"), d = +b.dataset.d, base = hs.getBoundingClientRect().left, pos = c => c.getBoundingClientRect().left - base + hs.scrollLeft - 14;
     const want = hs.scrollLeft + d * hs.clientWidth * .85, cards = [...hs.children].filter(c => d > 0 ? pos(c) > hs.scrollLeft + 4 : pos(c) < hs.scrollLeft - 4);

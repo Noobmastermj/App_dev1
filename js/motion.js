@@ -9,12 +9,13 @@
 
   /* ---------- Sliding indicator for the main tabs and the Directory/Map/Saved switch ---------- */
   const place = (bar, btn, instant) => {
-    if (!bar || !btn) { if (bar) bar.style.setProperty("--ind-o", "0"); return; }
+    if (!bar || !btn) { if (bar) { bar.style.setProperty("--ind-o", "0"); bar.classList.remove("ind-on"); } return; }
     const b = bar.getBoundingClientRect(), r = btn.getBoundingClientRect();
     if (instant) bar.classList.add("ind-now");
     bar.style.setProperty("--ind-x", (r.left - b.left + bar.scrollLeft) + "px");
     bar.style.setProperty("--ind-w", r.width + "px");
     bar.style.setProperty("--ind-o", "1");
+    bar.classList.add("ind-on"); /* the thumb is in place, so the active label can rely on it */
     if (instant) requestAnimationFrame(() => requestAnimationFrame(() => bar.classList.remove("ind-now")));
   };
   const tabs = document.querySelector(".tabs");
@@ -32,6 +33,7 @@
     if ("ResizeObserver" in window) { let first = true; new ResizeObserver(() => { if (first) { first = false; return; } again(); }).observe(s); }
   };
   if (tabs) new MutationObserver(() => syncTabs(false)).observe(tabs, {subtree: true, attributes: true, attributeFilter: ["aria-pressed"]});
+  if (tabs && "ResizeObserver" in window) new ResizeObserver(() => syncTabs(true)).observe(tabs); /* fonts, language or window size changed the bar */
   addEventListener("resize", () => { syncTabs(true); const s = app.querySelector(".segx.has-ind"); if (s) place(s, s.querySelector("button[aria-pressed=true]"), true); }, {passive: true});
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => syncTabs(true));
 
