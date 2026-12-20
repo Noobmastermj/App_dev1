@@ -1701,6 +1701,36 @@ body.rdy .sitefoot{display:block}
   .ppage .occgrid{grid-template-columns:repeat(4,minmax(0,1fr))}
   .ppage .occgrid>.occ:first-child{grid-column:span 2;background:linear-gradient(135deg,var(--soft),var(--surface))}
 }
+
+/* Home fill pass (v35) */
+@media(min-width:1024px){
+  /* photo tiles grow to the height of the cravings card */
+  .home .h-dine{align-items:stretch}
+  .home .h-dine .hbento{height:auto;align-self:stretch;grid-template-rows:minmax(0,1fr)}
+  .home .h-dine .hbt-a{height:auto;min-height:224px}
+  .home .h-dine .hbt-col{height:auto;min-height:224px}
+  /* top picks: a full grid of cards instead of a clipped carousel */
+  .home .h-top .cwrap::before,.home .h-top .cwrap::after{display:none!important}
+  .home .h-top .carr{display:none!important}
+  .home .h-top .hscroll{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;overflow:visible;margin:0;padding:2px 0 0;cursor:auto;scroll-snap-type:none}
+  .home .h-top .pwrap{width:auto;min-width:0}
+  .home .h-top .pcard{height:100%}
+  /* floor browser and visit info end level */
+  .home>.h-floor,.home>.hhelp{align-self:stretch}
+  .home>.h-floor{display:flex;flex-direction:column}
+  .home>.h-floor>.hfloor{flex:1;display:flex;flex-direction:column}
+  .home>.h-floor .fpanel{flex:1}
+}
+
+/* floor plan preview fills the floor card on desktop */
+.fp-map{display:none}
+@media(min-width:1024px){
+  .home>.h-floor .fpanel{display:flex;flex-direction:column}
+  .fp-map{display:flex;align-items:flex-end;flex:1;min-height:160px;margin-top:16px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--field) var(--img) center 40%/cover no-repeat;cursor:pointer;padding:10px;font:inherit;transition:border-color .2s,box-shadow .2s}
+  .fp-map:hover{border-color:var(--brand);box-shadow:0 8px 20px -12px rgba(181,23,131,.45)}
+  .fp-map>span{display:inline-flex;align-items:center;gap:6px;background:var(--surface);color:var(--brand);font-weight:600;font-size:13px;padding:8px 12px;border-radius:999px;box-shadow:var(--shadow-card);border:1px solid var(--line)}
+  .fp-map svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2}
+}
 </style>
 </head>
 <body>
@@ -2234,7 +2264,8 @@ function towerPanel(f) {
   const cs = Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a]), mx = cnt[cs[0]] || 1, pop = L.filter(x => POP.has(x.name)).slice(0, 5);
   return "<div class='fbig f-" + fcls(f) + "'>" + f + "</div><div class='muted'>" + FLOOR_NAME[f] + "</div><div class='mt-2'>" + cs.map(c => "<div class='hb'><span>" + catName(c) + "</span><span class='b w-value' style='--value:" + Math.round(cnt[c] / mx * 100) + "%'></span><b>" + cnt[c] + "</b></div>").join("") + "</div>" +
     (pop.length ? "<div class='muted mt-3'>Popular here</div><div class='chips'>" + pop.map(x => "<button class='chip' data-act='planstore' data-i='" + x.i + "' aria-pressed='false'>" + sn(x.name) + "</button>").join("") + "</div>" : "") +
-    "<div class='acts'><button class='btn sm' data-act='dfloorview' data-f='" + f + "'>Browse all " + L.length + " stores</button></div>";
+    "<div class='acts'><button class='btn sm' data-act='dfloorview' data-f='" + f + "'>Browse all " + L.length + " stores</button></div>" +
+    (["GF", "1F", "2F", "3F", "3MF"].includes(f) ? "<button class='fp-map' data-act='homemap' data-f='" + f + "' style='--img:url(images/map-" + (f === "3MF" ? "3F" : f) + ".webp)'><span>" + HI.map + "<span>Open floor map</span> <b translate='no'>" + f + "</b></span></button>" : "");
 }
 const MALL_HOURS = "10:00-22:00"; /* mall opening hours, WIB (same format as store hours) */
 function statusPill() {
@@ -3388,6 +3419,7 @@ document.addEventListener("click", async e => {
   const a = b.dataset.act, id = b.dataset.id, t = D.tickets.find(x => String(x.id) === id);
   if (a === "spotsave") { const lv = $("spotlv").value, note = $("spotnote").value.trim().slice(0, 40); try { localStorage.setItem("aeon_spot", JSON.stringify({level: lv, note, at: Date.now()})); } catch (x) {} toast("Spot saved"); render(); return; }
   if (a === "spotclear") { try { localStorage.removeItem("aeon_spot"); } catch (x) {} render(); return; }
+  if (a === "homemap") { mapSel.f = b.dataset.f; mapSel.i = null; view = "map"; navFocus = true; window.scrollTo(0, 0); render(); return; }
   if (a === "view") { view = b.dataset.v; navFocus = true; window.scrollTo(0, 0); if (view === "account" && sb && !user) await checkRole(); render(); }
   else if (a === "send") send();
   else if (a === "dcat") { dir.cat = b.dataset.c; dir.sub = null; dir.floor = "all"; drawDir(); }
