@@ -464,6 +464,7 @@ Dark mode deepens the ground (#0B0E15), panels (#151A24) and fields (#10141C), a
 - **Label** (Overpass 700, 14 to 15px; 11px in the phone tab bar): buttons, nav, chips, links.
 - **Body** (Inter 400, 16px, 1.5) and **Body small** (Inter 400, 14px). **Caption** (Inter 600, 12px, 0.02em, muted): small labels in plain sentence case.
 - **Sign JP** (600, 13px, 0.24em tracking, muted): the Japanese line beside a section sign. Hidden when the page language is Japanese.
+- **Japanese pages:** the hero greeting, section signs and the plan field heading drop to weight 700 with line-height 1.3 and no negative tracking, so kanji and kana stay steady and open.
 
 ### Named Rules
 **The Tabular Numbers Rule.** Every live count is Overpass with tabular figures, so numbers do not wobble when they update.
