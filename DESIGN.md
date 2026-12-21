@@ -412,7 +412,7 @@ Identity rests on two inks only: signboard ink and AEON magenta. Magenta is the 
 This world replaces the earlier rounded-card app shell. Gradient pills, progress rings, icon tiles, soft drop shadows and 12 to 20px radii are gone.
 
 **Key Characteristics:**
-- Ink sign boards (#14171F) for the header strip, the parking departure board, visit help, the hero caption and the footer.
+- Ink sign boards (#14171F) in dark mode for the header strip, the parking departure board, visit help, the hero caption and the footer. In light mode the same boards are white plates (surface, 1px rule, a 4px magenta top rule on the parking boards) with ink type, so the light page stays bright; ink is kept for small plates only (the P mark, the segmented-control thumb).
 - One magenta route line with stop roundels: floors on Home, the floor filter in Explore, parking levels, report steps.
 - Overpass 800 for signs and big tabular numbers; Inter for running text.
 - Square sign-plate corners (4 to 6px), hairline rules, no elevation.
@@ -475,7 +475,7 @@ Dark mode deepens the ground (#0B0E15), panels (#151A24) and fields (#10141C), a
 
 - Phone: one column, sign board tab bar fixed at the bottom (ink, 4px magenta indicator), controls at least 44px. On the home hero the photo and board stack, search first, the parking board directly after.
 - Desktop (1024px and up): content up to 1180px. Home sets the atrium photo with its caption board over the left columns and the departure board on the right, stretched to the hero height. Top picks become a three-column ruled directory (32px column gap); plan occasions a two-column ruled list (28px gap). Home sections are 72px apart.
-- Nav moves into the ink header strip from 900px.
+- Nav moves into the header strip from 900px (white in light mode, ink in dark mode).
 - Spacing comes from a 4px base: 4, 8, 16, 24, 32, 48, 64, 96, with 44px as the tap minimum.
 - Breakpoints observed: 420, 480, 640, 760, 900, 1024 and 1240px.
 
