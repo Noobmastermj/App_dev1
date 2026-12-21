@@ -2036,6 +2036,71 @@ html body input:not([type=checkbox]):not([type=radio]),html body select,html bod
 @media(min-width:900px){:root[data-theme=dark] .tabs,:root[data-theme=dark] .tabs.has-ind{background:transparent!important;border:0!important;box-shadow:none!important}}
 @media(min-width:900px) and (prefers-color-scheme:dark){:root:not([data-theme=light]) .tabs,:root:not([data-theme=light]) .tabs.has-ind{background:transparent!important;border:0!important;box-shadow:none!important}}
 .fp-map{border-radius:var(--radius)!important}.fp-map:hover{box-shadow:none!important;border-color:var(--ink)!important}.fp-map>span{border-radius:var(--radius-sm)!important;box-shadow:none!important;font-family:var(--f-sign)}
+
+/* station: finish-review fixes */
+header{background:var(--board)!important;border-bottom:0!important}
+header .bar h1,header .bar h1 span{color:#fff!important}
+header .bar h1 .b{color:#F9A8D4!important}
+header .bar h1 small{color:var(--on-board-muted)!important}
+header .hbtn{background:transparent!important;color:#fff!important;border-color:var(--board-line)!important}
+header .hbtn:hover{border-color:#fff!important}
+header .hbtn svg{stroke:currentColor}
+@media(min-width:900px){
+  header .tabs button,header .tabs button[aria-pressed=true]{color:var(--on-board-muted)!important}
+  header .tabs button:hover{color:#fff!important}
+  header .tabs button[aria-pressed=true]{color:#fff!important}
+  .tabs button,.tabs button[aria-pressed=true]{color:var(--on-board-muted)!important}
+  .tabs button:hover,.tabs button[aria-pressed=true]{color:#fff!important}
+}
+.ph-pill,.ph-k{display:none!important}
+.ph-top{justify-content:flex-end!important}
+.hbt-t .jp{order:3;letter-spacing:.2em;margin-top:2px}
+.navfocus:focus,.navfocus:focus-visible{outline:none!important}
+.zgrp{display:inline-flex;gap:4px;flex:none;white-space:nowrap}
+.chip.big,.mapc .maplegend .lgbtn,.mapc .maplegend>span{border-radius:var(--radius-sm)!important}
+/* home bento without the stat grid: parking board spans the hero height */
+@media(min-width:1024px){.home>#homepark{grid-row:1/span 2!important}.home #homepark .hpark{height:100%}}
+
+/* parking levels: one magenta line with a stop per level */
+.pkgrid{display:flex!important;flex-direction:column!important;gap:0!important;position:relative;padding-left:30px;margin-bottom:8px}
+.pkgrid::before{content:"";position:absolute;left:9px;top:22px;bottom:22px;width:4px;background:var(--brand-fill);border-radius:2px}
+.pkgrid>.lv{position:relative;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;background:transparent!important;padding:12px 4px!important}
+.pkgrid>.lv:last-child{border-bottom:0!important}
+.pkgrid>.lv::before{content:"";position:absolute;left:-29px;top:50%;width:14px;height:14px;margin-top:-10px;border-radius:50%;background:var(--surface);border:3px solid var(--brand);z-index:1}
+.pkgrid{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding-top:4px;padding-bottom:4px}
+.pkgrid::before{left:21px}
+.pkgrid>.lv::before{left:-26px}
+.pkgrid{padding-left:42px}
+
+/* top picks: a ruled directory board, not a card grid */
+.home .h-top .hscroll{gap:0!important;border-top:1px solid var(--line)}
+@media(min-width:1024px){.home .h-top .hscroll{grid-template-columns:repeat(3,minmax(0,1fr))!important;column-gap:32px!important}}
+.home .h-top .pwrap{position:relative}
+.home .h-top .pcard{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto auto;column-gap:14px;align-items:center;text-align:left;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;background:transparent!important;padding:14px 48px 14px 0!important;min-height:72px;height:auto!important;transform:none!important}
+.home .h-top .pcard:hover{background:var(--surface)!important}
+.home .h-top .pcard .av{grid-row:1/span 2;width:40px;height:40px}
+.home .h-top .pcard .av.mono{background:var(--surface)!important;color:var(--ink)!important;border:1px solid var(--line2)}
+.home .h-top .pcard b{grid-column:2;margin:0!important}
+.home .h-top .pcard .muted{grid-column:2;margin:0!important;font-size:13px}
+.home .h-top .pcard .badge.floor{grid-column:3;grid-row:1/span 2;margin:0!important}
+.home .h-top .heart{position:absolute!important;right:0;top:50%;transform:translateY(-50%)}
+@media(max-width:1023px){.home .h-top .cwrap .carr{display:none!important}.home .h-top .hscroll{display:block!important;overflow:visible!important}.home .h-top .pwrap{width:auto!important}}
+
+/* plan occasions: a ruled list of routes */
+.ppage .occgrid,.occgrid{gap:0!important;border-top:3px solid var(--ink)}
+.occgrid>.occ{border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;background:transparent!important;min-height:0!important;padding:16px 8px!important}
+.occgrid>.occ:hover{background:var(--surface)!important}
+.ppage .occgrid>.occ:first-child{background:transparent!important;color:var(--ink)!important;border-color:var(--line)!important}
+.ppage .occgrid>.occ:first-child b{color:var(--ink)}.ppage .occgrid>.occ:first-child span{color:var(--muted)!important}
+.ppage .occgrid>.occ:first-child .oc-i{color:var(--brand)!important}
+.ppage .occgrid>.occ:first-child .oc-f{background:transparent!important;color:var(--ink)!important}
+.oc-f{background:transparent!important;border:2px solid var(--brand);border-radius:999px!important;font-family:var(--f-sign);font-weight:800;color:var(--ink)!important}
+@media(min-width:1024px){.ppage .occgrid{grid-template-columns:repeat(2,minmax(0,1fr))!important;column-gap:28px!important}.ppage .occgrid>.occ:first-child{grid-column:auto!important}}
+.occ[aria-pressed=true]{background:var(--board)!important;color:#fff!important}
+.occ[aria-pressed=true] b{color:#fff!important}.occ[aria-pressed=true] span{color:var(--on-board-muted)!important}.occ[aria-pressed=true] .oc-f{color:#fff!important}
+@media(min-width:1024px){.home>#homepark{align-self:stretch;display:flex;flex-direction:column}.home>#homepark>.hpark{flex:1}}
+@media(max-width:1023px){.home .h-top .hscroll{margin:0!important;padding:0!important}.home .h-top .pwrap:nth-child(n+7){display:none!important}}
+.hc-grid{column-gap:28px!important}
 </style>
 </head>
 <body>
@@ -2645,7 +2710,7 @@ async function homeView() {
   const stats = "<div class='hstats rvl'>" + homeKpi(HI.store, "", "Stores", STORE_OBJ.length) + homeKpi(HI.layers, "GF–3F", "Floors") + (cap ? homeKpi(HI.car, "", "Car spaces", cap) : "") + homeKpi(HI.clock, MALL_HOURS.split(";")[0].replace(/:00/g, "").replace("-", "–"), "Hours") + "</div>";
   const planCard = "<div class='hplan rvl'><div><h3>What are you craving today?</h3><p>Tell us your mood and we will suggest where to go, floor by floor.</p></div><button class='btn hp-btn' data-act='view' data-v='plan'>Plan my visit</button></div>";
   const food = STORE_OBJ.filter(x => x.cat === "FOOD"), cnt = c => STORE_OBJ.filter(x => x.cat === c).length;
-  const tile = (cls, c, img, jp, t, sub, n) => "<button class='hbt " + cls + "' data-act='homecat' data-c='" + c + "' style='--img:url(images/" + img + ")'><span class='hbt-n'><span class='tnum'>" + n + "</span> <span>stores</span></span><span class='hbt-t'><span class='jp' lang='ja'>" + jp + "</span><b>" + t + "</b><span>" + sub + "</span></span></button>";
+  const tile = (cls, c, img, jp, t, sub, n) => "<button class='hbt " + cls + "' data-act='homecat' data-c='" + c + "' style='--img:url(images/" + img + ")'><span class='hbt-n'><span class='tnum'>" + n + "</span> <span>stores</span></span><span class='hbt-t'><b>" + t + "</b><span class='jp' lang='ja'>" + jp + "</span><span>" + sub + "</span></span></button>";
   const EMO = {"Japanese and Korean": "🍣", "Cafes and drinks": "☕", "Desserts, bakery and snacks": "🧁", "Indonesian": "🍛", "Western and fast food": "🍔"};
   const bento = "<div class='hbento'>" + tile("hbt-a", "FOOD", "food-culture.webp", "美食", "Eat and drink", "Restaurants, cafes and sweet shops", food.length) +
     "<div class='hbt-col'>" + tile("hbt-b", "FASHION", "atrium.webp", "ショッピング", "Shop", "Fashion, beauty, books and gifts", cnt("FASHION") + cnt("GOODS")) + tile("hbt-c", "ENTERTAINMENT", "evening.webp", "エンタメ", "Cinema and play", "Cinema, games and play", cnt("ENTERTAINMENT")) + "</div></div>" +
@@ -2664,7 +2729,7 @@ async function homeView() {
     vrow(HI.bus, "BSD Link shuttle bus (free)", "<span>A free shuttle run by Sinarmas Land. The shelter is across from Lobby Natsu, near the North parking.</span>", vbtn("getting", "How to get here")) +
     vrow(HI.access, "Facilities", "<span>Toilets, prayer rooms, lifts and ATMs are marked on the mall map.</span>", vbtn("map", "Mall map")) +
     "<div class='hh-links'>" + vbtn("report", "Report a problem") + vbtn("lost", "Lost and found") + "<button class='lnk hidden' id='installbtn' data-act='install'>Install the app</button>" + vbtn("account", user ? "Dashboard" : "Staff and tenants") + "</div></section>";
-  return "<div class='home'>" + hero + chipRow + "<div id='homepark' class='rvl'>" + homePark(d.P) + "</div>" + stats + planCard + "<div id='noticebox'>" + noticesBox(d.N) + "</div>" + dine.replace("class='sec rvl'", "class='sec rvl h-dine'") + topSec.replace("class='sec rvl'", "class='sec rvl h-top'") + flSec.replace("class='sec rvl'", "class='sec rvl h-floor'") + visit + "</div>";
+  return "<div class='home'>" + hero + chipRow + "<div id='homepark' class='rvl'>" + homePark(d.P) + "</div>" + planCard + "<div id='noticebox'>" + noticesBox(d.N) + "</div>" + dine.replace("class='sec rvl'", "class='sec rvl h-dine'") + topSec.replace("class='sec rvl'", "class='sec rvl h-top'") + flSec.replace("class='sec rvl'", "class='sec rvl h-floor'") + visit + "</div>";
 }
 const plan = {acts: [], taste: "", cuisine: "any", more: {}, seed: 1, occ: ""};
 const ACTS = [["eat", "Eat or drink"], ["fashion", "Fashion"], ["beauty", "Beauty and health"], ["phones", "Phones and electronics"], ["kids", "Kids and family"], ["fun", "Movies and games"], ["services", "Banks and services"], ["grocery", "Groceries and home"]];
@@ -3162,7 +3227,7 @@ function mapBody() {
   const lines = si ? "<svg class='amlines' viewBox='0 0 100 100' preserveAspectRatio='none'>" + Object.values(near).map(q => "<line x1='" + si[0] + "' y1='" + si[1] + "' x2='" + q[0] + "' y2='" + q[1] + "' vector-effect='non-scaling-stroke'/>").join("") + "</svg>" : "";
   return "<div class='fseg'>" + FLOORS.map(g => "<button class='chip f-" + fcls(g) + "' data-act='mapfloor' data-f='" + g + "' aria-pressed='" + (g === f) + "'>" + g + "</button>").join("") + "</div>" +
     (Object.keys(A).length ? "<div class='chips mt-0'>" + Object.keys(AM_LABEL).filter(t => A[t]).map(t => "<button class='chip' data-act='mapam' data-k='" + t + "' aria-pressed='" + mapAm[t] + "'>" + AM_LABEL[t] + "</button>").join("") + "</div>" : "") +
-    "<div class='chips mt-0'>" + (GEO_FLOORS.includes(f) ? [["digital", "Digital map"], ["photo", "Board photo"]] : []).map(([k, l]) => "<button class='chip' data-act='mapmode' data-k='" + k + "' aria-pressed='" + ((k === "digital") === dig) + "'>" + l + "</button>").join("") + "<button class='chip' data-act='mapzoom' data-d='-1' aria-label='Zoom out'>&minus;</button><button class='chip' data-act='mapzoom' data-d='1' aria-label='Zoom in'>+</button></div>" +
+    "<div class='chips mt-0'>" + (GEO_FLOORS.includes(f) ? [["digital", "Digital map"], ["photo", "Board photo"]] : []).map(([k, l]) => "<button class='chip' data-act='mapmode' data-k='" + k + "' aria-pressed='" + ((k === "digital") === dig) + "'>" + l + "</button>").join("") + "<span class='zgrp'><button class='chip' data-act='mapzoom' data-d='-1' aria-label='Zoom out'>&minus;</button><button class='chip' data-act='mapzoom' data-d='1' aria-label='Zoom in'>+</button></span></div>" +
     "<div class='mapscroll'><div class='mapwrap w-value' style='--value:" + (mapOpt.z * 100) + "%'>" + (dig ? vecMap(f, sel ? sel.key : null, mapOpt.cat) : "<img class='mapimg' src='" + mapSrc(f) + "' alt='Floor plan' onerror=\"this.parentNode.classList.add('nomap')\">") + lines + ams +
     ext("herePin", f) + (dig ? [] : pins).map(x => "<button class='pin" + (sel && sel.i === x.i ? " on" : "") + " at-xy' style='--x:" + pinOf(x)[0] + "%;--y:" + pinOf(x)[1] + "%' data-act='mappin' data-i='" + x.i + "' aria-label='" + esc(x.name) + "'><span>" + esc(initials(x.name)) + "</span></button>").join("") +
     "<div class='nomsg'>The floor plan for this floor has not been added yet.</div></div></div>" + (pins.length ? "" : "<div class='muted mt-2'>No stores are pinned on this floor yet.</div>") +
