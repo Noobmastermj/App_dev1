@@ -2506,6 +2506,34 @@ html body .xhome .xp-floors .chip{border-radius:0!important}
 .xhome.xp-pinned .xp-freel span:last-child{font-size:min(50vh,21vw)}
 @media(min-width:900px){html body.xp-on:not(.xp-solid) .tabs button[aria-pressed=true],html body.xp-on:not(.xp-solid) .tabs button[aria-pressed=true]::before{background:transparent!important;box-shadow:none!important}
 html body.xp-on:not(.xp-solid) .tabs.has-ind::after{background:#fff!important;height:3px!important;opacity:1}}
+
+/* ---------- floor scene: the virtual plan as centrepiece ---------- */
+.xp-floors .fp-map{display:none!important}
+.xp-fnum{position:relative;z-index:2;pointer-events:none}
+.xp-freel span{color:var(--bg)}
+.xp-fmap{position:relative;z-index:1;margin-top:calc(clamp(150px,40vw,260px) * -.32)}
+.xp-fmwrap{position:relative}
+.xp-fmart .vmap{width:100%;height:auto;max-height:58vh}
+.xp-fmart{animation:xp-fwipe .8s var(--x-cut) both}
+@keyframes xp-fwipe{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0)}}
+.xp-fmsk{aspect-ratio:1.45;background:linear-gradient(90deg,var(--surface),var(--bg),var(--surface));background-size:200% 100%;animation:xp-sk 1.4s linear infinite}
+@keyframes xp-sk{to{background-position:-200% 0}}
+.xp-fmap .vmap text{pointer-events:none}
+.xp-fmap .vmap .sh[data-act]:hover path{filter:none;fill:var(--brand-fill)!important}
+.xp-fmbar{display:flex;align-items:center;justify-content:space-between;gap:16px;border-top:2px solid var(--ink);padding-top:10px;margin-top:10px}
+.xp-fread{font-family:var(--f-sign);font-weight:800;font-size:15px;color:var(--ink);min-height:1.2em;transition:color .2s}
+.xp-fread.is-on{color:var(--brand)}
+.xp-fmbar .lnk{flex:none;min-height:44px;display:inline-flex;align-items:center;gap:6px}
+.xhome.xp-pinned .xp-fpin{--fh:44vh}
+.xhome.xp-pinned .xp-fnum,.xhome.xp-pinned .xp-fmap{grid-column:1;grid-row:1}
+.xhome.xp-pinned .xp-fside{grid-column:2;grid-row:1}
+.xhome.xp-pinned .xp-fnum{height:var(--fh);align-self:start;margin-top:-2vh}
+.xhome.xp-pinned .xp-freel span{height:var(--fh);line-height:var(--fh);font-size:min(40vh,19vw)}
+.xhome.xp-pinned .xp-freel span:last-child{font-size:min(30vh,14vw)}
+.xhome.xp-pinned .xp-freel{transform:translate3d(0,calc(var(--fi,0) * var(--fh) * -1 + (var(--fp,0) * 5 - var(--fi,0) - .5) * -4vh),0)}
+.xhome.xp-pinned .xp-fmap{align-self:end;margin:0}
+.xhome.xp-pinned .xp-fmart .vmap{max-height:min(54vh,100%)}
+@media(prefers-reduced-motion:reduce){.xp-fmart{animation:none}.xp-fmsk{animation:none}}
 </style>
 </head>
 <body>
@@ -3104,6 +3132,23 @@ function homePark(P) {
     hpRows(cars) + "<div class='hp-foot'><div class='hp-chips'>" + (best ? "<span class='hp-best'>" + HI.spark + "<span>Best:</span> <span translate='no'>" + esc(best.level) + "</span> <span class='tnum' data-rk='hpb'>(" + best.free + ")</span></span>" : "") + others.map(l => "<span class='hp-alt'><span translate='no'>" + esc(l.level) + "</span> <span class='tnum' data-rk='hpa-" + esc(l.level) + "'>(" + l.free + ")</span></span>").join("") +
     (sp ? "<span class='hp-alt'>Your car: <span translate='no'>" + esc(sp.level) + "</span></span>" : "") + "</div><button class='lnk hp-go' data-act='view' data-v='parking'>Find parking " + HI.arrow + "</button></div></div>";
 }
+/* home floor scene: the virtual floor plan, tap a shop to open it */
+function fmapArt(f) {
+  if (!window.MAP_GEO) { homeGeo(); return "<div class='xp-fmsk'></div>"; }
+  const svg = vecMap(f === "3MF" ? "3F" : f, null);
+  return svg ? "<div class='xp-fmart'>" + svg.replace(/data-act='mappin'/g, "data-act='planstore'").replace(/tabindex='0'/g, "tabindex='-1'") + "</div>" : "";
+}
+function fmapInner(f) {
+  return "<div class='xp-fmwrap'>" + fmapArt(f) + "</div><div class='xp-fmbar'><span class='xp-fread' aria-hidden='true'>" + (f === "3MF" ? "The mezzanine sits above 3F" : "Tap a shop to open it") + "</span>" +
+    "<button class='lnk' data-act='homemap' data-f='" + f + "'>Open the full map " + HI.arrow + "</button></div>";
+}
+function homeGeo() {
+  if (window.MAP_GEO || homeGeo.on) return; homeGeo.on = 1;
+  const sc = document.createElement("script"); sc.src = "js/map-geo.js";
+  sc.onload = () => { const m = $("xpfmap"); if (m) { m.innerHTML = fmapInner(towerSel); applyLang(); } };
+  sc.onerror = () => { homeGeo.on = 0; };
+  document.head.appendChild(sc);
+}
 async function homeView() {
   const d = await pubData(), who = role === "tenant" && profile ? profile.store : (user ? user.email : "");
   const chips = [["dessert", "Dessert"], ["savoury", "Savoury"], ["salty", "Salty snack"], ["drinks", "Drinks"], ["fashion", "Fashion"], ["movies", "Movies"]].map(([k, l]) => "<button data-act='quickplan' data-k='" + k + "'><span>" + l + "</span></button>").join("");
@@ -3124,6 +3169,7 @@ async function homeView() {
   const FL = ["GF", "1F", "2F", "3F", "3MF"];
   const floors = "<section class='xp-floors' aria-label='Browse by floor' style='--fi:" + Math.max(0, FL.indexOf(towerSel)) + "'><div class='xp-fpin'>" +
     "<div class='xp-fnum' aria-hidden='true'><div class='xp-freel'>" + FL.map(f => "<span>" + f + "</span>").join("") + "</div></div>" +
+    "<div class='xp-fmap' id='xpfmap'>" + fmapInner(towerSel) + "</div>" +
     "<div class='xp-fside'><div class='xp-head'><h3 class='xp-h'>Browse by floor</h3><span class='xp-jp' lang='ja'>フロアガイド</span></div>" +
     "<div class='hfloor'><div class='tower'>" + FL.map(f => "<button class='tfloor f-" + fcls(f) + (f === "3MF" ? " mez" : "") + "' data-act='tsel' data-f='" + f + "' aria-pressed='" + (f === towerSel) + "' aria-label='" + esc(FLOOR_NAME[f]) + "'><b>" + f + "</b></button>").join("") + "</div><div class='fpanel' id='towerpanel'>" + towerPanel(towerSel) + "</div></div></div>" +
     "<div class='xp-shaft' aria-hidden='true'><i></i></div></div></section>";
@@ -4250,7 +4296,7 @@ document.addEventListener("click", async e => {
     const want = hs.scrollLeft + d * hs.clientWidth * .85, cards = [...hs.children].filter(c => d > 0 ? pos(c) > hs.scrollLeft + 4 : pos(c) < hs.scrollLeft - 4);
     if (cards.length) { let best = cards[0]; cards.forEach(c => { if (Math.abs(pos(c) - want) < Math.abs(pos(best) - want)) best = c; }); ease(hs, Math.max(0, Math.min(hs.scrollWidth - hs.clientWidth, pos(best))), 650); }
   }
-  else if (a === "tsel") { towerSel = b.dataset.f; if ($("towerpanel")) { $("towerpanel").innerHTML = towerPanel(towerSel); document.querySelectorAll(".tfloor").forEach(x => x.setAttribute("aria-pressed", x.dataset.f === towerSel)); applyLang(); } }
+  else if (a === "tsel") { towerSel = b.dataset.f; if ($("xpfmap")) $("xpfmap").innerHTML = fmapInner(towerSel); if ($("towerpanel")) { $("towerpanel").innerHTML = towerPanel(towerSel); document.querySelectorAll(".tfloor").forEach(x => x.setAttribute("aria-pressed", x.dataset.f === towerSel)); applyLang(); } }
   else if (a === "gotonotices") { const w = $("whatson"); if (w) w.scrollIntoView({behavior: "smooth", block: "start"}); }
   else if (a === "pact") { const k = b.dataset.k, i = plan.acts.indexOf(k); if (i < 0) plan.acts.push(k); else plan.acts.splice(i, 1); drawPlan(); }
   else if (a === "ptaste") { plan.taste = plan.taste === b.dataset.k ? "" : b.dataset.k; plan.seed = Math.floor(Math.random() * 1e6); drawPlan(); }

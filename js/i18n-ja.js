@@ -163,4 +163,4 @@ Object.assign(window.JA, {"Live availability": "リアルタイム空き状況",
 Object.assign(window.JA, {"By building": "建物別", "Free car spaces right now": "現在の自動車の空き", "Free motorbike spaces right now": "現在のバイクの空き", "What happens next": "このあとの流れ", "Staff check your report.": "スタッフが報告を確認します。", "A technician is given the job.": "担当の技術者が決まります。", "The technician is on it.": "技術者が対応中です。", "Fixed. You can rate how it went.": "対応完了。評価をお寄せください。",
   "Send the details": "詳細を送信", "Say what it looks like and where you last had it.": "特徴と最後に持っていた場所をお知らせください。", "Staff check the desk": "スタッフが窓口で確認", "The lost and found team looks for a match.": "遺失物担当が該当品を探します。", "We get back to you": "ご連絡します", "Use your tracking code here to see updates.": "追跡コードで状況を確認できます。", "See every shop on a floor plan": "フロアマップで全店舗を見る"});
 Object.assign(window.JA, {"Official": "公式", "Official store guide": "公式店舗ガイド", "Directions": "アクセス"});
-Object.assign(window.JA, {"Open parking": "屋外駐車場"});
+Object.assign(window.JA, {"Open parking": "屋外駐車場", "Tap a shop to open it": "店舗をタップして開く", "The mezzanine sits above 3F": "中2階は3Fの上にあります", "Open the full map": "全体マップを開く"});

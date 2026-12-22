@@ -142,6 +142,13 @@
       on(hero, "pointermove", e => { const r = hero.getBoundingClientRect(); hero.style.setProperty("--mx", ((e.clientX - r.left) / r.width - 0.5).toFixed(3)); hero.style.setProperty("--my", ((e.clientY - r.top) / r.height - 0.5).toFixed(3)); });
       on(hero, "pointerleave", () => { hero.style.setProperty("--mx", 0); hero.style.setProperty("--my", 0); });
     }
+    /* the floor plan names the shop under the pointer */
+    on(h, "pointerover", e => {
+      const g = e.target.closest && e.target.closest(".xp-fmap .sh[aria-label]"), rd = h.querySelector(".xp-fread"); if (!rd) return;
+      if (!rd.dataset.def) rd.dataset.def = rd.textContent;
+      if (g) { rd.textContent = g.getAttribute("aria-label"); rd.classList.add("is-on"); }
+      else if (rd.classList.contains("is-on")) { rd.textContent = rd.dataset.def; rd.classList.remove("is-on"); }
+    });
     /* a floor button clicked by a person travels to that floor in the shaft */
     on(h, "click", e => {
       const b = e.target.closest(".xp-floors .tfloor"); if (!b || S.auto) return;
