@@ -2623,6 +2623,14 @@ body.xp-solid .xp-chap{opacity:1;visibility:visible;transform:translate(0,-50%)}
 @media(prefers-reduced-motion:reduce){.xp-chap,.xp-chap *{transition:none}}
 html .tabs button:not([aria-pressed=true]){color:var(--muted)!important}
 @media(max-width:899px){header .bar h1{white-space:normal!important;line-height:1.05!important;font-size:15px!important}header .bar h1 .b{display:block}header .bar h1 span,header .bar h1{overflow:visible!important;text-overflow:clip!important}}
+
+.xp-mappane .xp-pvmap{background:var(--surface)!important;border:1px solid var(--line)}
+.xp-mappane .xp-pvmap::before{display:none}
+.xp-gvm{position:absolute;inset:4% 3% 6%;display:flex;align-items:center;justify-content:center;transition:transform 1.2s var(--x-ease)}
+.xp-gvm .vmap{width:100%;height:100%;max-height:none}
+.xp-gvm .vmap *{pointer-events:none}
+.xp-mappane:hover .xp-gvm{transform:scale(1.05)}
+@media(prefers-reduced-motion:reduce){.xp-gvm{transition:none}}
 </style>
 </head>
 <body>
@@ -3248,10 +3256,15 @@ function fmapInner(f) {
   return "<div class='xp-fmwrap'>" + fmapArt(f) + "</div><div class='xp-fmbar'><span class='xp-fread' aria-hidden='true'>" + (f === "3MF" ? "The mezzanine sits above 3F" : "Tap a shop to open it") + "</span>" +
     "<button class='lnk' data-act='homemap' data-f='" + f + "'>Open the full map " + HI.arrow + "</button></div>";
 }
+/* gallery card: the virtual GF plan as a picture (the whole card is the button) */
+function galMap() {
+  if (!window.MAP_GEO) { homeGeo(); return "<span class='xp-gvm'></span>"; }
+  return "<span class='xp-gvm' aria-hidden='true'>" + vecMap("GF", null).replace(/ data-act='mappin'/g, "").replace(/ role='button'/g, "").replace(/ tabindex='0'/g, "").replace(/ aria-label='[^']*'/g, "").replace(/<title>[^<]*<\/title>/g, "").replace("role='img'", "focusable='false'") + "</span>";
+}
 function homeGeo() {
   if (window.MAP_GEO || homeGeo.on) return; homeGeo.on = 1;
   const sc = document.createElement("script"); sc.src = "js/map-geo.js";
-  sc.onload = () => { const m = $("xpfmap"); if (m) { m.innerHTML = fmapInner(towerSel); applyLang(); } };
+  sc.onload = () => { const m = $("xpfmap"); if (m) { m.innerHTML = fmapInner(towerSel); applyLang(); } const g = $("xpgmap"), v = g && g.querySelector(".xp-gvm"); if (v) v.outerHTML = galMap(); };
   sc.onerror = () => { homeGeo.on = 0; };
   document.head.appendChild(sc);
 }
@@ -3286,7 +3299,7 @@ async function homeView() {
     pane("FOOD", "food-culture.webp", "美食", "Eat and drink", "Restaurants, cafes and sweet shops", food.length) + crave +
     pane("FASHION", "atrium.webp", "ショッピング", "Shop", "Fashion, beauty, books and gifts", cnt("FASHION") + cnt("GOODS")) +
     pane("ENTERTAINMENT", "evening.webp", "エンタメ", "Cinema and play", "Cinema, games and play", cnt("ENTERTAINMENT")) +
-    "<button class='xp-pane xp-mappane' data-act='homemap' data-f='GF'><span class='xp-pimg' style='--img:url(images/map-GF.webp)'><span class='xp-pt xp-ptw' aria-hidden='true'><b>Mall map</b><span>See every shop on a floor plan</span></span></span><span class='xp-pt'><b>Mall map</b><span>See every shop on a floor plan</span></span></button>" +
+    "<button class='xp-pane xp-mappane' data-act='homemap' data-f='GF'><span class='xp-pimg xp-pvmap' id='xpgmap'>" + galMap() + "<span class='xp-pt xp-ptw' aria-hidden='true'><b>Mall map</b><span>See every shop on a floor plan</span></span></span><span class='xp-pt'><b>Mall map</b><span>See every shop on a floor plan</span></span></button>" +
     "</div><div class='xp-gbar' aria-hidden='true'><i></i></div></div></section>";
   /* brands in giant moving type */
   const top = FEATURED.map(n => STORE_OBJ.find(x => x.name === n)).filter(Boolean), half = Math.ceil(top.length / 2);
