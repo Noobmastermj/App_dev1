@@ -19,6 +19,23 @@
   function teardown() {
     off.forEach(f => f()); off = []; cancelAnimationFrame(raf); raf = 0; clearInterval(timer); timer = 0; floorIdx = -1;
     document.body.classList.remove("xp-on", "xp-solid");
+    const c = document.querySelector(".xp-chap"); if (c) c.remove(); S.chap = null;
+  }
+
+  /* chapter rail: jump between scenes on desktop */
+  const CHAPS = [["#whatson", "What\u2019s on"], [".xp-floors", "Floors"], [".xp-gal", "Shops"], [".xp-brands", "Stores"], [".xp-plan", "Plan"], [".xp-visit", "Visit"]];
+  function chapters(h) {
+    const nav = document.createElement("nav"); nav.className = "xp-chap"; nav.setAttribute("aria-label", "Sections");
+    S.chap = [];
+    CHAPS.forEach(([sel, label]) => {
+      const el = h.querySelector(sel); if (!el) return;
+      const b = document.createElement("button"); b.type = "button"; b.innerHTML = "<i aria-hidden='true'></i><span>" + label + "</span>";
+      b.addEventListener("click", () => { const top = el.getBoundingClientRect().top + scrollY; window.scrollTo({top: top + 2, behavior: RM() ? "auto" : "smooth"}); });
+      nav.appendChild(b); S.chap.push([el, b]);
+    });
+    if (!S.chap.length) return;
+    document.body.appendChild(nav);
+    try { if (typeof applyLang === "function") applyLang(); } catch (e) {}
   }
 
   /* hero lettering: each letter rises on its own beat */
@@ -85,6 +102,7 @@
       S.hero.style.setProperty("--hp", p.toFixed(4));
       document.body.classList.toggle("xp-solid", y > hh - 90);
     }
+    if (S.chap) { let cur = null; S.chap.forEach(([el, b]) => { if (el.getBoundingClientRect().top <= H * 0.5) cur = b; }); S.chap.forEach(([, b]) => b.classList.toggle("on", b === cur)); }
     const pinned = root.classList.contains("xp-pinned");
     /* floors: progress through the pinned shaft picks the floor */
     if (S.floors) {
@@ -136,6 +154,7 @@
     letter(h.querySelector(".xp-title"));
     requestAnimationFrame(() => h.classList.add("xp-go"));
     sequence(h.querySelector(".xp-hero"));
+    chapters(h);
     /* cursor parallax on the hero, desktop pointers only */
     const hero = h.querySelector(".xp-hero");
     if (hero && matchMedia("(pointer:fine)").matches && !RM()) {
@@ -161,9 +180,9 @@
     /* scenes announce themselves once: each reveal has its own shape (CSS) */
     if ("IntersectionObserver" in window && !RM()) {
       const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add("xp-in"); io.unobserve(x.target); } }), {threshold: 0.18});
-      h.querySelectorAll(".xp-head,.xp-park,.xp-pane,.xp-brands,.xp-vtext .hh-row,.xp-pin2").forEach(el => io.observe(el));
+      h.querySelectorAll(".xp-head,.xp-camp,.xp-park,.xp-pane,.xp-brands,.xp-vtext .hh-row,.xp-pin2").forEach(el => io.observe(el));
       off.push(() => io.disconnect());
-    } else h.querySelectorAll(".xp-head,.xp-park,.xp-pane,.xp-brands,.xp-vtext .hh-row,.xp-pin2").forEach(el => el.classList.add("xp-in"));
+    } else h.querySelectorAll(".xp-head,.xp-camp,.xp-park,.xp-pane,.xp-brands,.xp-vtext .hh-row,.xp-pin2").forEach(el => el.classList.add("xp-in"));
     measure();
     on(window, "scroll", kick, {passive: true});
     on(window, "resize", () => { measure(); kick(); });

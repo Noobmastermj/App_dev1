@@ -30,7 +30,7 @@
 <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/overpass-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/big-shoulders-display-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="images/atrium.webp" as="image">
+<link rel="preload" href="images/evening.webp" as="image">
 <style>
 /* ===== Design tokens: Swiss minimal. One accent (AEON magenta), neutral greys, one sans family. All styling below reads these. ===== */
 :root{color-scheme:light;
@@ -2323,7 +2323,7 @@ html:lang(ja) .xp-jp{display:none}
 .xp-floors .fpanel>*:nth-child(2){animation-delay:.05s}.xp-floors .fpanel>*:nth-child(3){animation-delay:.1s}.xp-floors .fpanel>*:nth-child(4){animation-delay:.15s}
 @keyframes xp-rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 .xp-shaft{display:none}
-.xhome.xp-pinned .xp-floors{height:calc(100vh + 4 * 75vh);padding:0}
+.xhome.xp-pinned .xp-floors{height:calc(100vh + 4 * 55vh);padding:0}
 .xhome.xp-pinned .xp-fpin{position:sticky;top:0;height:100vh;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:4vw;align-items:center;padding:calc(var(--hh,70px) + 24px) var(--gut) 32px;overflow:hidden}
 .xhome.xp-pinned .xp-fnum{height:72vh;margin:0;align-self:center}
 .xhome.xp-pinned .xp-freel span{height:72vh;font-size:min(68vh,30vw);line-height:72vh;-webkit-text-stroke:4px var(--brand)}
@@ -2534,14 +2534,103 @@ html body.xp-on:not(.xp-solid) .tabs.has-ind::after{background:#fff!important;he
 .xhome.xp-pinned .xp-fmap{align-self:end;margin:0}
 .xhome.xp-pinned .xp-fmart .vmap{max-height:min(54vh,100%)}
 @media(prefers-reduced-motion:reduce){.xp-fmart{animation:none}.xp-fmsk{animation:none}}
+
+/* ---------- WHAT'S ON: campaign spread from real notices ---------- */
+#noticebox:not(:empty){padding:14vh var(--gut) 2vh}
+.xp-camp .xp-head{margin-bottom:22px}
+.xp-cfeat{position:relative;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);min-height:min(78vh,720px);background:#111827;color:#fff;text-decoration:none;overflow:hidden}
+.xp-cfeat:not(.hasimg){grid-template-columns:1fr}
+.xp-cimg{position:relative;overflow:hidden;background:#120A10}
+.xp-cimg::before{content:"";position:absolute;inset:0;background:var(--nimg) center/cover no-repeat;transform:scale(1.06);transition:transform 1.6s var(--x-ease)}
+.xp-cfeat:hover .xp-cimg::before{transform:scale(1.1)}
+.xp-ctext{display:flex;flex-direction:column;justify-content:flex-end;gap:16px;padding:clamp(24px,4vw,56px)}
+.xp-ckind{font-family:var(--f-sign);font-weight:800;font-size:13px;letter-spacing:.04em;color:#fff;background:var(--brand-fill);align-self:flex-start;padding:5px 10px;border-radius:2px}
+.xp-ct{font-family:var(--f-poster);font-weight:900;text-transform:uppercase;font-size:clamp(46px,5.6vw,104px);line-height:.86;overflow-wrap:anywhere}
+.xp-cfeat:not(.hasimg) .xp-ct{font-size:clamp(56px,9vw,168px)}
+.xp-cb{font-size:17px;line-height:1.55;color:rgba(255,255,255,.82);max-width:52ch}
+.xp-cd{font-family:var(--f-sign);font-weight:700;font-size:14px;color:rgba(255,255,255,.75);display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.xp-cgo{color:#fff;display:inline-flex;align-items:center;gap:6px}
+.xp-cgo svg,.xp-carr svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.2}
+.xp-clist{list-style:none;margin:0;padding:0}
+.xp-crow{display:grid;grid-template-columns:64px 120px minmax(0,1fr) auto 28px;gap:20px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}
+.xp-clist li:first-child .xp-crow{border-top:2px solid var(--ink)}
+.xp-cn{font-family:var(--f-poster);font-weight:900;font-size:40px;line-height:1;color:var(--brand)}
+.xp-crow .xp-ckind{background:none;color:var(--brand);padding:0}
+.xp-crt b{display:block;font-family:var(--f-poster);font-weight:900;text-transform:uppercase;font-size:clamp(28px,3vw,48px);line-height:.92;transition:transform .5s var(--x-ease),color .3s}
+.xp-crt>span{display:block;margin-top:6px;color:var(--muted);font-size:15px}
+.xp-crow .xp-cd{color:var(--muted)}
+a.xp-crow:hover .xp-crt b{transform:translateX(12px);color:var(--brand)}
+.xp-carr{color:var(--brand)}
+.xp-cfoot:not(:empty){margin-top:20px}
+.xhome:not(.xp-static) .xp-camp:not(.xp-in) .xp-cfeat{clip-path:inset(0 0 100% 0)}
+.xhome:not(.xp-static) .xp-camp:not(.xp-in) .xp-crow{opacity:0;transform:translateY(24px)}
+.xp-cfeat{clip-path:inset(0);transition:clip-path 1.2s var(--x-cut)}
+.xp-crow{transition:opacity .7s var(--x-ease),transform .7s var(--x-ease)}
+.xp-clist li:nth-child(2) .xp-crow{transition-delay:.08s}.xp-clist li:nth-child(3) .xp-crow{transition-delay:.16s}.xp-clist li:nth-child(n+4) .xp-crow{transition-delay:.24s}
+@media(max-width:899px){.xp-cfeat{grid-template-columns:1fr;min-height:0}.xp-cimg{aspect-ratio:4/3}.xp-crow{grid-template-columns:44px minmax(0,1fr);gap:4px 14px}.xp-crow .xp-ckind,.xp-crow .xp-cd{grid-column:2}.xp-crt{grid-column:2;grid-row:2}.xp-crow .xp-cd{grid-row:3}.xp-carr{display:none}.xp-cn{grid-row:1/span 3;font-size:30px}}
+@media(prefers-reduced-motion:reduce){.xp-cfeat,.xp-crow{transition:none}.xp-cimg::before{transition:none}}
+
+/* ---------- INNER PAGES: the atrium voice past the home page ---------- */
+body:not(.xp-on) .sf-word{font-size:6.4vw;margin-top:32px}
+.xp-ptitle{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 18px;margin:18px 0 22px;padding-bottom:16px;border-bottom:2px solid var(--ink)}
+.xp-ptitle h2,html body .rhead h2,html body .mc-hd h2,html body .spanel>.row h2{font-family:var(--f-poster)!important;font-weight:900!important;text-transform:uppercase;font-size:clamp(48px,7vw,104px)!important;line-height:.84!important;letter-spacing:0!important;margin:0;color:var(--ink)}
+html body .spanel>.row h2{font-size:clamp(40px,5.4vw,80px)!important}
+.xp-ptitle .xp-jp{writing-mode:horizontal-tb;padding:0 0 8px;letter-spacing:.2em}
+.xp-pmeta{margin-left:auto;padding-bottom:8px;font-family:var(--f-sign);font-weight:700;color:var(--muted)}
+.xp-pmeta b{color:var(--brand);font-size:22px}
+html:lang(ja) .xp-ptitle h2,html:lang(ja) .rhead h2,html:lang(ja) .mc-hd h2{line-height:1.05!important;font-size:clamp(36px,5vw,72px)!important}
+.rhead{margin-bottom:20px}
+html body .mc-hd .chd-i{display:none}
+/* directory: an editorial index of real categories */
+.xp-dindex{margin-top:18px;border-top:2px solid var(--ink)}
+.xp-drow{position:relative;width:100%;display:grid;grid-template-columns:56px minmax(0,1fr) minmax(0,auto) 110px 28px;gap:18px;align-items:center;padding:20px 0;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);text-align:left;font:inherit;cursor:pointer;min-height:44px;overflow:hidden}
+.xp-dn{font-family:var(--f-poster);font-weight:900;font-size:34px;line-height:1;color:var(--brand)}
+.xp-dn svg{width:30px;height:30px;stroke:currentColor;fill:none;stroke-width:1.8}
+.xp-dname b{display:block;font-family:var(--f-poster);font-weight:900;text-transform:uppercase;font-size:clamp(34px,4.4vw,64px);line-height:.9;transition:transform .5s var(--x-ease),color .3s}
+.xp-dname>span{display:block;margin-top:6px;color:var(--muted);font-size:15px}
+.xp-dpeek{font-family:var(--f-sign);font-weight:700;font-size:14px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:34vw;opacity:0;transform:translateX(24px);transition:opacity .4s,transform .5s var(--x-ease)}
+.xp-dcount{text-align:right}
+.xp-dcount b{display:block;font-family:var(--f-sign);font-weight:800;font-size:34px;line-height:1;color:var(--brand)}
+.xp-dcount span{font-size:13px;color:var(--muted)}
+.xp-darr{color:var(--brand)}.xp-darr svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2.2;transition:transform .4s var(--x-ease)}
+.xp-drow:hover .xp-dname b,.xp-drow:focus-visible .xp-dname b{transform:translateX(10px);color:var(--brand)}
+.xp-drow:hover .xp-dpeek,.xp-drow:focus-visible .xp-dpeek{opacity:1;transform:none}
+.xp-drow:hover .xp-darr svg{transform:translateX(6px)}
+.xp-dmaprow{grid-template-columns:56px minmax(0,1fr) 28px}
+@media(max-width:899px){.xp-drow{grid-template-columns:40px minmax(0,1fr) auto;gap:12px}.xp-dpeek,.xp-darr{display:none}.xp-dmaprow{grid-template-columns:40px minmax(0,1fr)}.xp-dn{font-size:26px}.xp-pmeta{margin-left:0}}
+@media(hover:none){.xp-dpeek{display:none}}
+/* map: flat, square controls */
+html body .mapc{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
+html body .mapc .chip,html body .mapc .lgbtn{border-radius:2px!important}
+html body .mapc .fseg .chip{border-radius:2px!important;font-family:var(--f-sign);font-weight:800}
+html body .mapc .mapscroll{border:1px solid var(--line);background:var(--surface)}
+/* forms keep their boxes; page chrome loses rounded pills */
+html body .segx,html body .segx button{border-radius:2px!important}
+@media(prefers-reduced-motion:reduce){.xp-dname b,.xp-dpeek,.xp-darr svg{transition:none}}
+
+/* ---------- chat lives in the header on phones; chapter rail on desktop ---------- */
+.hchat{display:none}
+.hchat svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:899px){html body .chatfab{display:none!important}.hchat{display:inline-grid;place-items:center}header .bar h1 small{display:none}}
+.xp-chap{position:fixed;left:18px;top:50%;z-index:30;display:flex;flex-direction:column;gap:4px;transform:translate(-8px,-50%);opacity:0;visibility:hidden;transition:opacity .4s,transform .4s var(--x-ease),visibility .4s}
+body.xp-solid .xp-chap{opacity:1;visibility:visible;transform:translate(0,-50%)}
+.xp-chap button{display:flex;align-items:center;gap:10px;min-height:32px;padding:0 8px 0 0;border:0;background:none;cursor:pointer;font-family:var(--f-sign);font-weight:800;font-size:12px;color:var(--muted)}
+.xp-chap i{width:10px;height:2px;background:currentColor;transition:width .35s var(--x-ease)}
+.xp-chap span{opacity:0;transform:translateX(-6px);transition:opacity .3s,transform .35s var(--x-ease);white-space:nowrap;background:var(--bg);padding:2px 6px}
+.xp-chap button.on{color:var(--brand)}.xp-chap button.on i{width:26px}
+.xp-chap:hover span,.xp-chap button:focus-visible span{opacity:1;transform:none}
+@media(max-width:899px),(max-height:619px){.xp-chap{display:none}}
+@media(prefers-reduced-motion:reduce){.xp-chap,.xp-chap *{transition:none}}
+html .tabs button:not([aria-pressed=true]){color:var(--muted)!important}
+@media(max-width:899px){header .bar h1{white-space:normal!important;line-height:1.05!important;font-size:15px!important}header .bar h1 .b{display:block}header .bar h1 span,header .bar h1{overflow:visible!important;text-overflow:clip!important}}
 </style>
 </head>
 <body>
-<header><div class="bar"><button type="button" class="brand" data-act="view" data-v="home" aria-label="AEON Mall BSD City home"><span class="logo-tile" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></span><h1><span translate="no">AEON Mall <span class="b">BSD City</span></span><small>Reports and parking</small></h1></button><div class="hbtns"><button class="hbtn" data-act="view" data-v="account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span class="hlabel">Sign in</span></button><button class="hbtn" id="langbtn" data-act="lang" aria-label="Change language"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span id="langtxt">EN</span></button><button class="hbtn" id="themebtn" data-act="theme" aria-label="Switch theme"></button></div></div></header>
+<header><div class="bar"><button type="button" class="brand" data-act="view" data-v="home" aria-label="AEON Mall BSD City home"><span class="logo-tile" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></span><h1><span translate="no">AEON Mall <span class="b">BSD City</span></span><small>Mall guide and live parking</small></h1></button><div class="hbtns"><button class="hbtn" data-act="view" data-v="account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span class="hlabel">Sign in</span></button><button class="hbtn" id="langbtn" data-act="lang" aria-label="Change language"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span id="langtxt">EN</span></button><button class="hbtn hchat" type="button" data-act="chat" aria-label="Chat with us"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.7 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h7M8.5 14h4"/></svg></button><button class="hbtn" id="themebtn" data-act="theme" aria-label="Switch theme"></button></div></div></header>
 <div id="offline" class="hidden offbar">You are offline. The store directory still works. Parking and reports need an internet connection.</div>
 <noscript><div class="noscript">This app needs JavaScript to show live parking, the store directory and reports. AEON Mall BSD City is at Jl. BSD Raya Utama, Sampora, Cisauk, Tangerang, Banten 15345. Customer service: 021 2916 8585.</div></noscript>
 <main id="app"><div class="sk h-150"></div><div class="sk h-96 mt-3"></div><div class="sk h-96 mt-3"></div></main>
-<footer class="sitefoot"><div class="sf-in"><div class="sf-brand"><span class="logo-tile" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></span><div><b translate="no">AEON Mall BSD City</b><span>Reports and parking</span></div><p>Jl. BSD Raya Utama, Sampora, Cisauk, Tangerang, Banten 15345</p><p><a href="tel:+622129168585">021 2916 8585</a></p></div><nav class="sf-col" aria-label="Explore"><h2>Explore</h2><button type="button" data-act="view" data-v="parking">Parking</button><button type="button" data-act="view" data-v="stores">Store directory</button><button type="button" data-act="view" data-v="map">Mall map</button><button type="button" data-act="view" data-v="plan">Plan your day</button><button type="button" data-act="view" data-v="getting">Getting here</button></nav><nav class="sf-col" aria-label="Help"><h2>Help</h2><button type="button" data-act="view" data-v="report">Report a problem</button><button type="button" data-act="view" data-v="lost">Lost and found</button><button type="button" data-act="feedback">Send feedback</button><button type="button" data-act="tour">Take a tour</button></nav><nav class="sf-col sf-off" aria-label="Official"><h2>Official</h2><a href="https://aeonmall-bsdcity.com/" target="_blank" rel="noopener">aeonmall-bsdcity.com</a><a href="https://aeonmall-bsdcity.com/shopping.php" target="_blank" rel="noopener">Official store guide</a><button type="button" data-act="view" data-v="getting">Directions</button></nav></div><div class="sf-word" aria-hidden="true" translate="no">AEON MALL BSD CITY</div><div class="sf-bot"><a href="privacy.html">Privacy</a><a href="terms.html">Terms of use</a></div></footer>
+<footer class="sitefoot"><div class="sf-in"><div class="sf-brand"><span class="logo-tile" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></span><div><b translate="no">AEON Mall BSD City</b><span>Mall guide and live parking</span></div><p>Jl. BSD Raya Utama, Sampora, Cisauk, Tangerang, Banten 15345</p><p><a href="tel:+622129168585">021 2916 8585</a></p></div><nav class="sf-col" aria-label="Explore"><h2>Explore</h2><button type="button" data-act="view" data-v="parking">Parking</button><button type="button" data-act="view" data-v="stores">Store directory</button><button type="button" data-act="view" data-v="map">Mall map</button><button type="button" data-act="view" data-v="plan">Plan your day</button><button type="button" data-act="view" data-v="getting">Getting here</button></nav><nav class="sf-col" aria-label="Help"><h2>Help</h2><button type="button" data-act="view" data-v="report">Report a problem</button><button type="button" data-act="view" data-v="lost">Lost and found</button><button type="button" data-act="feedback">Send feedback</button><button type="button" data-act="tour">Take a tour</button></nav><nav class="sf-col sf-off" aria-label="Official"><h2>Official</h2><a href="https://aeonmall-bsdcity.com/" target="_blank" rel="noopener">aeonmall-bsdcity.com</a><a href="https://aeonmall-bsdcity.com/shopping.php" target="_blank" rel="noopener">Official store guide</a><button type="button" data-act="view" data-v="getting">Directions</button></nav></div><div class="sf-word" aria-hidden="true" translate="no">AEON MALL BSD CITY</div><div class="sf-bot"><a href="privacy.html">Privacy</a><a href="terms.html">Terms of use</a></div></footer>
 <div id="sheet" class="sheet hidden" role="dialog" aria-modal="true" aria-label="Install the app"><div class="sheet-card"><h2>Install the app</h2><ol id="sheetbody"></ol><div id="sheetnote" class="muted mb-3"></div><button class="btn w-full" data-act="closesheet">Got it</button></div></div>
 <nav class="tabs" aria-label="Main">
 <button data-act="view" data-v="home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg><span>Home</span></button>
@@ -2678,14 +2767,15 @@ const parkBox = P => {
   const L = P.filter(l => l.vehicle === parkVeh), car = parkVeh === "car", best = bestSpot(L);
   const free = L.reduce((n, l) => n + l.free, 0), cap = L.reduce((n, l) => n + l.capacity, 0), up = P.reduce((m, l) => (l.updated_at && l.updated_at > m ? l.updated_at : m), "");
   const old = up && (Date.now() - new Date(up)) > 3 * 36e5, sstale = L.some(l => l.source === "sensor" && (!l.sensor_updated_at || Date.now() - new Date(l.sensor_updated_at) > 20 * 6e4));
-  const vf = v => P.filter(l => l.vehicle === v).reduce((n, l) => n + l.free, 0), vn = v => P.some(l => l.vehicle === v) ? " <span class='sg-n'>(<span class='tnum' data-rk='veh-" + v + "'>" + vf(v).toLocaleString("en-US") + "</span> <span>free</span>)</span>" : "";
+  const vf = v => P.filter(l => l.vehicle === v).reduce((n, l) => n + l.free, 0), vn = v => P.some(l => l.vehicle === v) ? " <span class='sg-n'>(<span class='tnum'>" + vf(v).toLocaleString("en-US") + "</span> <span>free</span>)</span>" : "";
   const seg = "<div class='segx pkseg'><button data-act='pkveh' data-k='car' aria-pressed='" + car + "'>" + HI.car + "<span>Cars</span>" + vn("car") + "</button><button data-act='pkveh' data-k='motorcycle' aria-pressed='" + !car + "'>" + HI.bike + "<span>Motorbikes</span>" + vn("motorcycle") + "</button></div>";
   const bestBox = !L.length ? "<div class='panel empty'><div>No parking data yet.</div></div>" : best ?
     "<div class='pkbest st-" + stat(best)[0] + "'><div class='pkring'>" + pkRing(best.free, best.capacity, true, "best") + "</div><div class='eyebrow'>" + (car ? "Best place to park right now" : "Most space for motorbikes right now") + "</div><div class='pkbig'><b class='serif'>" + esc(best.level) + "</b><span class='stchip'>" + stat(best)[1] + "</span></div><div class='pkline'><span>" + esc(best.building) + "</span>" + (best.direct_access ? " &middot; <b>Direct to mall</b>" : "") + "</div><div class='pkline'><b data-rk='bestn'>" + best.free.toLocaleString("en-US") + "</b> <span>free spaces</span></div><div class='muted'>" + (best.direct_access ? "Walk straight into the mall from this level." : "This level has the most free spaces right now.") + "</div></div>" :
     "<div class='pkbest st-full'><div class='eyebrow'>Right now</div><div class='pkbig'><b class='serif'>Full</b></div><div class='pkline'>" + (car ? "All car levels are full right now. Try again in a few minutes, or use the motorbike levels." : "All motorbike levels are full right now. Try again in a few minutes.") + "</div></div>";
   const lastS = L.reduce((m, l) => (l.source === "sensor" && l.sensor_updated_at && l.sensor_updated_at > m ? l.sensor_updated_at : m), "");
   const liveLine = lastS && !sstale ? "<div class='pklive'><i class='pkdot' aria-hidden='true'></i><span><span>Live from AEON's parking system</span> &middot; <span>updated</span> <span class='agos' data-t='" + esc(lastS) + "'>" + agoS(lastS) + "</span></span></div>" : "";
-  return seg + bestBox + liveLine + (cap ? "<div class='pktotal'><b data-rk='tot'>" + free.toLocaleString("en-US") + "</b> <span>" + (car ? "car spaces free of" : "motorbike spaces free of") + "</span> <b>" + cap.toLocaleString("en-US") + "</b></div>" : "") + parkGroups(L) +
+  const uncounted = L.length && !lastS && L.every(l => l.free === l.capacity);
+  return seg + (uncounted ? "<div class='pkwarn pknc'>No cars have been counted yet, so these are the total spaces, not a live count. Ask at the information desk if you need to be sure.</div>" : "") + bestBox + liveLine + (cap ? "<div class='pktotal'><b data-rk='tot'>" + free.toLocaleString("en-US") + "</b> <span>" + (car ? "car spaces free of" : "motorbike spaces free of") + "</span> <b>" + cap.toLocaleString("en-US") + "</b></div>" : "") + parkGroups(L) +
     (old ? "<div class='pkwarn'>These numbers were last updated <span>" + ago(up) + "</span>. Ask at the information desk if you need to be sure.</div>" : "") + (sstale ? "<div class='pkwarn'>Some live sensor readings have not updated for a while, so these numbers may be out of date.</div>" : "");
 }
 const KIND = {info:"Notice", closure:"Closure", event:"Event", promo:"Promotion"};
@@ -2707,7 +2797,21 @@ function ncardHtml(n) {
   return "<" + tag + " class='ncard " + esc(n.kind) + (img ? " hasimg" : "") + "'" + (link ? " href='" + esc(link) + "' target='_blank' rel='noopener'" : "") + (img ? " style=\"--nimg:url(" + cssUrl(img) + ")\"" : "") + ">" + ndate(n) + "<span class='kind'>" + KIND[n.kind] + "</span><h4 class='serif'>" + esc(n.title) + "</h4>" + (n.body ? "<div class='nb'>" + esc(n.body) + "</div>" : "") +
     "<div class='nd'>" + (n.expires_at ? "Until " + fmtDate(n.expires_at) : "Posted " + ago(n.created_at)) + (link ? " <span class='ngo'>Learn more &rsaquo;</span>" : "") + "</div></" + tag + ">";
 }
-const noticesBox = N => N.length ? "<div class='sec rvl' id='whatson'><div class='sgn'><h3 class='serif sech'>Notices and events</h3><span class='jp sgn-jp' lang='ja'>お知らせ</span></div>" + carousel(N.map(ncardHtml).join("")) + ext("promoAlertBtn") + "</div>" : "";
+/* What's on: admin-posted notices as an editorial campaign spread. The newest is the feature, the rest a numbered index. Nothing shows when there are none. */
+function campFeat(n) {
+  const link = safeUrl(n.link_url), img = safeImg(n.image_url), tag = link ? "a" : "div";
+  return "<" + tag + " class='xp-cfeat k-" + esc(n.kind) + (img ? " hasimg" : "") + "'" + (link ? " href='" + esc(link) + "' target='_blank' rel='noopener'" : "") + ">" +
+    (img ? "<span class='xp-cimg' style=\"--nimg:url(" + cssUrl(img) + ")\"></span>" : "") +
+    "<span class='xp-ctext'><span class='xp-ckind'>" + KIND[n.kind] + "</span><span class='xp-ct'>" + esc(n.title) + "</span>" + (n.body ? "<span class='xp-cb'>" + esc(n.body) + "</span>" : "") +
+    "<span class='xp-cd'>" + (n.expires_at ? "Until " + fmtDate(n.expires_at) : "Posted " + ago(n.created_at)) + (link ? " <span class='xp-cgo'>Learn more " + HI.arrow + "</span>" : "") + "</span></span></" + tag + ">";
+}
+function campRow(n, i) {
+  const link = safeUrl(n.link_url), tag = link ? "a" : "div";
+  return "<li><" + tag + " class='xp-crow k-" + esc(n.kind) + "'" + (link ? " href='" + esc(link) + "' target='_blank' rel='noopener'" : "") + "><span class='xp-cn tnum' aria-hidden='true'>" + String(i + 2).padStart(2, "0") + "</span><span class='xp-ckind'>" + KIND[n.kind] + "</span>" +
+    "<span class='xp-crt'><b>" + esc(n.title) + "</b>" + (n.body ? "<span>" + esc(n.body) + "</span>" : "") + "</span><span class='xp-cd'>" + (n.expires_at ? "Until " + fmtDate(n.expires_at) : "Posted " + ago(n.created_at)) + "</span>" + (link ? "<span class='xp-carr'>" + HI.arrow + "</span>" : "") + "</" + tag + "></li>";
+}
+const noticesBox = N => N.length ? "<section class='xp-camp' id='whatson' aria-label='What\u2019s on'><div class='xp-head'><h3 class='xp-h'>What\u2019s on</h3><span class='xp-jp' lang='ja'>お知らせ</span></div>" +
+  campFeat(N[0]) + (N.length > 1 ? "<ol class='xp-clist'>" + N.slice(1).map(campRow).join("") + "</ol>" : "") + "<div class='xp-cfoot'>" + ext("promoAlertBtn") + "</div></section>" : "";
 const photoHtml = t => t.photo_url ? "<a href='" + esc(t.photo_url) + "' target='_blank' rel='noopener'><img class='ph' loading='lazy' alt='Attached photo' src='" + esc(t.photo_url) + "'></a>" : "";
 function notesBlock(t, extra) {
   extra = extra || "";
@@ -3010,7 +3114,9 @@ function dirBody() {
     return res.length ? res.map(storeRow).join("") : "<div class='muted mt-3'>No store found. Try a shorter name.</div>";
   }
   if (dir.fl) return floorView();
-  if (!dir.cat) return floorChips() + Object.keys(CATS).map(c => "<button class='dcard' data-act='dcat' data-c='" + c + "'><span class='ticon" + catCls(c) + "'>" + CAT_ICON[c] + "</span><span class='flex-1'><b>" + CATS[c][0] + "</b><br><span class='muted'>" + CATS[c][1] + "</span></span><span class='badge'>" + st.filter(x => x.cat === c).length + "</span></button>").join("") + "<button class='dcard dmap' data-act='view' data-v='map'><span class='ticon'>" + HI.map + "</span><span class='flex-1'><b>Mall map</b><br><span class='muted'>See every shop on a floor plan</span></span><span class='dm-go' aria-hidden='true'>" + HI.arrow + "</span></button>";
+  if (!dir.cat) return floorChips() + "<div class='xp-dindex'>" + Object.keys(CATS).map((c, k) => { const L = st.filter(x => x.cat === c), pk = L.filter(x => POP.has(x.name)).concat(L).filter((x, n, a) => a.indexOf(x) === n).slice(0, 3);
+    return "<button class='xp-drow' data-act='dcat' data-c='" + c + "'><span class='xp-dn tnum' aria-hidden='true'>" + String(k + 1).padStart(2, "0") + "</span><span class='xp-dname'><b>" + CATS[c][0] + "</b><span>" + CATS[c][1] + "</span></span><span class='xp-dpeek' aria-hidden='true' translate='no'>" + pk.map(x => esc(shortName(x.name))).join(" · ") + "</span><span class='xp-dcount'><b class='tnum'>" + L.length + "</b><span>stores</span></span><span class='xp-darr' aria-hidden='true'>" + HI.arrow + "</span></button>"; }).join("") +
+    "<button class='xp-drow xp-dmaprow' data-act='view' data-v='map'><span class='xp-dn' aria-hidden='true'>" + HI.map + "</span><span class='xp-dname'><b>Mall map</b><span>See every shop on a floor plan</span></span><span class='xp-darr' aria-hidden='true'>" + HI.arrow + "</span></button></div>";
   const crumbs = "<div class='crumbs'><button data-act='dback' data-l='0'>All categories</button> &rsaquo; " + (dir.sub ? "<button data-act='dback' data-l='1'>" + catName(dir.cat) + "</button>" : "<b>" + catName(dir.cat) + "</b>") + (dir.sub && dir.sub !== "*" ? " &rsaquo; <b>" + dir.sub + "</b>" : "") + "</div>";
   if (!dir.sub) return crumbs + "<button class='drow' data-act='dsub' data-s='*'><span><b>Show everything in this category</b></span><span class='badge'>" + st.filter(x => x.cat === dir.cat).length + "</span></button>" +
     subsOf(dir.cat).map(sn => { const n = st.filter(x => x.cat === dir.cat && x.sub === sn).length; return n ? "<button class='drow' data-act='dsub' data-s='" + esc(sn) + "'><span>" + sn + "</span><span class='badge'>" + n + "</span></button>" : ""; }).join("");
@@ -3020,7 +3126,7 @@ function dirBody() {
 }
 function drawDir() { const el = $("dirbody"); if (el) { el.innerHTML = dirBody(); applyLang(); } }
 function storesView() {
-  return "<div class='page dpage'>" + seg("stores") + "<h2 class='vh'>Store directory</h2>" +
+  return "<div class='page dpage'>" + seg("stores") + "<div class='xp-ptitle'><h2>Store directory</h2><span class='xp-jp' lang='ja'>ショップガイド</span><span class='xp-pmeta'><b class='tnum'>" + STORE_OBJ.length + "</b> <span>stores on five floors</span></span></div>" +
     "<div class='sqwrap'><span class='hs-i'>" + HI.search + "</span><input type='text' id='sq' placeholder='Search a store name' autocomplete='off' value='" + esc(dir.q) + "'>" + micBtn("sq") + "</div><div id='dirbody' class='mt-2'>" + dirBody() + "</div>" +
     "<div class='muted mt-3'>Store names, categories and floors come from the AEON Mall BSD City website (collected in November 2026). The groups inside each category are our own, and the website does not give exact positions on a floor.</div>" +
     "<div class='acts'><a class='btn alt sm' href='https://aeonmall-bsdcity.com/shopping.php' target='_blank' rel='noopener'>Open the official store guide</a></div></div>";
@@ -3126,7 +3232,7 @@ function homePark(P) {
   if (!cap) return "<div class='hpark'><div class='hp-top'><span class='hp-p'>P</span><h3 class='hp-h'>Live parking</h3></div><p class='muted'>No parking data yet.</p><button class='lnk hp-go' data-act='view' data-v='parking'>Find parking " + HI.arrow + "</button></div>";
   const pct = Math.round(free / cap * 100), st = pct > 40 ? "ok" : pct > 15 ? "warn" : "bad", best = bestSpot(cars), sp = getSpot();
   const live = cars.some(l => l.source === "sensor"), others = cars.filter(l => l !== best && l.free > 0).sort((a, b) => b.free - a.free).slice(0, 1);
-  return "<div class='hpark st-" + st + "' data-rp='hp' data-pa='style' style='--pct:" + pct + "'><div class='hp-top'><span class='hp-p'>P</span><h3 class='hp-h'>Live parking</h3><span class='hp-src'>" + HI.clock + "<span>" + (live ? "Live" : SIM ? "Demo data" : "Updated by staff") + "</span></span></div>" +
+  return "<div class='hpark st-" + st + "' data-rp='hp' data-pa='style' style='--pct:" + pct + "'><div class='hp-top'><span class='hp-p'>P</span><h3 class='hp-h'>Live parking</h3><span class='hp-src'>" + HI.clock + "<span>" + (live ? "Live" : SIM ? "Demo data" : cars.every(l => l.free === l.capacity) ? "Not counted yet" : "Updated by staff") + "</span></span></div>" +
     "<div class='hp-mid'><div class='hp-gauge'><svg viewBox='0 0 100 55' aria-hidden='true'><path class='g0' d='M10 50A40 40 0 0 1 90 50' pathLength='100'/><path class='g1' d='M10 50A40 40 0 0 1 90 50' pathLength='100'/></svg><span class='tnum' data-rk='hp-pct'>" + pct + "%</span></div>" +
     "<div class='hp-num'><div><b class='tnum' id='simfree' data-rk='hp-free'>" + free.toLocaleString("en-US") + "</b> <span>car spaces free</span></div><div class='hp-bar'><i></i></div><div class='muted hp-cap'><span>of</span> <span class='tnum'>" + cap.toLocaleString("en-US") + "</span></div></div></div>" +
     hpRows(cars) + "<div class='hp-foot'><div class='hp-chips'>" + (best ? "<span class='hp-best'>" + HI.spark + "<span>Best:</span> <span translate='no'>" + esc(best.level) + "</span> <span class='tnum' data-rk='hpb'>(" + best.free + ")</span></span>" : "") + others.map(l => "<span class='hp-alt'><span translate='no'>" + esc(l.level) + "</span> <span class='tnum' data-rk='hpa-" + esc(l.level) + "'>(" + l.free + ")</span></span>").join("") +
@@ -3152,7 +3258,7 @@ function homeGeo() {
 async function homeView() {
   const d = await pubData(), who = role === "tenant" && profile ? profile.store : (user ? user.email : "");
   const chips = [["dessert", "Dessert"], ["savoury", "Savoury"], ["salty", "Salty snack"], ["drinks", "Drinks"], ["fashion", "Fashion"], ["movies", "Movies"]].map(([k, l]) => "<button data-act='quickplan' data-k='" + k + "'><span>" + l + "</span></button>").join("");
-  const SHOTS = [["atrium.webp", "center 32%", "The atrium"], ["evening.webp", "center 60%", "Evenings"], ["food-culture.webp", "center 45%", "Food Culture"], ["aerial.webp", "center 40%", "From above"]];
+  const SHOTS = [["evening.webp", "center 60%", "Evenings"], ["atrium.webp", "center 32%", "The atrium"], ["food-culture.webp", "center 45%", "Food Culture"], ["aerial.webp", "center 40%", "From above"]];
   const hero = "<section class='xp-hero season-" + season().c + "' aria-label='Welcome'>" +
     "<div class='xp-stage' aria-hidden='true'>" + SHOTS.map(([img, pos], i) => "<div class='xp-shot" + (i ? "" : " on") + "' style='--img:url(images/" + img + ");--pos:" + pos + "'></div>").join("") + "</div>" +
     "<div class='xp-veil' aria-hidden='true'></div>" +
@@ -3779,7 +3885,7 @@ const PUBVIEWS = ["home", "parking", "report", "lost"];
 async function refreshPublic() {
   if (!PUBVIEWS.includes(view)) return;
   const d = await pubData(); if (!PUBVIEWS.includes(view)) return;
-  if ($("noticebox")) $("noticebox").innerHTML = noticesBox(d.N);
+  if ($("noticebox")) { $("noticebox").innerHTML = noticesBox(d.N); const c = $("whatson"); if (c) c.classList.add("xp-in"); }
   morph("parkbox", parkBox(d.P)); morph("parkglance", parkGlance(d.P)); morph("parksum", parkSummary(d.P)); morph("homepark", homePark(d.P));
   if ($("mybox")) $("mybox").innerHTML = myList(d, view === "lost" ? "lost" : "fac");
   applyLang();
